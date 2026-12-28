@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" http-equiv="Content-Type" content="text/html; charset=UTF-8; width=device-width; initial-scale=1; minimum-scale=1">
+
+<meta content="Manual de Stonescript" property="og:title">
+<meta content="Todas las instrucciones de Stonescript, el lenguaje de programación de Stone Story RPG. Incluye ejemplos y consejos para sacar el máximo partido a tu Piedra mental." property="og:description">
+<meta content='https://stonestoryrpg.com/mind_stone.png' property='og:image'>
+<meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image">
+<link type="application/json+oembed" href="https://stonestoryrpg.com/faq.json" /> 
+
+<title>Manual de Stonescript</title>
+
+<link rel="stylesheet" href="https://stonestoryrpg.com/faq-fixed.css" type="text/css" media="only screen and (min-device-width: 891px)" />
+<link rel="stylesheet" href="https://stonestoryrpg.com/faq-stretch.css" type="text/css" media="only screen and (max-width: 890px)" />
+
+<style type="text/css">
+	eg {
+		color: #707070;
+	}
+</style>
+
+</head>
+<body><div id="content">
+<f>
+<div id="logo"><a href="https://StoneStoryRPG.com" target="_blank"><img src="https://stonestoryrpg.com/capsule_b_231x87.png" alt="Stone Story RPG" align="middle"></a></div>
+
+<answer><center><a href="https://stonestoryrpg.com/stonescript/manual.html">English</a> | Español | <a href="https://stonestoryrpg.com/jp/stonescript/manual.html">日本語</a> | <a href="https://stonestoryrpg.com/ru/stonescript/manual.html">Русский</a></center></answer>
+<div id="title-separator"><!---------------------------></div>
+
+<center>· ·:·: Stonescript :·:· ·</center>
+<div id="title-separator"><!---------------------------></div>
+<center><font color="#808080">v4.37.0 - 2026/12/07</font></center>
+<answer><center><a href="https://stonestoryrpg.com/stonescript">introducción</a> | manual  ·:·  <a href="https://stonestoryrpg.com/releasenotes">notas de la versión</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
+<center><font color="#808080">
+      _ ______________________ _            
+  ,:´      \____        __.---<font color="#ffffff">,.</font> `.         
+ :.!  __________\_______\__`--<font color="#ffffff">`´</font>__ \        
+ :' \ \--------------------------.\ \       
+ ':' · \ <font color="#ffffff">·:. :'· :.:·             </font>\\ \      
+  ':' \ \ <font color="#ffffff">:·' :·:.                 </font>\\ \     
+   ':' · \ <font color="#ffffff">.: ·:: '.:. ':'··:.      </font>\\ \    
+    ':' \ \ <font color="#ffffff">· :..                    </font>\\ \   
+     ':' · \ <font color="#ffffff">:·: ..': :·:. ·:: '.     </font>\\ \  
+      ':' \ \__________________________\\ \ 
+       ':' `     .         \         .     )
+        ':' . . . \ . . . . ' . . . . \ . .;
+          `·.;,;,;,;,;,;,;,;,;,;,;,;,;,;,:' 
+</font></center>
+</f>
+<font color="#bbbbbb">
+<f>Se usa en la Piedra mental (Mind Stone) para automatizar la elección de equipo. Stonescript es un lenguaje minimalista pero potente dentro de <a href="https://StoneStoryRPG.com" target="_blank">Stone Story RPG</a>.</f>
+
+<f>¿Es tu primera vez con Stonescript? Te recomendamos empezar por el tutorial <a href="https://stonestoryrpg.com/stonescript">Introducción a la Piedra mental</a> (en inglés).
+
+<f>¿Necesitas ayuda? ¿Quieres colaborar en scripts? Visita <a href="https://discord.gg/StoneStoryRPG" target="_blank">nuestro Discord</a>.<f>
+
+<f>Este manual es la referencia completa de todas las funciones disponibles de Stonescript. La mayoría de los ejemplos se pueden copiar y pegar directamente en la Piedra mental, lo cual es una gran manera de aprender cómo funcionan.</f>
+</font>
+
+
+·:·:· Índice ·:·:·
+
+<f>  <a href="#example">1. Ejemplo</a></f>
+<f>  <a href="#basics">2. Conceptos básicos</a></f>
+<f>  <a href="#game-state">3. Estado del juego</a></f>
+<f>  <a href="#commands">4. Comandos</a></f>
+<f>  <a href="#search-filters">5. Filtros de búsqueda</a></f>
+<f>  <a href="#comparisons">6. Comparaciones</a></f>
+<f>  <a href="#variables">7. Variables</a></f>
+<f>  <a href="#math-operations">8. Operaciones matemáticas</a></f>
+<f>  <a href="#functions">9. Funciones</a></f>
+<f>  <a href="#native-functions">10. Funciones nativas</a></f>
+<f>  <a href="#import">11. Importar scripts externos</a></f>
+<f>  <a href="#ascii-art">12. Arte ASCII</a></f>
+<f>  <a href="#loops">13. Bucles</a></f>
+<f>  <a href="#arrays">14. Arreglos (arrays)</a></f>
+<f>  <a href="#custom-input">15. Entrada personalizada</a></f>
+<f>  <a href="#user-interface">16. Interfaz de usuario</a></f>
+<f>  <a href="#tips">17. Consejos</a></f>
+<f>  <a href="#default-script">18. Script predeterminado</a></f>
+<f>  <a href="#ability_ids">Apéndice A - ID de recarga de habilidades</a></f>
+<f>  <a href="#sounds">Apéndice B - Efectos de sonido</a></f>
+<f>  <a href="#music">Apéndice C - Música</a></f>
+<f>  <a href="#ambient">Apéndice D - Sonidos ambientales</a></f>
+<f>  <a href="#scripts">Apéndice E - Todos los scripts importables</a></f>
+
+
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· Ejemplo ·:·:·
+<font color="#bbbbbb">
+// Equipa la Pala en la Planicie rocosa.
+// En las Cuevas del terror equipa el
+//   conjunto 1, excepto contra el jefe,
+//   donde usa el Gancho y un Martillo
+//   de guerra de 7 estrellas.
+// En las Salas encantadas usa dos 
+//   varitas: Veneno en la mano izquierda
+//   y Vigor en la derecha. Sin embargo,
+//   si la dificultad supera 5 estrellas,
+//   usa un Bastón de Vigor encantado +13.
+// La poción se activa si los puntos de
+//   salud bajan de 10
+<f>?loc=rocky
+ equip shovel
+?loc=cave
+ loadout 1
+ ?foe=bolesh
+  equip grap
+  equip hammer *7 D
+?loc=halls
+ equipL poison wand
+ equipR vigor wand
+ ?loc.stars &gt; 5
+  equip vigor staff +13
+?hp < 10
+ activate potion
+</f>
+</font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="basics"><div id="separator"><!---------------------------></div>
+
+·:·:· Conceptos básicos ·:·:·
+<font color="#bbbbbb">
+<table>
+  <tr>
+    <td style="min-width: 3em"> ?  </td>
+    <td>Evalúa una condición lógica. Si es verdadera, ejecuta las líneas con sangría (if).<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> :  </td>
+    <td>Rama lógica alternativa, en caso de que la condición '?' sea falsa (else).<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1<br>:<br>  loadout 2</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> :? </td>
+    <td>Rama lógica alternativa, con condiciones adicionales (else-if).<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1<br>:?loc = deadwood<br>  loadout 2<br>:<br>  loadout 3</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> // </td>
+    <td>Un comentario. Todo el texto a la derecha de '//' no tiene efecto lógico cuando se ejecuta el script.<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1<br>//Lo anterior equipa el conjunto 1 en las Cuevas del terror</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> /* */ </td>
+    <td>Comentario de bloque. Todo el texto entre los símbolos no tiene efecto lógico cuando se ejecuta el script.<eg><br>P. ej.:<br>/*<br>?loc = caves<br>  loadout 1<br>*/<br>Este script no hace nada, ya que todo está dentro del comentario de bloque.</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> ^  </td>
+    <td>Continúa la línea anterior.<eg><br>P. ej.:<br>?loc=caves |<br>^loc = mine<br>  equip repeating<br><br>//Lo anterior equivale a:<br>?loc=caves|loc=mine<br>  equip repeating</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="game-state"><div id="separator"><!---------------------------></div>
+
+·:·:· Estado del juego ·:·:·
+<font color="#bbbbbb">
+<f>Estas preguntas te dicen qué está pasando y qué hay justo delante del jugador.</f>
+
+<table>
+  <tr>
+    <td>?loc</td>
+    <td>El lugar que el jugador está visitando en este momento.<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1</td>
+  </tr>
+  <tr>
+    <td>?loc.id</td>
+    <td>El identificador único del lugar actual.<eg><br>P. ej.:<br>var id<br>id = loc.id<br>&gt;Explorando @id@</td>
+  </tr>
+  <tr>
+    <td>?loc.gp</td>
+    <td>El poder de equipo total usado durante la partida actual.<eg><br>P. ej.:<br>>`0,1,GP de la partida = @loc.gp@</td>
+  </tr>
+  <tr>
+    <td>?loc.name</td>
+    <td>El nombre localizado del lugar actual.<eg><br>P. ej.:<br>&gt;Explorando @loc.name@</td>
+  </tr>
+  <tr>
+    <td>?loc.stars</td>
+    <td>La dificultad del lugar actual.<eg><br>P. ej.:<br>?loc = caves<br>  ?loc.stars=4<br>    loadout 1<br>  ?loc.stars=5<br>    loadout 2</td>
+  </tr>
+  <tr>
+    <td>?loc.begin</td>
+    <td>Es verdadero solo en el primer fotograma de un lugar, cuando time = 0, antes de que se ejecute cualquier simulación del juego. No es verdadero después de un bucle de uróboros. Útil para reiniciar variables.<eg><br>P. ej.:<br>var i<br>?loc.begin<br>  i = 0<br>  ?loc = caves<br>    i = -100</td>
+  </tr>
+  <tr>
+    <td>?loc.loop</td>
+    <td>Es verdadero en el primer fotograma de una partida después de un bucle de uróboros.<eg><br>P. ej.:<br>var loopCount = 0<br>?loc.loop<br>  loopCount++</td>
+  </tr>
+  <tr>
+    <td>?loc.isQuest</td>
+    <td>Verdadero si el lugar actual es un lugar especial de una Leyenda o de una misión personalizada. Falso en caso contrario.<eg><br>P. ej.:<br>?loc.isQuest<br>  >`0,1,Estamos en un lugar de misión especial</td>
+  </tr>
+  <tr>
+    <td>?loc.twoWay</td>
+    <td>Verdadero si el jugador puede cambiar de dirección en el lugar actual. Falso en caso contrario.<eg><br>P. ej.:<br>?loc.twoWay<br>  >`0,1,Aquí puedes darte la vuelta</td>
+  </tr>
+  <tr>
+    <td>loc.averageTime</td>
+    <td>El tiempo medio de finalización del lugar actual. El tiempo medio de un lugar se calcula de forma ponderada: el tiempo más reciente vale más, y los tiempos anteriores valen cada vez menos cuanto más antiguos son.<eg><br>P. ej.:<br>&gt;`0,2,Tiempo medio =<br>^ @loc.averageTime@ fotogramas</td>
+  </tr>
+  <tr>
+    <td>loc.bestTime</td>
+    <td>El mejor tiempo de finalización del lugar actual (tu récord).<eg><br>P. ej.:<br>&gt;`0,1,Mejor tiempo =<br>^ @loc.bestTime@ fotogramas</td>
+  </tr>
+  <tr>
+    <td>?encounter.isElite</td>
+    <td>Te dice si el encuentro actual es un encuentro élite o no.<eg><br>P. ej.:<br>>`0,1,Élite = @encounter.isElite@</td>
+  </tr>
+  <tr>
+    <td>?encounter.eliteMod</td>
+    <td>Te dice el modificador especial del encuentro actual, si lo hay.<eg><br>P. ej.:<br>>`0,2,Modificador = @encounter.eliteMod@</td>
+  </tr>
+  <tr>
+    <td>?foe</td>
+    <td>El enemigo que el jugador tiene como objetivo en este momento.<eg><br>P. ej.:<br>?foe = boo<br>  equip vigor staff</td>
+  </tr>
+  <tr>
+    <td>?foe.id</td>
+    <td>El ID único (o tipo) del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.name</td>
+    <td>El nombre localizado del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.damage</td>
+    <td>El daño por ataque del enemigo que el jugador tiene como objetivo.<eg><br>P. ej.:<br>>`0,1,daño del enemigo = @foe.damage@</td>
+  </tr>
+  <tr>
+    <td>?foe.distance</td>
+    <td>La distancia entre el jugador y el enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.z</td>
+    <td>La posición z del enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.count</td>
+    <td>El número de enemigos a menos de 46 unidades del jugador.</td>
+  </tr>
+  <tr>
+    <td>?foe.GetCount(int)</td>
+    <td>El número de enemigos dentro de un número específico de unidades.</td>
+  </tr>
+  <tr>
+    <td>?foe.hp</td>
+    <td>Los puntos de salud actuales del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.maxhp</td>
+    <td>Los puntos de salud máximos del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.armor</td>
+    <td>La armadura actual del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.maxarmor</td>
+    <td>La armadura máxima del enemigo que el jugador tiene como objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.buffs.count</td>
+    <td>El número de bonificaciones (efectos positivos) del enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.buffs.string</td>
+    <td>Un compuesto de información sobre todas las bonificaciones del enemigo objetivo.<eg><br>P. ej.:<br>?foe.buffs.count > 0<br>  >`0,3,Bonificaciones del enemigo = @foe.buffs.string@</td>
+  </tr>
+  <tr>
+    <td>?foe.buffs.GetCount(str)</td>
+    <td>La cantidad de una bonificación específica en el enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.buffs.GetTime(str)</td>
+    <td>La duración de una bonificación específica en el enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?buffs.oldest</td>
+    <td>El ID de la bonificación más antigua del jugador<eg><br>P. ej.:<br>>`0,1,Bonificación más antigua: @buffs.oldest@</td>
+  </tr>
+  <tr>
+    <td>?foe.debuffs.count</td>
+    <td>El número de penalizaciones (efectos negativos) del enemigo objetivo.</td>
+  </tr>
+  <tr>
+    <td>?foe.debuffs.string</td>
+    <td>Un compuesto de información sobre todas las penalizaciones del enemigo objetivo.<eg><br>P. ej.:<br>?foe.debuffs.count > 0<br>  >`0,4,Penalizaciones del enemigo = @foe.debuffs.string@</td>
+  </tr>
+  <tr>
+    <td>?foe.debuffs.GetCount(str)</td>
+    <td>La cantidad de una penalización específica en el enemigo objetivo.<eg><br>P. ej.:<br>>`0,1,Cantidad de debuff_chill =<br>^ @foe.debuffs.GetCount("debuff_chill")@</td>
+  </tr>
+  <tr>
+    <td>?foe.debuffs.GetTime(str)</td>
+    <td>La duración de una penalización específica en el enemigo objetivo.<eg><br>P. ej.:<br>>`0,2,Tiempo de debuff_chill =<br>^ @foe.debuffs.GetTime("debuff_chill")@</td>
+  </tr>
+  <tr>
+    <td>?debuffs.oldest</td>
+    <td>El ID de la penalización más antigua del jugador<eg><br>P. ej.:<br>>`0,1,Penalización más antigua: @debuffs.oldest@</td>
+  </tr>
+  <tr>
+    <td>?foe.state</td>
+    <td>Un número que representa el estado actual del enemigo objetivo.<eg><br>P. ej.:<br>?foe.state = 0<br>  >`0,0,El enemigo está dormido</td>
+  </tr>
+  <tr>
+    <td>?foe.time</td>
+    <td>Número de fotogramas transcurridos en el estado actual del enemigo objetivo.<eg><br>P. ej.:<br>>`0,0,Enemigo = @foe.name@:@foe.state@,@foe.time@</td>
+  </tr>
+  <tr>
+    <td>?foe.level</td>
+    <td>El número de nivel del enemigo objetivo.<eg><br>P. ej.:<br>>`0,0,Enemigo = @foe.name@ es de nivel @foe.level@</td>
+  </tr>
+  <tr>
+    <td>?harvest</td>
+    <td>El siguiente objeto recolectable, como un árbol o una roca.<eg><br>P. ej.:<br>?harvest=Boulder<br>  equip shovel</td>
+  </tr>
+  <tr>
+    <td>?harvest.distance</td>
+    <td>La distancia entre el jugador y el objeto recolectable más cercano.<eg><br>P. ej.:<br>?loc=Rocky & harvest.distance < 7<br>  equip shovel</td>
+  </tr>
+  <tr>
+    <td>?harvest.z</td>
+    <td>La posición z del objeto recolectable más cercano.<eg><br>P. ej.:<br>?loc=Rocky & harvest.z > 5<br>  equip shovel</td>
+  </tr>
+  <tr>
+    <td>?input.x</td>
+    <td>La posición X, en la cuadrícula ASCII, del dispositivo de entrada (ratón/toque).</td>
+  </tr>
+  <tr>
+    <td>?input.y</td>
+    <td>La posición Y, en la cuadrícula ASCII, del dispositivo de entrada (ratón/toque).<eg><br>P. ej.:<br>> (@input.x@, @input.y@)</td>
+  </tr>
+  <tr>
+    <td>?item.left</td>
+    <td>El objeto equipado en la mano izquierda.<eg><br>P. ej.:<br>>`0,1,Izquierda:@item.left@<br>>`0,2,Derecha:@item.right@</td>
+  </tr>
+  <tr>
+    <td>?item.right</td>
+    <td>El objeto equipado en la mano derecha.<eg><br>P. ej.:<br>?item.right = quarterstaff<br>  activate R</td>
+  </tr>
+  <tr>
+    <td>?item.left.gp<br>?item.right.gp</td>
+    <td>El valor de poder de equipo del objeto equipado en la mano izquierda o derecha.<eg><br>P. ej.:<br>>`0,1,GP izquierda:@item.left.gp@<br>>`0,2,GP derecha:@item.right.gp@</td>
+  </tr>
+  <tr>
+    <td>?item.left.id<br>?item.right.id</td>
+    <td>El ID del objeto equipado en la mano izquierda o derecha.<eg><br>P. ej.:<br>>`0,1,ID izquierda:@item.left.id@<br>>`0,2,ID derecha:@item.right.id@</td>
+  </tr>
+  <tr>
+    <td>?item.left.state<br>?item.left.time<br>?item.right.state<br>?item.right.time</td>
+    <td>La representación numérica del estado actual de un arma equipada y de los fotogramas transcurridos en ese estado.<eg><br>P. ej.:<br>>`0,1,@item.left.state@:@item.left.time@<br>>`0,2,@item.right.state@:@item.right.time@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft<br>?item.smallRight</td>
+    <td>El objeto pequeño equipado junto a la mano izquierda o derecha. Los objetos pequeños son los talismanes, las piedras rúnicas y las piedras de alma. En Ascension, algunos equipos abren una ranura pequeña: las Alas (Wings), el Arco largo (Longbow) y el Arco corto (Shortbow) abren la izquierda, y la Máscara sectaria (Cultist Mask) abre la derecha. El valor está vacío cuando no hay ningún objeto en esa ranura.<eg><br>P. ej.:<br>>`0,1,Pequeño izq.:@item.smallLeft@<br>>`0,2,Pequeño der.:@item.smallRight@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.gp<br>?item.smallRight.gp</td>
+    <td>El valor de poder de equipo del objeto en la ranura pequeña izquierda o derecha. El valor es -1 cuando no hay ningún objeto en esa ranura.<eg><br>P. ej.:<br>>`0,1,GP pequeño izq.:@item.smallLeft.gp@<br>>`0,2,GP pequeño der.:@item.smallRight.gp@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.id<br>?item.smallRight.id</td>
+    <td>El ID del objeto en la ranura pequeña izquierda o derecha. Está vacío cuando no hay ningún objeto en esa ranura.<eg><br>P. ej.:<br>>`0,1,ID pequeño izq.:@item.smallLeft.id@<br>>`0,2,ID pequeño der.:@item.smallRight.id@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.state<br>?item.smallLeft.time<br>?item.smallRight.state<br>?item.smallRight.time</td>
+    <td>La representación numérica del estado actual del objeto en una ranura pequeña, y de los fotogramas transcurridos en ese estado. Los valores son -1 cuando no hay ningún objeto en esa ranura.<eg><br>P. ej.:<br>>`0,1,@item.smallLeft.state@:@item.smallLeft.time@<br>>`0,2,@item.smallRight.state@:@item.smallRight.time@</td>
+  </tr>
+  <tr>
+    <td>?item.potion</td>
+    <td>La poción preparada en este momento. Incluye "auto" si el rellenado automático está activado en el Caldero.<eg><br>P. ej.:<br>?item.potion ! empty & item.potion = auto<br>  activate potion</td>
+  </tr>
+  <tr>
+    <td>?pickup</td>
+    <td>El objeto recogible que el jugador tiene como objetivo en este momento.<eg><br>P. ej.:<br>?pickup<br>  equip star stone<br>:<br>  loadout 1</td>
+  </tr>
+  <tr>
+    <td>?pickup.distance</td>
+    <td>La distancia entre el jugador y el objeto recogible objetivo.<eg><br>P. ej.:<br>?pickup.distance < 5<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.z</td>
+    <td>La posición z del objeto recogible objetivo.<eg><br>P. ej.:<br>?pickup.z > 7<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.count</td>
+    <td>El número de objetos recogibles a menos de 46 unidades por delante del jugador.<eg><br>P. ej.:<br>?pickup.count > 0<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.GetCount(int)</td>
+    <td>El número de objetos recogibles dentro de un número específico de unidades por delante del jugador. Pasa un número negativo para contar los objetos recogibles que están detrás del jugador. Un mímico disfrazado cuenta como objeto recogible.<eg><br>P. ej.:<br>?pickup.GetCount(-20) > 0<br>  >`0,1,Hay un objeto recogible detrás de mí</td>
+  </tr>
+  <tr>
+    <td>?armor</td>
+    <td>La armadura actual del jugador, redondeada hacia abajo.<br>P. ej., si la armadura dice [2.4], ?armor da como resultado 2.</td>
+  </tr>
+  <tr>
+    <td>?armor.f</td>
+    <td>La parte fraccionaria de la armadura actual del jugador.<br>P. ej., si la armadura dice [2.4], ?armor.f da como resultado 4.</td>
+  </tr>
+  <tr>
+    <td>?buffs.count</td>
+    <td>El número de bonificaciones (efectos positivos) del jugador.</td>
+  </tr>
+  <tr>
+    <td>?buffs.string</td>
+    <td>Un compuesto de información sobre todas las bonificaciones del jugador.<eg><br>P. ej.:<br>?buffs.count > 0<br>  >`0,1,Bonificaciones del jugador = @buffs.string@</td>
+  </tr>
+  <tr>
+    <td>?buffs.GetCount(str)</td>
+    <td>La cantidad de una bonificación específica en el jugador.</td>
+  </tr>
+  <tr>
+    <td>?buffs.GetTime(str)</td>
+    <td>La duración de una bonificación específica en el jugador.</td>
+  </tr>
+  <tr>
+    <td>?debuffs.count</td>
+    <td>El número de penalizaciones (efectos negativos) del jugador.</td>
+  </tr>
+  <tr>
+    <td>?debuffs.string</td>
+    <td>Un compuesto de información sobre todas las penalizaciones del jugador.<eg><br>P. ej.:<br>?debuffs.count > 0<br>  >`0,2,Penalizaciones del jugador = @debuffs.string@</td>
+  </tr>
+  <tr>
+    <td>?debuffs.GetCount(str)</td>
+    <td>La cantidad de una penalización específica en el jugador.</td>
+  </tr>
+  <tr>
+    <td>?debuffs.GetTime(str)</td>
+    <td>La duración de una penalización específica en el jugador.</td>
+  </tr>
+  <tr>
+    <td>?hp</td>
+    <td>Los puntos de salud actuales del jugador.</td>
+  </tr>
+  <tr>
+    <td>?maxhp</td>
+    <td>Los puntos de salud máximos del jugador.</td>
+  </tr>
+  <tr>
+    <td>?maxarmor</td>
+    <td>La armadura máxima del jugador, redondeada hacia abajo.</td>
+  </tr>
+  <tr>
+    <td>?pos.x</td>
+    <td>La posición X actual del jugador.</td>
+  </tr>
+  <tr>
+    <td>?pos.y</td>
+    <td>La posición Y actual del jugador.</td>
+  </tr>
+  <tr>
+    <td>?pos.z</td>
+    <td>La posición Z actual del jugador.</td>
+  </tr>
+  <tr>
+    <td>?ai.enabled</td>
+    <td>Verdadero si la IA está activada, falso si está desactivada (p. ej., durante un momento cinemático).</td>
+  </tr>
+  <tr>
+    <td>?ai.paused</td>
+    <td>Verdadero si la IA está suspendida temporalmente, como cuando espera a que caiga un tesoro.</td>
+  </tr>
+  <tr>
+    <td>?ai.idle</td>
+    <td>Verdadero si el jugador está inactivo, a la espera de algo, como que termine un ataque.</td>
+  </tr>
+  <tr>
+    <td>?ai.walking</td>
+    <td>Verdadero si el jugador se está moviendo.</td>
+  </tr>
+  <tr>
+    <td>?bighead</td>
+    <td>Verdadero si el jugador tiene activada la cabeza grande, Big Head (Reloj lunar).</td>
+  </tr>
+  <tr>
+    <td>?face</td>
+    <td>La expresión facial actual del jugador.<eg><br>P. ej.:<br>?face = "^^"<br>  >Feliz</td>
+  </tr>
+  <tr>
+    <td>?key</td>
+    <td>El estado de la <a href="#custom-input">entrada personalizada del juego</a>.<eg><br>Lo siguiente imprime la entrada actual:<br>&gt;@key@</td>
+  </tr>
+  <tr>
+    <td>?lbtime</td>
+    <td>El número de fotograma en que se completó el nivel, para las clasificaciones. Se mantiene en 0 hasta que se derrota al jefe del lugar.<eg><br>P. ej.:<br>>`0,0,Tiempo de clasificación = @lbtime@</td>
+  </tr>
+  <tr>
+    <td>?player.direction</td>
+    <td>Indica la dirección hacia la que mira el jugador. Devuelve el valor 1 para la <eg>derecha</eg> y -1 para la <eg>izquierda</eg>.<eg><br>P. ej.:<br>?player.direction = 1<br>  >`0,0,Caminando a la derecha<br>:<br>  >`0,0,Caminando a la izquierda</td>
+  </tr>
+  <tr>
+    <td>player.framesPerMove</td>
+    <td>La cantidad de fotogramas que tarda el jugador en avanzar una posición.<eg><br>>`0,1,Movimiento del jugador: @player.framesPerMove@</td>
+  </tr>
+  <tr>
+    <td>player.moveX<br>player.moveZ<br>player.moveAddX<br>player.moveAddZ</td>
+    <td>Información sobre el movimiento actual del jugador. <eg>moveX</eg> y <eg>moveZ</eg> representan la velocidad (pasos por segundo) en unidades de 30 (el juego funciona a 30 fps). <eg>moveAddX</eg> y <eg>moveAddZ</eg> registran la bonificación de movimiento acumulada, que produce un paso cuando la cantidad sumada llega a 30.<eg><br>>`0,1,MoveX=@player.moveX@<br>>`0,2,MoveZ=@player.moveZ@<br>>`0,3,MoveAddX=@player.moveAddX@<br>>`0,4,MoveAddZ=@player.moveAddZ@</td>
+  </tr>
+  <tr>
+    <td>player.name</td>
+    <td>El nombre elegido por el jugador.<eg><br>Este ejemplo imprime el nombre del jugador sobre su cabeza:<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>>o@x@,-2,@name@</td>
+  </tr>
+  <tr>
+    <td>player.GetNextLegendName()</td>
+    <td>La siguiente misión de Leyenda desbloqueada que el jugador aún no ha completado.</td>
+  </tr>
+  <tr>
+    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.coin<br>?res.bronze<br>?res.crystals</td>
+    <td>La cantidad actual de recursos en el inventario del jugador.<eg><br>P. ej.:<br>?loc = Deadwood<br>  >Madera = @res.wood@<br><br>P. ej. 2:<br>>`0,1,#magenta, ♦ @res.crystals@</td>
+  </tr>
+  <tr>
+    <td>?rng</td>
+    <td>Devuelve un número entero aleatorio entre 0 y 9999.<eg><br>P. ej.:<br>?rng < 5000<br>  &gt;¡Cara!<br>:<br>  &gt;¡Cruz!<br><br>P. ej. 2: Genera un número entero aleatorio entre 5 y 24:<br>var min = 5<br>var max = 24<br>var n = min + rng % (max - min + 1)</td>
+  </tr>
+  <tr>
+    <td>?rngf</td>
+    <td>Devuelve un número de coma flotante aleatorio entre 0 y 1.<eg><br>P. ej.:<br>>float aleatorio = @rngf@<br><br>P. ej. 2: Genera un float aleatorio entre 5.0 y 24.0:<br>var min = 5.0<br>var max = 24.0<br>var n = min + (max - min) * rngf</td>
+  </tr>
+  <tr>
+    <td>?screen.i</td>
+    <td>La posición de la pantalla en el juego, como un índice que aumenta cuando el jugador llega al lado derecho y la pantalla se desliza.<eg><br>P. ej.:<br>>`0,0,Índice de pantalla = @screen.i@</td>
+  </tr>
+  <tr>
+    <td>?screen.x</td>
+    <td>La posición de la pantalla en el juego.<eg><br>P. ej.:<br>>`0,0,Posición X de la pantalla = @screen.x@</td>
+  </tr>
+  <tr>
+    <td>?screen.w</td>
+    <td>El ancho de la cuadrícula ASCII de la pantalla.<eg><br>P. ej.:<br>var sw = screen.w<br>&gt;Ancho de pantalla = @sw@</td>
+  </tr>
+  <tr>
+    <td>?screen.h</td>
+    <td>La altura de la cuadrícula ASCII de la pantalla.<eg><br>P. ej.:<br>var sh = screen.h<br>&gt;Altura de pantalla = @sh@</td>
+  </tr>
+  <tr>
+    <td>?summon.count</td>
+    <td>El número de aliados invocados que hay en el juego en este momento.<eg><br>P. ej.:<br>?summon.count = 0 &<br>^ item.CanActivate()<br>  equipL talisman<br>  activate L</td>
+  </tr>
+  <tr>
+    <td>summon.GetId(index = 0)</td>
+    <td>Devuelve el ID de la invocación en un índice dado. El parámetro index es opcional y por defecto es cero (primera invocación). Devuelve null si no hay invocaciones en ese índice.<eg><br>P. ej.:<br>?summon.GetId() ! "cinderwisp" &<br>^ item.CanActivate()<br>  equipR fire talisman<br>  activate R</td>
+  </tr>
+  <tr>
+    <td>summon.GetName(index = 0)</td>
+    <td>Devuelve el nombre localizado de la invocación en un índice dado. El parámetro index es opcional y por defecto es cero (primera invocación). Devuelve null si no hay invocaciones en ese índice.<eg><br>P. ej.:<br>>`0,1,Invocación:@summon.GetName()@</td>
+  </tr>
+  <tr>
+    <td>summon.GetVar(varName,<br>index = 0)</td>
+    <td>Devuelve el valor de una variable personalizada de una invocación. Los distintos tipos de invocaciones exponen distintas variables, según sus habilidades únicas. El parámetro index es opcional y por defecto es cero (primera invocación). Devuelve null si no hay invocaciones en ese índice. Muestra un error si <f>varName</f> no corresponde a una variable válida.<eg><br>P. ej.:<br>?summon.GetId() = cinderwisp &<br>^summon.GetVar("ignition") > 2<br>  activate cinderwisp</td>
+  </tr>
+  <tr>
+    <td>summon.GetState(index = 0)</td>
+    <td>Devuelve un número que representa el estado actual de una invocación. El parámetro index es opcional y por defecto es cero (primera invocación). Devuelve -1 si no hay invocaciones en ese índice.<eg><br>P. ej.:<br>>`0,1,Estado de la invocación:@summon.GetState()@</td>
+  </tr>
+  <tr>
+    <td>summon.GetTime(index = 0)</td>
+    <td>Devuelve el número de fotogramas transcurridos en el estado actual de una invocación. El parámetro index es opcional y por defecto es cero (primera invocación). Devuelve -1 si no hay invocaciones en ese índice.<eg><br>P. ej.:<br>>`0,1,Tiempo de la invocación:@summon.GetTime()@</td>
+  </tr>
+  <tr>
+    <td>?trap</td>
+    <td>La trampa más cercana al jugador, por delante o por detrás, a menos de 48 unidades. El valor contiene el id, el estado y la distancia de la trampa. Está vacío cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap<br>  >`0,1,Trampa: @trap@</td>
+  </tr>
+  <tr>
+    <td>?trap.id</td>
+    <td>El tipo de la trampa más cercana: trap_proximity_spikes, trap_timed_blade o trap_linked_crush. Todas las trampas del mismo tipo tienen el mismo id. Está vacío cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap.id = trap_timed_blade<br>  >`0,1,¡Cuchillas!</td>
+  </tr>
+  <tr>
+    <td>?trap.state</td>
+    <td>El estado de la trampa más cercana: 0 mientras está inactiva, 1 mientras está preparada y a punto de golpear, 2 mientras golpea. El valor es -1 cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap.state = 1<br>  >`0,1,¡Cuidado!</td>
+  </tr>
+  <tr>
+    <td>?trap.distance</td>
+    <td>La distancia entre el jugador y el centro de la trampa más cercana. El valor es positivo si la trampa está por delante y negativo si está por detrás. Una trampa ocupa varias unidades, así que el jugador puede estar de pie sobre ella. El valor es 9999 cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap.distance > 0 & trap.distance < 10<br>  ?trap.state > 0<br>    >`0,1,Espera a que pase la trampa</td>
+  </tr>
+  <tr>
+    <td>?totalgp</td>
+    <td>El "poder de equipo" (Gear Power) total de tu inventario, calculado a partir de los niveles de estrellas y las bonificaciones de encantamiento de los objetos.<eg><br>P. ej.:<br>&gt;Mi poder de equipo = @totalgp@</td>
+  </tr>
+  <tr>
+    <td>?time</td>
+    <td>El número de fotograma actual del lugar.<eg><br>P. ej.:<br>?time % 300 = 0<br>  >Verás este mensaje cada 10 segundos</td>
+  </tr>
+  <tr>
+    <td>?totaltime</td>
+    <td>El número de fotograma actual del lugar, acumulado en caso de que haya un sublugar de jefe.<eg><br>P. ej.:<br>>`0,0,Tiempo actual = @totaltime@ fotogramas</td>
+  </tr>
+  <tr>
+    <td>time.msbn</td>
+    <td>El tiempo Unix representa el número de milisegundos transcurridos desde<br>1970-01-01T00:00:00Z (1 de enero de 1970, a las 00:00 UTC). No tiene en cuenta los segundos intercalares. Devuelve un BigNumber<eg><br>P. ej.:<br>>@time.msbn@</td>
+  </tr>
+  <tr>
+    <td>time.year, time.month, time.day, time.hour, time.minute, time.second</td>
+    <td>La hora local del sistema en el equipo del jugador.<eg><br>P. ej.:<br>>`0,0,@time.year@/@time.month@/@time.day@<br>^ @time.hour@:@time.minute@:@time.second@</td>
+  </tr>
+  <tr>
+    <td>utc.year, utc.month, utc.day, utc.hour, utc.minute, utc.second</td>
+    <td>La hora UTC actual.<eg><br>P. ej.:<br>var utcZ = utc.year*356*12*24*30 +<br>^utc.month*12*24 + utc.day*24+utc.hour<br>var timeZ = time.year*356*12*24*30 +<br>^time.month*12*24 + time.day*24+time.hour<br>var timeZone = timeZ - utcZ<br>?timeZone < 0<br>  >`0,0,Zona horaria: UTC@timeZone@<br>:<br>  >`0,0,Zona horaria: UTC+@timeZone@</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="commands"><div id="separator"><!---------------------------></div>
+
+·:·:· Comandos ·:·:·
+<font color="#bbbbbb">
+Estos le dicen al juego que haga algo.
+
+<table>
+  <tr>
+    <td>activate (ability)</td>
+    <td>Activa la habilidad de un objeto. (ability) puede tener estos valores: potion, P, left, L, right, R, smallLeft, sL, smallRight, sR. También funciona con los ID de habilidad<eg><br>P. ej.:<br>activate R<br>(activa la habilidad del objeto equipado en el lado derecho, como el Hacha)<br><br>P. ej. 2:<br>activate sL<br>(activa la habilidad del objeto en la ranura pequeña izquierda, como el Talismán de fuego junto a las Alas)</td>
+  </tr>
+  <tr>
+    <td>brew (ingredients)</td>
+    <td>Rellena la botella de poción con la combinación de ingredientes especificada. Solo se ejecuta al principio de una partida, en el tiempo 0. Los ingredientes pueden ser <eg>stone</eg> (piedra), <eg>wood</eg> (madera), <eg>tar</eg> (alquitrán) o <eg>bronze</eg> (bronce) y deben separarse con <eg>+</eg>. Los nombres de los ingredientes se pueden escribir en inglés o en el idioma seleccionado en los ajustes.<eg><br>P. ej.:<br>?loc.begin<br>  brew bronze + tar</td>
+  </tr>
+  <tr>
+    <td>equip  (str)</td>
+    <td>Equipa un objeto. (str) tiene un límite de 7 criterios. Los objetos de dos manos deben usar esta forma del comando equip.<eg><br>P. ej.:<br>equip vigor crossbow *8 +5</td>
+  </tr>
+  <tr>
+    <td>equipL (str)</td>
+    <td>Equipa en la mano izquierda el objeto que mejor se ajuste a los criterios dados. Si la ranura pequeña izquierda está abierta, un objeto pequeño va allí en su lugar (ver item.smallLeft).<eg><br>P. ej.:<br>equipL poison d_sword</td>
+  </tr>
+  <tr>
+    <td>equipR (str)</td>
+    <td>Equipa en la mano derecha el objeto que mejor se ajuste a los criterios dados. Si la ranura pequeña derecha está abierta, un objeto pequeño va allí en su lugar (ver item.smallRight).<eg><br>P. ej.:<br>equipR vigor shield</td>
+  </tr>
+  <tr>
+    <td>equip @var@</td>
+    <td>Equipa un objeto según los criterios de una variable de texto. Equip y otros comandos de búsqueda de objetos admiten criterios de exclusión.<eg><br>P. ej.:<br>var weaponName = "poison sword *10 -big"<br>equipR @weaponName@</td>
+  </tr>
+  <tr>
+    <td>loadout (n)</td>
+    <td>Equipa el conjunto de equipo (loadout) con un número específico.<eg><br>P. ej.:<br>?loc = caves<br>  loadout 1<br>?loc = deadwood<br>  loadout 2</td>
+  </tr>
+  <tr>
+    <td>&gt; (str)</td>
+    <td>Imprime un texto en la parte superior de la pantalla.<eg><br>P. ej.:<br>&gt;¡Hola, mundo!</td>
+  </tr>
+  <tr>
+    <td>&gt; @varName@</td>
+    <td>Imprime un texto con el valor de una variable insertado. Se pueden insertar varias variables en una sola impresión. Para insertar una, rodea el nombre de la variable con @.<eg><br>El siguiente ejemplo imprime información sobre el enemigo objetivo:<br>var foeInfo<br>foeInfo = foe<br>&gt;ENEMIGO = @foeInfo@</td>
+  </tr>
+  <tr>
+    <td>&gt;(abcd</td>
+    <td>Muestra una expresión facial personalizada en el jugador. Requiere Big Head.<eg><br>P. ej.:<br>&gt;( OwO</td>
+  </tr>
+  <tr>
+    <td>&gt;oX,Y,[#rrggbb,](str)</td>
+    <td>Impresión avanzada relativa a la posición del jugador. X e Y son los desplazamientos de las coordenadas. #rrggbb es el color del texto en <a href="https://htmlcolorcodes.com/" target="_blank">notación hexadecimal</a>. El color también se puede establecer con estas constantes: #white, #cyan, #yellow, #green, #blue y #red. Para imprimir con los colores del arcoíris usa #rainFF, donde los 2 últimos caracteres definen el brillo.<eg><br>El siguiente ejemplo escribe "¡Vamos!" en rojo, relativo a la posición del jugador, 6 a la izquierda y 3 hacia abajo:<br>&gt;o-6,3,#red,¡Vamos!</td>
+  </tr>
+  <tr>
+    <td>&gt;hX,Y,[#rrggbb,](str)</td>
+    <td>Similar a "&gt;o", pero dibuja en la misma capa que Big Head. Ideal para accesorios como sombreros.<eg><br>Lo siguiente dibuja un sombrero amarillo sobre el jugador. Funciona mejor si Big Head está activado:<br>&gt;h-2,-3,#yellow,ascii<br>##_<br>#| |<br>_|_|_<br>asciiend</td>
+  </tr>
+  <tr>
+    <td>&gt;`X,Y,[#rrggbb,](str)</td>
+    <td>Impresión avanzada relativa a la esquina superior izquierda de la pantalla.<eg><br>Lo siguiente imprime "¡Hola, mundo!", pero usa variables para las coordenadas y el color:<br>var posX = 10<br>var posY = 5<br>var color = rainE1<br>&gt;`@posX@,@posY@,#@color@,¡Hola, mundo!</td>
+  </tr>
+  <tr>
+    <td>&gt;cX,Y,[#rrggbb,](str)</td>
+    <td>Impresión avanzada relativa al centro de la pantalla. Similar a "&gt;`". Ten en cuenta que en todas estas el color es opcional.<eg><br>Este ejemplo demuestra que el color es opcional y que por defecto es blanco:<br>&gt;c0,0,¡Hola, mundo!</td>
+  </tr>
+  <tr>
+    <td>&gt;fX,Y,[#rrggbb,](str)</td>
+    <td>Impresión avanzada relativa a la posición de la cabeza del enemigo objetivo.<eg><br>Lo siguiente dibuja una mira roja sobre el enemigo objetivo:<br>&gt;f-2,0,#ff0000,ascii<br>##!<br>-#·#-<br>##¡<br>asciiend</td>
+  </tr>
+  <tr>
+    <td>var (variable)</td>
+    <td>Declara una variable que se puede usar en operaciones matemáticas, lógicas y de texto. Consulta la <a href="#variables">sección de variables</a> para más detalles sobre su ciclo de vida y su comportamiento, que puede diferir de otros lenguajes.<eg><br>P. ej.:<br>var message = ¡Hola, mundo!<br>&gt;@message@</td>
+  </tr>
+  <tr>
+    <td>func (function)</td>
+    <td>Declara una <a href="#functions">función</a> que se puede llamar más adelante.<eg><br>P. ej.:<br>func Print(message)<br>  >@message@<br><br>Print(¡Hola mundo!)</td>
+  </tr>
+  <tr>
+    <td>for v = a..b</td>
+    <td>Crea un <a href="#loops">bucle</a> que itera una variable 'v' desde el valor 'a' hasta el valor 'b'. El código que aparece dentro del ámbito del bucle se ejecuta varias veces.<eg><br>P. ej.:<br>var a<br>a = 0<br>for i = 1..5<br>  a = a + i<br>>a = @a@</td>
+  </tr>
+  <tr>
+    <td>import (script)</td>
+    <td>Carga y ejecuta una copia única de un <a href="#import">script externo</a>.<eg><br>Este ejemplo importa el minijuego de pesca que se encuentra en<br>(carpeta de guardado)/Stonescript/Fishing.txt<br><br>import Fishing</td>
+  </tr>
+  <tr>
+    <td>new (script)</td>
+    <td>Carga y ejecuta un <a href="#import">script externo</a> de forma similar a 'import'. Sin embargo, cada objeto cargado con 'new' es una copia individual y el cuerpo de su script solo se ejecuta una vez.<eg><br>Este ejemplo crea e imprime un objeto vector:<br>var v = new Components/Vector<br>v.Init(10, 5)<br>>Vector = @v@</td>
+  </tr>
+  <tr>
+    <td>disable abilities</td>
+    <td>Impide la activación de las habilidades de pociones y armas. También pone en gris los botones del HUD.</td>
+  </tr>
+  <tr>
+    <td>enable abilities</td>
+    <td>Restaura la activación de las habilidades que se desactivaron con una llamada anterior a "disable abilities".</td>
+  </tr>
+  <tr>
+    <td>disable banner</td>
+    <td>Impide que se muestre el cartel horizontal que aparece con el nombre del lugar al principio y al final de un lugar.</td>
+  </tr>
+  <tr>
+    <td>enable banner</td>
+    <td>Restaura el cartel horizontal con el nombre del lugar.</td>
+  </tr>
+  <tr>
+    <td>disable diagnostics</td>
+    <td>Deja de mostrar el estado del juego y los diagnósticos. En PC, esta información se puede ver manteniendo pulsada la tecla Tab. Este comando permite controlarla mediante Stonescript.</td>
+  </tr>
+  <tr>
+    <td>enable diagnostics</td>
+    <td>Empieza a mostrar el estado del juego y los diagnósticos. En PC, esta información se puede ver manteniendo pulsada la tecla Tab. Este comando permite controlarla mediante Stonescript.</td>
+  </tr>
+  <tr>
+    <td>disable hud (opts)</td>
+    <td>Oculta y desactiva los elementos de la interfaz del juego. Acepta parámetros opcionales que especifican el conjunto de elementos que se desactivan: p = salud y penalizaciones del jugador, f = salud y penalizaciones del enemigo, a = botones de habilidad, r = recursos, b = cartel, u = Kit de útiles.<eg><br>P. ej.:<br>disable hud // Desactiva todos los elementos del hud<br>P. ej. 2:<br>disable hud ru // Desactiva solo los recursos (r) y el Kit de útiles (u)</td>
+  </tr>
+  <tr>
+    <td>enable hud (opts)</td>
+    <td>Vuelve a mostrar los elementos de la interfaz ocultados por comandos "disable hud" anteriores. Acepta los mismos parámetros opcionales que el comando disable.</td>
+  </tr>
+  <tr>
+    <td>disable loadout input</td>
+    <td>Impide que se guarden o se usen conjuntos de equipo con las teclas.</td>
+  </tr>
+  <tr>
+    <td>enable loadout input</td>
+    <td>Restaura el guardado y el uso de conjuntos de equipo mediante las teclas.</td>
+  </tr>
+  <tr>
+    <td>disable loadout print</td>
+    <td>Oculta los mensajes que aparecen cuando se usa un conjunto de equipo.</td>
+  </tr>
+  <tr>
+    <td>enable loadout print</td>
+    <td>Vuelve a mostrar los mensajes de los conjuntos de equipo.</td>
+  </tr>
+  <tr>
+    <td>disable npcDialog</td>
+    <td>Oculta y salta automáticamente los globos de diálogo de los PNJ.</td>
+  </tr>
+  <tr>
+    <td>enable npcDialog</td>
+    <td>Vuelve a mostrar los globos de diálogo de los PNJ.</td>
+  </tr>
+  <tr>
+    <td>disable pause</td>
+    <td>Oculta el botón de pausa de la interfaz. La pausa sigue disponible con el atajo [P].</td>
+  </tr>
+  <tr>
+    <td>enable pause</td>
+    <td>Vuelve a mostrar el botón de pausa ocultado por un comando "disable pause" anterior.</td>
+  </tr>
+  <tr>
+    <td>disable player</td>
+    <td>Oculta al jugador. No afecta al combate, es solo cosmético.</td>
+  </tr>
+  <tr>
+    <td>enable player</td>
+    <td>Vuelve a mostrar al jugador si se ocultó con un comando "disable player" anterior.</td>
+  </tr>
+  <tr>
+    <td>play (sound) (pitch)</td>
+    <td>Reproduce un <a href="#sounds">efecto de sonido</a> con un valor de tono opcional. El valor de tono por defecto es 100; los números más altos suben el tono y los más bajos lo bajan.<eg><br>P. ej.:<br>?key = primary<br>  play buy<br>?key = up<br>  play buy 200<br><br>P. ej. 2:<br>var pitch<br>?time%30 = 0<br>  pitch = rng/100 + 50<br>  >@pitch@<br>  play buy @pitch@</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="search-filters"><div id="separator"><!---------------------------></div>
+
+·:·:· Filtros de búsqueda ·:·:·
+<font color="#bbbbbb">
+Se usan al evaluar enemigos, lugares y objetos.
+
+<eg><f>P. ej.:
+?foe = insect | foe = poison
+  loadout 3</f></eg>
+
+poison
+vigor
+aether
+fire
+air
+ice
+arachnid
+serpent
+insect
+machine
+humanoid
+elemental
+boss
+phase1
+phase2
+phase3
+spawner
+flying
+slow
+ranged
+explode
+swarm
+unpushable
+undamageable
+magic_resist
+magic_vulnerability
+immune_to_stun
+immune_to_ranged
+immune_to_debuff_damage
+immune_to_physical
+*[número]  nivel de estrellas (lugar u objeto)
++[número]  bonificación de encantamiento (solo objetos)
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="comparisons"><div id="separator"><!---------------------------></div>
+
+·:·:· Comparaciones ·:·:·
+<font color="#bbbbbb">
+<f>Se usan junto con el estado del juego para tomar decisiones</f>
+
+<table>
+  <tr>
+    <td style="min-width: 3em"> =</td>
+    <td>Compara si los valores son iguales o si un texto contiene a otro.<eg><br>P. ej.:<br>?hp = maxhp<br>  loadout 2</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> !</td>
+    <td>Compara si los valores no son iguales o si un texto no contiene a otro.<eg><br>P. ej.:<br>?foe ! poison<br>  equipL sword</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> &</td>
+    <td>Operador lógico Y (AND).<eg><br>P. ej.:<br>?loc=caves & foe=boss</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> |</td>
+    <td>Operador lógico O (OR). Si '&' y '|' se mezclan en una sola expresión compleja, todos los '&' operan primero.<eg><br>P. ej.:<br>?foe=slow | foe.count&gt;3<br>  activate potion</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> &gt;</td>
+    <td>Comparación mayor que. Se puede usar con la dificultad de un lugar, el número de enemigos, la salud, etc.<eg><br>P. ej.:<br>?foe.count > 10<br>  equip shiny bardiche</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> <</td>
+    <td>Comparación menor que.<eg><br>P. ej.:<br>?hp < 6<br>  activate potion</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> &gt;=</td>
+    <td>Comparación mayor o igual que. La combinación de '&gt;' y '=' en una sola comparación.<eg><br>Los dos ejemplos siguientes son equivalentes:<br><br>?loc.stars >= 6<br>  equipR vigor shield<br><br>?loc.stars > 6 | loc.stars = 6<br>  equipR vigor shield</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> <=</td>
+    <td>Comparación menor o igual que. La combinación de '<' y '=' en una sola comparación.<eg><br>P. ej.:<br>?hp <= 6<br>  activate potion</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="variables"><div id="separator"><!---------------------------></div>
+
+·:·:· Variables ·:·:·
+<font color="#bbbbbb">
+Las variables son una forma de almacenar valores para usarlos más adelante. Declara una variable nueva con la palabra clave 'var'.
+
+<eg>P. ej.:
+var myVar = 10</eg>
+(myVar es el nombre de la variable, y se inicializa con el valor 10)
+
+<eg>myVar = myVar + 5</eg>
+(myVar ahora es igual a 15)
+
+<eg>var secondVar = 3
+myVar = myVar - secondVar</eg>
+(Se pueden combinar muchas variables en operaciones matemáticas. myVar ahora es igual a 12)
+
+
+Cuando se declara una variable, se inicializa solo una vez, la primera vez que se ejecuta 'var'.
+
+<eg>P. ej.:
+var i = 0
+i++
+>i = @i@</eg>
+En este ejemplo, la variable 'i' se declara y empieza con el valor 0. En cada fotograma de la partida, el valor de 'i' aumenta en 1 y luego se imprime en la pantalla.
+
+Las variables solo vuelven a su valor inicial si sales de un lugar y empiezas una partida nueva manualmente. No se reinician cuando el Uróboros hace un bucle ni cuando la Piedra mental se abre y se vuelve a cerrar.
+
+Las variables de texto se pueden declarar opcionalmente con comillas. Esto permite usar símbolos especiales y espacios al final.
+<eg>P. ej.:
+var a = 10
+var b = 5
+var myVar = a + " x " + b + " = " + (a * b)
+>@myVar@</eg>
+(Este ejemplo también demuestra cómo unir textos con el operador '+')
+
+Las variables de los scripts importados están contenidas dentro de esos scripts, y sus nombres no entran en conflicto con las variables o funciones de otros scripts.
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="math-operations"><div id="separator"><!---------------------------></div>
+
+·:·:· Operaciones matemáticas ·:·:·
+<font color="#bbbbbb">
+<f>Los operadores modifican números. Se pueden usar junto con variables o directamente en expresiones de estado del juego.</f>
+
+<table>
+  <tr>
+    <td style="min-width: 3em"> +</td>
+    <td>Suma dos números o variables.<eg><br>P. ej.:<br>var a = 2 + 3<br>(a es igual a 5)</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> -</td>
+    <td>Resta un número o variable de otro.<eg><br>P. ej.:<br>?hp < maxhp - 5<br>  equip vigor sword dL</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> *</td>
+    <td>Multiplica dos números o variables.<eg><br>P. ej.:<br>var a = 2<br>var b = 5<br>a = a * b<br>// a es igual a 10<br><br>P. ej. 2:<br>var a = 2 * 0.4<br>// a es igual a 0.8</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> /</td>
+    <td>Divide un número o variable entre otro. En el caso de los números enteros, el resultado se redondea hacia abajo.<eg><br>P. ej.:<br>var a = 8<br>a = a / 4<br>// a es igual a 2<br><br>P. ej. 2:<br>var a = 5.0<br>a = a / 2<br>// a es igual a 2.5</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> ++</td>
+    <td>Incrementa una variable.<eg><br>P. ej.:<br>var a = 3<br>a++<br>// a es igual a 4</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> --</td>
+    <td>Decrementa una variable.<eg><br>P. ej.:<br>var a = 3<br>a--<br>// a es igual a 2</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> %</td>
+    <td>Módulo. Da el resto de dividir un número entre otro.<eg><br>P. ej.:<br>var a = 5 % 4<br>(a es igual a 1)<br><br>P. ej. 2:<br>?time % 8 < 4<br>  &gt; \O)<br>?time % 8 > 3<br>  &gt; (O/<br>// esto dibuja un emoji animado</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> ( )</td>
+    <td>Se pueden usar paréntesis para dar prioridad a las operaciones.<eg><br>P. ej.:<br>var a = 2 * (3 - 1)<br>// a es igual a 4</td>
+  </tr>
+  <tr>
+    <td style="min-width: 3em"> !</td>
+    <td>Negación. Invierte el valor cuando se usa delante de una expresión booleana.<eg><br>P. ej.:<br>? !ai.enabled<br>  >La IA no está activada.</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="functions"><div id="separator"><!---------------------------></div>
+
+·:·:· Funciones ·:·:·
+<font color="#bbbbbb">
+Las funciones personalizadas cumplen un importante papel de organización en los scripts a medida que se vuelven más complejos. Hacen que los scripts sean más fáciles de leer y reducen la repetición. Cuando se declara una función, su contenido no se ejecuta inmediatamente. En cambio, las líneas de script dentro de una función se ejecutan cuando se llama a la función más adelante.
+
+Este ejemplo crea un contador que aumenta en 1 cada fotograma. Cuando se pulsa cualquier tecla de entrada personalizada, se llama a ResetCounter() y el valor del contador vuelve a cero:
+<f><eg>
+var count = 0
+count++
+&gt;Contador = @count@
+
+func ResetCounter()
+  count = 0
+
+?key=begin
+  ResetCounter()
+</eg>
+Otro aspecto de las funciones es que pueden devolver un valor. En este ejemplo declaramos una función simple que calcula la duración del lugar principal (la zona sin jefe):
+<eg>
+func NonBossDuration()
+  return totalTime - time
+
+var duration
+duration = NonBossDuration()
+>El tiempo fue: @duration@
+</eg>
+Las funciones también aceptan cualquier número de argumentos/parámetros, lo que las hace aún más potentes, con la capacidad de operar sobre datos arbitrarios. Aquí declaramos una función de utilidad que genera un número aleatorio dentro de un rango, y luego la usamos para generar números aleatorios entre 5 y 10:
+<eg>
+func RandomRange(min, max)
+  ?min >= max
+    return min
+  return min + rng % (max - min + 1)
+
+var randomValue
+randomValue = RandomRange(5, 10)
+>Aleatorio: @randomValue@
+</eg>
+El prefijo 'this' se puede usar dentro de una función al hacer referencia a variables que pertenecen al script exterior. El uso de 'this' es opcional, y una función puede acceder a las variables del script sin el prefijo. Sin embargo, en el siguiente ejemplo la variable 'a' aparece tanto dentro como fuera de la función, así que se usa 'this.a' para diferenciarlas:
+<eg>
+var a = 1
+func TestScope(a)
+  >var del script = @this.a@, var de la función = @a@
+
+TestScope(3)
+</eg>
+Cuando las funciones llaman a otras funciones, o a sí mismas, se crea una pila de ejecución que puede crecer hasta que la aplicación falle. Para proteger los recursos del equipo, Stonescript tiene un límite de pila de 215 y lanza un error si se supera ese límite.
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="native-functions"><div id="separator"><!---------------------------></div>
+
+·:·:· Funciones nativas ·:·:·
+<font color="#bbbbbb">
+Aunque los scripts pueden definir sus propias funciones, Stonescript incluye un conjunto de funciones predefinidas/nativas que se comportan de forma similar a los comandos, pero se diferencian en que están agrupadas más claramente por tema, pueden aceptar parámetros y a veces devuelven un valor.
+
+<table>
+  <tr><td>ambient (sonido ambiental)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>?ambient<br><eg>Devuelve string</td>
+    <td>Devuelve una lista separada por comas de todos los ID de audio ambiental activos.<br><eg>P. ej.:<br>>`0,0,Capas ambientales = @ambient@</td>
+  </tr>
+  <tr>
+    <td>ambient.Add(str)<br><eg>No devuelve ningún valor</td>
+    <td>Añade una capa de audio ambiental, con el ID de sonido dado. Hasta 4 capas. Si se añade una 5.ª capa, se elimina la más antigua.<br><eg>P. ej.:<br>?loc.begin<br>  ambient.Add(ambient_crypt)</td>
+  </tr>
+  <tr>
+    <td>ambient.Stop()<br><eg>No devuelve ningún valor</td>
+    <td>Elimina todas las capas ambientales.<br><eg>P. ej.:<br>?time = 3<br>  ambient.Stop()<br>  ambient.Add(ambient_mines)</td>
+  </tr>
+  <tr><td><br>BigNumber<br>‾‾‾‾‾‾‾‾‾</td><td><br>Los BigNumber son un tipo especial de objeto que ofrece una forma de trabajar con números enteros grandes que superan los 32 bits. Aunque solo pueden contener valores enteros positivos y negativos, sus operaciones aritméticas y de comparación funcionan tanto con floats como con enteros y otros BigNumber.</td></tr>
+  <tr>
+    <td>b.Add(num)<br>b.Add(BigNumber)<br><eg>Se devuelve a sí mismo</td>
+    <td>Suma un número a un BigNumber (+)<br><eg>P. ej.:<br>var bn = math.BigNumber(12)<br>bn.Add(5)<br>>@bn@<br>// 17</td>
+  </tr>
+  <tr>
+    <td>b.Sub(num)<br>b.Sub(BigNumber)<br><eg>Se devuelve a sí mismo</td>
+    <td>Resta un número de un BigNumber (-)<br><eg>P. ej.:<br>var bn = math.BigNumber(12)<br>bn.Sub(5)<br>>@bn@<br>// 7</td>
+  </tr>
+  <tr>
+    <td>b.Mul(num)<br>b.Mul(BigNumber)<br><eg>Se devuelve a sí mismo</td>
+    <td>Multiplica un BigNumber por un número (*)<br><eg>P. ej.:<br>var myBigNum1 = math.BigNumber(12)<br>var myBigNum2 = math.BigNumber(12)<br>myBigNum1.Mul(5)<br>myBigNum2.Mul(1.5)<br>>@myBigNum1@ @myBigNum2@<br>// 60 18</td>
+  </tr>
+  <tr>
+    <td>b.Div(num)<br>b.Div(BigNumber)<br><eg>Se devuelve a sí mismo</td>
+    <td>Divide un BigNumber entre un número (/)<br><eg>P. ej.:<br>var myBigNum1 = math.BigNumber(12)<br>var myBigNum2 = math.BigNumber(12)<br>myBigNum1.Div(5)<br>myBigNum2.Div(1.5)<br>>@myBigNum1@ @myBigNum2@<br>// 2 8</td>
+  </tr>
+  <tr>
+    <td>b.Eq(num)<br>b.Eq(BigNumber)<br><eg>Devuelve bool</td>
+    <td>Determina si un BigNumber es igual a un número (=)<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>>@bn.Eq(5)@ @bn.Eq(3)@<br>// true false</td>
+  </tr>
+  <tr>
+    <td>b.Gt(num)<br>b.Gt(BigNumber)<br><eg>Devuelve bool</td>
+    <td>Determina si un BigNumber es mayor que un número (>)<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>>@bn.Gt(3)@ @bn.Gt(10)@<br>// true false</td>
+  </tr>
+  <tr>
+    <td>b.Ge(num)<br>b.Ge(BigNumber)<br><eg>Devuelve bool</td>
+    <td>Determina si un BigNumber es mayor o igual que un número (>=)<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>>@bn.Ge(3)@ @bn.Ge(5)@<br>// true true</td>
+  </tr>
+  <tr>
+    <td>b.Lt(num)<br>b.Lt(BigNumber)<br><eg>Devuelve bool</td>
+    <td>Determina si un BigNumber es menor que un número (<)<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>>@bn.Lt(3)@ @bn.Lt(10)@<br>// false true</td>
+  </tr>
+  <tr>
+    <td>b.Le(num)<br>b.Le(BigNumber)<br><eg>Devuelve bool</td>
+    <td>Determina si un BigNumber es menor o igual que un número (<=)<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>>@bn.Le(10)@ @bn.Le(5)@<br>// true true</td>
+  </tr>
+  <tr>
+    <td>b.ToFloat()<br><eg>Devuelve float</td>
+    <td>Convierte un número grande en un valor float. Lanza un error si el número es demasiado grande o demasiado pequeño.<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>var fNumber = bn.ToFloat()<br>>float = @fNumber@</td>
+  </tr>
+  <tr>
+    <td>b.ToInt()<br><eg>Devuelve int</td>
+    <td>Convierte un número grande en un valor entero. Lanza un error si el número es demasiado grande o demasiado pequeño.<br><eg>P. ej.:<br>var bn = math.BigNumber(5)<br>var iNumber = bn.ToInt()<br>>integer = @iNumber@</td>
+  </tr>
+  <tr>
+    <td>b.ToString()<br><eg>Devuelve string</td>
+    <td>Devuelve una representación en texto del BigNumber. Se puede usar para serializarlo y almacenarlo.<br><eg>P. ej.:<br>var myBigNum = math.BigNumber("123456789123456789")<br>storage.Set("myBN", myBigNum.ToString())<br>---<br>var bnStr = storage.Get("myBN")<br>var myBigNum = math.BigNumber(bnStr)</td>
+  </tr>
+  <tr>
+    <td>b.ToUI()<br><eg>Devuelve string</td>
+    <td>Devuelve una representación abreviada en texto del número, para usarla en interfaces de usuario.<br><eg>P. ej.:<br>var myBigNum = math.BigNumber("123456789123456789")<br>>@myBigNum.ToUI()@<br>// 123.5Qa</td>
+  </tr>
+  <tr><td><br>color<br>‾‾‾‾‾</td><td><br>Los colores en Stonescript se representan con un texto en <a href="https://htmlcolorcodes.com/" target="_blank">notación hexadecimal</a>, como <eg>#ff0000</eg>, o con valores simplificados como <eg>#red</eg>.</td></tr>
+  <tr>
+    <td>color.FromRGB(r,g,b)<br><eg>Devuelve string</td>
+    <td>Convierte un color de tres números enteros (de 0 a 255) en un texto.<br><eg>P. ej.:<br>var c = color.FromRGB(255, 0, 128)<br>>`0,0,@c@, @c@</td>
+  </tr>
+  <tr>
+    <td>color.ToRGB(string)<br><eg>Devuelve int[3]</td>
+    <td>Convierte un color de texto en tres números enteros (de 0 a 255).<br><eg>P. ej.:<br>var c = color.Random()<br>var rgb = color.ToRGB(c)<br>var r = rgb［0］<br>var g = rgb［1］<br>var b = rgb［2］<br>>`0,0,@c@, @c@ \n @r@ \n @g@ \n @b@</td>
+  </tr>
+  <tr>
+    <td>color.Lerp(c1,c2,t)<br><eg>Devuelve string</td>
+    <td>Interpola linealmente del color <eg>c1</eg> al color <eg>c2</eg> en el tiempo (porcentaje) <eg>t</eg>.<br><eg>P. ej.:<br>var c1 = "#ff4400"<br>var c2 = "#8888ff"<br>var t = 0.5<br>var c<br>t = math.sin(time*0.1) / 2 + 0.5<br>c = color.Lerp(c1, c2, t)<br>>`0,1,@c@,@c@\n ██████</td>
+  </tr>
+  <tr>
+    <td>color.Random()<br><eg>Devuelve string</td>
+    <td>Devuelve un color aleatorio.<br><eg>P. ej.:<br>var c<br>c = color.Random()<br>>`0,0,@c@,@c@\n ██████</td>
+  </tr>
+  <tr><td>draw<br>‾‾‾‾</td></tr>
+  <tr>
+    <td>draw.Bg(x, y, color)<br><eg>No devuelve ningún valor</td>
+    <td>Establece el color de fondo en una posición específica de la pantalla.<br><eg>P. ej.:<br>draw.Bg(5, 4, #red)</td>
+  </tr>
+  <tr>
+    <td>draw.Bg(x, y, color, w, h)<br><eg>No devuelve ningún valor</td>
+    <td>Establece el color de fondo de una región rectangular de la pantalla.<br><eg>P. ej.:<br>draw.Bg(5, 4, #cyan, 10, 6)</td>
+  </tr>
+  <tr>
+    <td>draw.Box(x, y, w, h, color, style)<br><eg>No devuelve ningún valor</td>
+    <td>Dibuja una forma rectangular con la posición y el tamaño especificados. El borde del rectángulo se define con el color y un número de estilo. Los números de estilo negativos hacen que el centro del rectángulo sea transparente. ADVERTENCIA: por ahora, las impresiones avanzadas siempre se dibujan encima de los rectángulos.<br><eg>Usa este ejemplo para explorar los distintos estilos pulsando Izquierda/Derecha<br>var style = 1<br>?key = leftBegin<br>  style--<br>?key = rightBegin<br>  style++<br>draw.Box(10, 5, 30, 15, #333333, style)<br>>`12,6,#ffffff,Estilo = @style@<br>>`12,8,#888888,Pulsa Izquierda/Derecha\npara cambiar el estilo</td>
+  </tr>
+  <tr>
+    <td>draw.Clear()<br><eg>No devuelve ningún valor</td>
+    <td>Borra toda la pantalla.</td>
+  </tr>
+  <tr>
+    <td>draw.GetSymbol(x, y)<br><eg>Devuelve string</td>
+    <td>Devuelve el glifo en la posición (x, y) de la pantalla.<br><eg>Este ejemplo selecciona una coordenada de la pantalla y dibuja el símbolo que encuentra allí en la parte superior izquierda. El jugador puede mover la selección [ ]:<br>var s<br>var x = 20<br>var y = 10<br>var drawX<br>?key=leftBegin<br>  x--<br>?key=rightBegin<br>  x++<br>?key=upBegin<br>  y--<br>?key=downBegin<br>  y++<br>s = draw.GetSymbol(x, y)<br>>`0,1,Símbolo = @s@<br>drawX = x - 1<br>>`@drawX@,@y@,[#］<br></td>
+  </tr>
+  <tr>
+    <td>draw.Player()<br>draw.Player(x,y)<br><eg>No devuelve ningún valor</td>
+    <td>Dibuja el personaje del jugador, con todo el equipo y los complementos, en un punto específico del script. Valores de desplazamiento x, y opcionales. Para dibujar en una posición absoluta de la pantalla, consulta el espacio de nombres <eg>screen</eg> y calcula los desplazamientos que convierten la posición local del jugador en posición de pantalla.</td>
+  </tr>
+  <tr><td><br>int<br>‾‾‾</td></tr>
+  <tr>
+    <td>int.Parse(str)<br><eg>Devuelve integer</td>
+    <td>Convierte el texto de un número en un valor entero. Si el texto dado no es un número, se lanza un error.<br><eg>P. ej.:<br>var s = "999"<br>var i = int.Parse(s)<br>i++</td>
+  </tr>
+  <tr><td>event<br>‾‾‾‾‾</td></tr>
+  <tr>
+    <td>event.id<br><eg>Devuelve string</td>
+    <td>El identificador único del evento de comunidad o de temporada que está activo. No tiene valor cuando no hay ningún evento activo.<eg><br>P. ej.:<br>>`0,1,Evento: @event.id@</td>
+  </tr>
+  <tr>
+    <td>event.GetObjectiveId(int)<br>event.GetObjectiveDescription<br>(int)<br><eg>Devuelve string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>Devuelve int</td>
+    <td>Devuelve información sobre los objetivos activos en un evento de comunidad o de temporada. Pasa el índice del objetivo deseado. Los eventos suelen estar limitados a un máximo de 3 objetivos activos, por lo que el primer parámetro sería 0, 1 o 2.<br><eg>P. ej.:<br>var id<br>var p<br>var g<br>id = event.GetObjectiveId(0)<br>p = event.GetObjectiveProgress(0)<br>g = event.GetObjectiveGoal(0)<br>>`0,1,@id@:@p@/@g@</td>
+  </tr>
+  <tr><td>item<br>‾‾‾‾</td></tr>
+  <tr>
+    <td>item.CanActivate()<br><eg>Devuelve boolean</td>
+    <td>Devuelve true si es posible activar las habilidades de los objetos. False en caso contrario. En algunas situaciones del juego, todas las activaciones de habilidades están desactivadas, aunque no estén en recarga, como momentos antes de una pelea contra un jefe o durante una escena cinemática.<br><eg>P. ej.:<br>?item.CanActivate()<br>  equip Bardiche<br>  activate R</td>
+  </tr>
+  <tr>
+    <td>item.CanActivate(str)<br><eg>Devuelve boolean</td>
+    <td>Devuelve true si es posible activar un objeto específico. Solo puede ser true si el objeto está equipado. Algunos objetos pueden tener mecánicas que no permiten activarlos a menos que se cumplan criterios específicos. Es un subconjunto de item.GetCooldown(), ya que la recarga de un objeto puede ser cero y aun así no poder activarse, pero nunca es posible activar un objeto que está en recarga.<br><eg>P. ej.:<br>equip bardiche<br>?item.GetCooldown("skeleton_arm") <= 0<br>  equip skeleton arm<br>  ?item.CanActivate("skeleton_arm")<br>    activate R</td>
+  </tr>
+  <tr>
+    <td>item.GetCooldown(str)<br><eg>Devuelve integer</td>
+    <td>Devuelve el tiempo de recarga restante (en fotogramas) de una habilidad dada.<br>Consulta el <a href="#ability_ids">Apéndice A</a> para ver todos los textos de habilidad disponibles. NOTA: Los textos de habilidad no válidos devuelven -1. Algunas habilidades de armas que aún no se han usado devuelven -1.<br><eg>P. ej.:<br>?foe = boss & item.GetCooldown("bardiche") <= 0<br>  equip bardiche<br>  activate R</eg>
+  </tr>
+  <tr>
+    <td>item.GetCount(str)<br><eg>Devuelve integer</td>
+    <td>Devuelve el número de copias de un objeto en el inventario. Devuelve 0 si no se encuentra ningún objeto.<br><eg>P. ej.:<br>var searchCriteria = "sword *0 -big -socket"<br>var swordCount = item.GetCount(searchCriteria)<br>>Tengo @swordCount@ espadas básicas
+  </tr>
+  <tr>
+    <td>item.GetLoadoutL(int)<br>item.GetLoadoutR(int)<br><eg>Devuelve string</td>
+    <td>Devuelve los objetos de un conjunto de equipo específico. El parámetro entero es el número del conjunto que se consulta. Devuelve un texto vacío si ese conjunto no tiene ningún objeto en ese lado.<br><eg>P. ej.:<br>>`0,1,Izquierda: @item.GetLoadoutL(1)@<br>>`0,2,Derecha: @item.GetLoadoutR(1)@
+  </tr>
+  <tr>
+    <td>item.GetTreasureCount()<br><eg>Devuelve integer</td>
+    <td>Devuelve el número actual de cofres del tesoro en tu inventario.
+  </tr>
+  <tr>
+    <td>item.GetTreasureLimit()<br><eg>Devuelve integer</td>
+    <td>Devuelve el espacio total para cofres del tesoro en tu inventario. En otras palabras, la capacidad máxima.<br><eg>P. ej.:<br>var trs<br>var max<br>trs = item.GetTreasureCount()<br>max = item.GetTreasureLimit()<br>>`0,2,Tesoros: @trs@/@max@
+  </tr>
+  <tr><td>key<br>‾‾‾</td><td><br>El espacio de nombres key permite personalizar las entradas y los atajos estándar del juego. Este sistema se basa en <eg>acciones (abreviado "act")</eg> y <eg>teclas (keys)</eg>, donde cada acción corresponde a un tipo de entrada/atajo y cada tecla corresponde a la pulsación de una tecla física. La lista de todas las teclas que se pueden asignar a acciones se encuentra <a href="https://docs.unity3d.com/ScriptReference/KeyCode.html" target="_Blank">aquí</a>. Los cambios en las asignaciones persisten entre partidas (por ahora no se guardan en el almacenamiento). Por motivos de optimización, se recomienda no cambiar las asignaciones en cada fotograma.<br>
+<table>
+  <tr>
+    <td>Acción<br>------</td>
+    <td>Tecla<br>-----</td>
+    <td>Tecla 2<br>-------</td>
+    <td><br></td>
+  </tr>
+  <tr>
+    <td>Pause (pausa)</td>
+    <td>P</td>
+    <td>Space</td>
+  </tr>
+  <tr>
+    <td>Leave (salir)</td>
+    <td>L</td>
+  </tr>
+  <tr>
+    <td>Inventory (inventario)</td>
+    <td>I</td>
+  </tr>
+  <tr>
+    <td>Mindstone (Piedra mental)</td>
+    <td>M</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr>
+    <td>Potion (poción)</td>
+    <td>Q</td>
+  </tr>
+  <tr>
+    <td>ItemLeft (objeto izquierdo)</td>
+    <td>E</td>
+  </tr>
+  <tr>
+    <td>ItemRight (objeto derecho)</td>
+    <td>R</td>
+  </tr>
+  <tr>
+    <td>ItemSmallLeft (objeto pequeño izquierdo)</td>
+    <td>J</td>
+  </tr>
+  <tr>
+    <td>ItemSmallRight (objeto pequeño derecho)</td>
+    <td>K</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr>
+    <td>Up (arriba)</td>
+    <td>W</td>
+    <td>UpArrow</td>
+  </tr>
+  <tr>
+    <td>Down (abajo)</td>
+    <td>S</td>
+    <td>DownArrow</td>
+  </tr>
+  <tr>
+    <td>Left (izquierda)</td>
+    <td>A</td>
+    <td>LeftArrow</td>
+  </tr>
+  <tr>
+    <td>Right (derecha)</td>
+    <td>D</td>
+    <td>RightArrow</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr>
+    <td>Primary (principal)</td>
+    <td>Return</td>
+    <td>KeypadEnter</td>
+  </tr>
+  <tr>
+    <td>Back (atrás)</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>Ability1</td>
+    <td>LeftShift</td>
+    <td>RightShift</td>
+  </tr>
+  <tr>
+    <td>Ability2</td>
+    <td>LeftControl</td>
+    <td>RightControl</td>
+  </tr>
+  <tr>
+    <td>BumpL</td>
+    <td>Z</td>
+  </tr>
+  <tr>
+    <td>BumpR</td>
+    <td>C</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr>
+    <td>Dynamic1</td>
+    <td>F</td>
+  </tr>
+  <tr>
+    <td>Dynamic2</td>
+    <td>T</td>
+  </tr>
+  <tr>
+    <td>Dynamic3</td>
+    <td>G</td>
+  </tr>
+  <tr>
+    <td>Dynamic4</td>
+    <td>V</td>
+  </tr>
+  <tr>
+    <td>Dynamic5</td>
+    <td>B</td>
+  </tr>
+</table></td>
+  <tr>
+    <td>key.Bind(act, key1)<br>key.Bind(act, key1, key2)<br><eg>No devuelve ningún valor</td>
+    <td>Asigna un nuevo conjunto de teclas a una acción específica. Si otra acción ya tiene una de esas teclas, esa tecla deja de pertenecer a la acción original. Se pueden asignar hasta dos teclas a una acción.<br><eg>P. ej.:<br>?loc.begin<br>  key.Bind("Potion", "P")<br>  // En este ejemplo, la tecla "P", que originalmente está asignada a Pause, ya no pausa el juego y en su lugar activa la poción. Además, la tecla "Q" original de Potion deja de funcionar. "Q" no está asignada a ninguna acción.</td>
+  </tr>
+  <tr>
+    <td>key.GetKeyAct(key)<br><eg>Devuelve string</td>
+    <td>Devuelve la acción asignada a una tecla dada. Devuelve "None" si la tecla dada no está asignada a ninguna acción.</td>
+  </tr>
+  <tr>
+    <td>key.GetActKey(act)<br><eg>Devuelve string</td>
+    <td>Devuelve la primera tecla asignada a una acción dada. Devuelve "None" si la acción dada no tiene teclas asignadas.</td>
+  </tr>
+  <tr>
+    <td>key.GetActKey2(act)<br><eg>Devuelve string</td>
+    <td>Devuelve la segunda tecla asignada a una acción dada. Devuelve "None" si la acción dada no tiene una tecla secundaria asignada.</td>
+  </tr>
+  <tr>
+    <td>key.GetActLabel(act)<br><eg>Devuelve string</td>
+    <td>Devuelve una etiqueta para mostrar al usuario que representa la primera tecla asignada a una acción dada. La implementación actual devuelve la primera letra de la tecla asignada, lo que puede ser confuso en casos como "LeftShift".</td>
+  </tr>
+  <tr>
+    <td>key.ResetBinds()<br><eg>No devuelve ningún valor</td>
+    <td>Restablece todas las acciones a sus teclas predeterminadas.</td>
+  </tr>
+  <tr><td><br>loc<br>‾‾‾</td></tr>
+  <tr>
+    <td>loc.Leave()<br><eg>No devuelve ningún valor</td>
+    <td>Hace que se abandone la partida como si el jugador hubiera pulsado salir manualmente.</td>
+  </tr>
+  <tr>
+    <td>loc.Pause()<br><eg>No devuelve ningún valor</td>
+    <td>Hace que se pause la partida como si el jugador hubiera pulsado el botón de pausa manualmente.</td>
+  </tr>
+  <tr><td><br>math (matemáticas)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td><td><br>La API math funciona tanto con números enteros como con números de coma flotante (float). Cuando un número se declara con un punto decimal, se entiende que es un float <eg>(p. ej., var a = 0.5)</eg>. Si no hay parte decimal, se trata como un entero <eg>(p. ej., var a = 2)</eg>.</td></tr>
+  <tr>
+    <td>math.Abs(num)<br><eg>Devuelve number</td>
+    <td>Devuelve el valor absoluto de un número dado.<br><eg>P. ej.:<br>var number = -2<br>number = math.Abs(number)<br>// number ahora es igual a 2</td>
+  </tr>
+  <tr>
+    <td>math.Acos(num)<br><eg>Devuelve number</td>
+    <td>Devuelve el arcocoseno de un número, en radianes. Los límites de entrada son de -1 a 1. Si el valor de entrada está fuera de los límites, se devuelve "NaN".<br><eg>P. ej.:<br>var number = math.Acos(-1)<br>// number es igual a π</td>
+  </tr>
+  <tr>
+    <td>math.Asin(num)<br><eg>Devuelve number</td>
+    <td>Devuelve el arcoseno de un número, en radianes. Los límites de entrada son de -1 a 1. Si el valor de entrada está fuera de los límites, se devuelve "NaN".<br><eg>P. ej.:<br>var number = math.Asin(1)<br>// number es igual a π/2</td>
+  </tr>
+  <tr>
+    <td>math.Atan(num)<br><eg>Devuelve number</td>
+    <td>Devuelve la arcotangente de un número, en radianes.<br><eg>P. ej.:<br>var number = math.Atan(2)<br>// number es igual a 1.107149</td>
+  </tr>
+  <tr>
+    <td>math.Atan2(y, x)<br><eg>Devuelve number</td>
+    <td>Devuelve el ángulo, en radianes, entre el eje x y la línea que va del origen al punto (x,y)<br><eg>P. ej.:<br>var number = math.Atan2(3, 2)<br>// number es igual a 0.9827937</td>
+  </tr>
+  <tr>
+    <td>math.BigNumber()<br>math.BigNumber(number)<br>math.BigNumber(str)<br><eg>Devuelve BigNumber</td>
+    <td>Crea un nuevo objeto BigNumber a partir de un float o int, o convierte un texto en un objeto BigNumber.<br><eg>P. ej.:<br>var myBigNum = math.BigNumber("500")<br>myBigNum.Add(500).Mul(1000).Mul(1000).Mul(1000)<br>>@myBigNum@<br>// 1000000000000</td>
+  </tr>
+  <tr>
+    <td>math.Ceil(num)<br><eg>Devuelve number</td>
+    <td>Redondea un número hacia arriba, al primer número entero mayor que él.<br><eg>P. ej.:<br>var number = math.Ceil(4.2)<br>// number es igual a 5.0</td>
+  </tr>
+  <tr>
+    <td>math.CeilToInt(num)<br><eg>Devuelve integer</td>
+    <td>Redondea un número hacia arriba, al primer entero (integer) mayor que él.<br><eg>P. ej.:<br>var number = math.CeilToInt(4.2)<br>// number es igual a 5</td>
+  </tr>
+  <tr>
+    <td>math.Clamp(num, min, max)<br><eg>Devuelve number</td>
+    <td>Restringe un número al rango entre 'min' y 'max'. Si el número ya está dentro del rango, se devuelve sin cambios.<br><eg>P. ej.:<br>var number = 50<br>number = math.Clamp(number, 0, 10)<br>// number se ha restringido hacia abajo y es igual a 10</td>
+  </tr>
+  <tr>
+    <td>math.Cos(num)<br><eg>Devuelve number</td>
+    <td>Devuelve el coseno de un ángulo dado en radianes.<br><eg>P. ej.:<br>var number = math.Cos(0)<br>// number es igual a 1</td>
+  </tr>
+  <tr>
+    <td>math.e<br><eg>float</td>
+    <td>La constante <eg>e</eg>, también conocida como número de Euler, aproximadamente 2.71828<br><eg>P. ej.:<br>>E = @math.e@<br>// imprime el valor de e en la pantalla</td>
+  </tr>
+  <tr>
+    <td>math.Exp(num)<br><eg>Devuelve number</td>
+    <td>Devuelve <eg>e</eg> elevado a una potencia dada.<br><eg>P. ej.:<br>var number = math.Exp(3)<br>// number es igual a 20.08554</td>
+  </tr>
+  <tr>
+    <td>math.Floor(num)<br><eg>Devuelve number</td>
+    <td>Redondea un número hacia abajo, al primer número entero menor que él.<br><eg>P. ej.:<br>var number = math.Floor(2.7)<br>// number es igual a 2.0</td>
+  </tr>
+  <tr>
+    <td>math.FloorToInt(num)<br><eg>Devuelve integer</td>
+    <td>Redondea un número hacia abajo, al primer entero (integer) menor que él.<br><eg>P. ej.:<br>var number = math.FloorToInt(2.7)<br>// number es igual a 2</td>
+  </tr>
+  <tr>
+    <td>math.Lerp(a, b, t)<br><eg>Devuelve number</td>
+    <td>Realiza una interpolación lineal, del valor <eg>a</eg> al <eg>b</eg> en el tiempo (porcentaje) <eg>t</eg>.<br><eg>P. ej.:<br>var number = math.Lerp(0.0, 20.0, 0.75)<br>// number es igual a 15.0<br><br>P. ej. 2:<br>var n = 0.0<br>?key = Begin<br>  n = 0.0<br>n = math.Lerp(n, 100, 0.02)<br>>n = @n@<br>// La variable n se acerca suavemente a 100, un 2% por fotograma. Cuando se pulsa una tecla, se reinicia</td>
+  </tr>
+  <tr>
+    <td>math.Log(num, base)<br><eg>Devuelve number</td>
+    <td>Devuelve el logaritmo de un número en una base dada.<br><eg>P. ej.:<br>var number = math.Log(5, 2)<br>// number es igual a 2.321928</td>
+  </tr>
+  <tr>
+    <td>math.Max(num1, num2)<br><eg>Devuelve number</td>
+    <td>Devuelve el mayor de los dos números.<br><eg>P. ej.:<br>var number = math.Max(3, 10)<br>// number es igual a 10</td>
+  </tr>
+  <tr>
+    <td>math.Min(num1, num2)<br><eg>Devuelve number</td>
+    <td>Devuelve el menor de los dos números.<br><eg>P. ej.:<br>var number = math.Min(3, 10)<br>// number es igual a 3</td>
+  </tr>
+  <tr>
+    <td>math.pi<br><eg>float</td>
+    <td>La constante π, aproximadamente 3.1415926<br><eg>P. ej.:<br>>PI = @math.pi@<br>// imprime el valor de π en la pantalla</td>
+  </tr>
+  <tr>
+    <td>math.Pow(num, p)<br><eg>Devuelve number</td>
+    <td>Devuelve el número elevado a una potencia.<br><eg>P. ej.:<br>var number = math.Pow(3, 2)<br>// number es igual a 9</td>
+  </tr>
+  <tr>
+    <td>math.Round(num)<br><eg>Devuelve number</td>
+    <td>Redondea un número al número entero más cercano.<br><eg>P. ej.:<br>var number = math.Round(2.7)<br>// number es igual a 3.0</td>
+  </tr>
+  <tr>
+    <td>math.RoundToInt(num)<br><eg>Devuelve integer</td>
+    <td>Redondea un número al entero (integer) más cercano.<br><eg>P. ej.:<br>var number = math.RoundToInt(2.7)<br>// number es igual a 3</td>
+  </tr>
+  <tr>
+    <td>math.Sign(num)<br><eg>Devuelve number</td>
+    <td>Devuelve -1 si el número dado es negativo. En caso contrario, devuelve 1.<br><eg>P. ej.:<br>var sign = math.Sign(-21)<br>var n = 10 * sign<br>// n es igual a -10</td>
+  </tr>
+  <tr>
+    <td>math.Sin(num)<br><eg>Devuelve number</td>
+    <td>Devuelve el seno de un ángulo dado en radianes.<br><eg>P. ej.:<br>var number = math.Sin(math.pi / 2)<br>// number es igual a 1</td>
+  </tr>
+  <tr>
+    <td>math.Sqrt(num)<br><eg>Devuelve number</td>
+    <td>Devuelve la raíz cuadrada de un número.<br><eg>P. ej.:<br>var number = math.Sqrt(9)<br>// number es igual a 3</td>
+  </tr>
+  <tr>
+    <td>math.Tan(num)<br><eg>Devuelve number</td>
+    <td>Devuelve la tangente de un ángulo dado en radianes.<br><eg>P. ej.:<br>var number = math.Tan(2)<br>// number es igual a -2.18504</td>
+  </tr>
+  <tr>
+    <td>math.ToDeg(num)<br><eg>Devuelve number</td>
+    <td>Convierte un número de radianes a grados.<br><eg>P. ej.:<br>var number = math.ToDeg(2 * math.pi)<br>// number es igual a 360</td>
+  </tr>
+  <tr>
+    <td>math.ToRad(num)<br><eg>Devuelve number</td>
+    <td>Convierte un número de grados a radianes.<br><eg>P. ej.:<br>var number = math.ToRad(360)<br>// number es igual a 2π</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr><td>music (música)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>?music<br><eg>Devuelve string</td>
+    <td>Devuelve el ID de la música que está sonando en este momento.<br><eg>P. ej.:<br>>`0,0,Música actual = @music@</td>
+  </tr>
+  <tr>
+    <td>music.Play(str)<br><eg>No devuelve ningún valor</td>
+    <td>Reproduce una música, con el ID de sonido dado. Solo puede sonar una música a la vez.<br><eg>P. ej.:<br>?loc.begin | loc.loop<br>  music.Play(temple_0)</td>
+  </tr>
+  <tr>
+    <td>music.Stop()<br><eg>No devuelve ningún valor</td>
+    <td>Detiene toda la música.<br><eg>P. ej.:<br>?!string.Equals(music, "")<br>  music.Stop()</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr><td>player (jugador)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>player.SetDirection(int)<br><eg>No devuelve ningún valor</td>
+    <td>Gira al jugador hacia la derecha (1) o la izquierda (-1), en lugares donde el jugador puede cambiar de dirección (ver loc.twoWay). No tiene efecto mientras el botón de dirección está desactivado.<eg><br>P. ej.:<br>?loc.twoWay & player.direction = 1<br>  player.SetDirection(-1)</td>
+  </tr>
+  <tr>
+    <td>player.ShowScaredFace(num)<br><eg>No devuelve ningún valor</td>
+    <td>Si el jugador tiene activada la cabeza grande (Big Head), su expresión facial cambia a asustada durante un tiempo dado.<eg><br>P. ej.:<br>?key = primaryBegin<br>  player.ShowScaredFace(1)</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr><td>screen (pantalla)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>screen.FromWorldX(int)<br><eg>Devuelve integer</td>
+    <td>Convierte un valor del eje X del espacio del mundo al espacio de la pantalla.</td>
+  </tr>
+  <tr>
+    <td>screen.FromWorldZ(int)<br><eg>Devuelve integer</td>
+    <td>Convierte un valor del eje Z del espacio del mundo al eje Y del espacio de la pantalla.<eg><br>P. ej.:<br>var x<br>var y<br>x = screen.FromWorldX(pos.x)<br>y = screen.FromWorldZ(pos.z - pos.y)<br>>`0,1,Posición del jugador en la pantalla: @x@,@y@</td>
+  </tr>
+  <tr>
+    <td>screen.ToWorldX(int)<br><eg>Devuelve integer</td>
+    <td>Convierte un valor del eje X del espacio de la pantalla al espacio del mundo.</td>
+  </tr>
+  <tr>
+    <td>screen.ToWorldZ(int)<br><eg>Devuelve integer</td>
+    <td>Convierte un valor del eje Y del espacio de la pantalla al eje Z del espacio del mundo.<eg><br>P. ej.:<br>var x<br>var y<br>var z<br>x = input.x<br>y = input.y<br>>`0,1,Posición del cursor en la pantalla: @x@,@y@<br><br>x = screen.ToWorldX(input.x)<br>z = screen.ToWorldZ(input.y)<br>>`0,2,Posición del cursor en el mundo: @x@,@z@</td>
+  </tr>
+  <tr>
+    <td>screen.Next()<br><eg>No devuelve ningún valor</td>
+    <td>En lugares de varias pantallas, mueve la cámara una pantalla hacia delante con respecto al jugador.<eg><br>P. ej.:<br>?key = rightBegin<br>  screen.Next()</td>
+  </tr>
+  <tr>
+    <td>screen.Previous()<br><eg>No devuelve ningún valor</td>
+    <td>En lugares de varias pantallas, mueve la cámara una pantalla hacia atrás con respecto al jugador.<eg><br>P. ej.:<br>?key = leftBegin<br>  screen.Previous()</td>
+  </tr>
+  <tr>
+    <td>screen.ResetOffset()<br><eg>No devuelve ningún valor</td>
+    <td>Restablece la cámara para que siga al jugador y deshace los cambios hechos por screen.Next() y screen.Previous()<eg><br>P. ej.:<br>var lastScreenI = -1<br>?lastScreenI ! screen.i<br>  screen.ResetOffset()<br>lastScreenI = screen.i</td>
+  </tr>
+  <tr><td>storage (almacenamiento)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td><td>Los valores guardados en el almacenamiento permanente persisten cuando sales de un lugar y también cuando se cierra el juego. No forman parte de tu primary_save, sino que existen en una serie de archivos separados dentro de la carpeta Stonescript. Los scripts importados acceden al almacenamiento de forma aislada entre sí, lo que permite que distintos módulos usen las mismas claves sin modificar los datos de los demás.</td></tr>
+  <tr>
+    <td>storage.Delete(string)<br><eg>No devuelve ningún valor</td>
+    <td>Elimina cualquier valor que pueda existir en la clave especificada.<br><eg>P. ej.:<br>storage.Delete("highscore")</td>
+  </tr>
+  <tr>
+    <td>storage.Get(string)<br><eg>Devuelve el valor</td>
+    <td>Obtiene un valor permanente almacenado en la clave especificada.<br><eg>P. ej.:<br>var value = storage.Get("highscore")<br>?value<br>  >Récord = @value@<br>:<br>  >No se encontró ningún récord.</td>
+  </tr>
+  <tr>
+    <td>storage.Get(string, value)<br><eg>Devuelve el valor</td>
+    <td>Obtiene un valor permanente almacenado en la clave especificada. Si no se encuentra, devuelve el segundo parámetro como valor por defecto.<br><eg>P. ej.:<br>var value = storage.Get("highscore", 0)<br>>Récord = @value@</td>
+  </tr>
+  <tr>
+    <td>storage.Has(string)<br><eg>Devuelve boolean</td>
+    <td>Devuelve <eg>true</eg> si la clave especificada existe en el almacenamiento permanente; <eg>false</eg> en caso contrario.<br><eg>P. ej.:<br>?storage.Has("highscore")<br>  var value = storage.Get("highscore")<br>  >Récord = @value@<br>:<br>  >No se encontró ningún récord.</td>
+  </tr>
+  <tr>
+    <td>storage.Incr(string)<br><eg>Devuelve integer</td>
+    <td>Aumenta en 1 el valor almacenado en la clave especificada y luego devuelve el nuevo valor.<br><eg>P. ej.:<br>?gameOver<br>  storage.Incr("stat_TimesPlayed")</td>
+  </tr>
+  <tr>
+    <td>storage.Keys()<br><eg>Devuelve array</td>
+    <td>Obtiene un arreglo de textos con todas las claves de almacenamiento disponibles en el contexto actual.<br><eg>P. ej.:<br>var a<br>?time % 30 = 0<br>  a = storage.Keys()<br>  for i = 0 .. a.Count()-1<br>    >Clave @i@ = @a[i]@</td>
+  </tr>
+  <tr>
+    <td>storage.Incr(string, integer)<br><eg>Devuelve integer</td>
+    <td>Aumenta el valor almacenado en la clave especificada en una cantidad dada y luego devuelve el nuevo valor.<br><eg>P. ej.:<br>var amount<br>?foundCoins<br>  amount = rng%5 + 5<br>  storage.Incr("coins", amount)</td>
+  </tr>
+  <tr>
+    <td>storage.Set(string, value)<br><eg>No devuelve ningún valor</td>
+    <td>Guarda un valor en el almacenamiento permanente en una clave especificada.<br><eg>P. ej.:<br>var score = 1000<br>storage.Set("highscore", score)</td>
+  </tr>
+  <tr><td>string (texto)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>string.Break(string, integer)<br><eg>Devuelve array</td>
+    <td>Divide un texto en varios textos, dado un ancho máximo.<eg><br>P. ej.:<br>var s = "The brown fox jumps over the lazy dog"<br>var a = string.Break(s, 14)<br>for i = 0 .. a.Count()-1<br>  >`0,@i@,@a[i]@</td>
+  </tr>
+  <tr>
+    <td>string.Capitalize(str)<br><eg>Devuelve string</td>
+    <td>Cambia la primera letra de un texto a mayúscula.<eg><br>P. ej.:<br>var a = "foo"<br>a = string.Capitalize(a)<br>>@a@<br>(Imprime "Foo")</td>
+  </tr>
+  <tr>
+    <td>string.Equals(str1, str2)<br><eg>Devuelve boolean</td>
+    <td>Recibe dos parámetros de texto y devuelve true si son exactamente iguales. Devuelve false en caso contrario. Distingue entre mayúsculas y minúsculas.<eg><br>P. ej.:<br>var a = "foo"<br>?string.Equals(a, "foo")<br>  >Los textos son iguales<br>:<br>  >Los textos NO son iguales<br>// Los textos son iguales en este caso. string.Equals() da como resultado true</td>
+  </tr>
+  <tr>
+    <td>string.Format(str1, ...)<br><eg>Devuelve string</td>
+    <td>Modifica un texto reemplazando las plantillas de formato con los valores de los demás parámetros y luego devuelve el texto final compuesto. Es una función potente que admite muchas <a href="https://docs.microsoft.com/en-us/dotnet/api/system.string.format?view=net-5.0" target="_Blank">opciones de formato</a>.<eg><br>P. ej.:<br>var str = "¡Me llamo {0} y tengo {1} de poder!"<br>var result = string.Format(<br>^  str,<br>^  player.name,<br>^  totalgp<br>^)<br>>@result@</td>
+  </tr>
+  <tr>
+    <td>string.IndexOf(str, criteria)<br><eg>Devuelve integer</td>
+    <td>Recibe como parámetros una variable de texto y un criterio de texto, y encuentra la posición del criterio dentro del texto. Devuelve -1 si no se encuentra.<eg><br>P. ej.:<br>var a = Hello World!<br>var index = string.IndexOf(a, llo)<br>// index es igual a 2</td>
+  </tr>
+  <tr>
+    <td>string.IndexOf(str, criteria, startAt)<br><eg>Devuelve integer</td>
+    <td>Recibe como parámetros una variable de texto, un criterio de texto y un índice inicial. Encuentra la posición del criterio dentro del texto, pero empieza la búsqueda en 'startAt'. Devuelve -1 si no se encuentra.<eg><br>P. ej.:<br>var a = Hello World!<br>var index = string.IndexOf(a, llo, 4)<br>// index es igual a -1 porque la búsqueda empezó en la posición 4<br>// y por lo tanto no se encontró 'llo'</td>
+  </tr>
+  <tr>
+    <td>string.Join(s, [])<br>string.Join(s, [], int)<br>string.Join(s, [], int,int)<br><eg>Devuelve string</td>
+    <td>Recibe un arreglo de textos <eg>[]</eg> y lo combina en un solo texto con el separador <eg>s</eg>. Se pueden pasar parámetros enteros opcionales que especifican el <eg>índice inicial</eg> y el <eg>número de elementos</eg> que se combinan. Si no se proporcionan, se combina el arreglo completo.<eg><br>P. ej.:<br>var a = ［"Hello", "World", "!"］<br>var b = string.Join(";", a)<br>>`0,0,@b@<br>// Imprime "Hello;World;!"<br><br>P. ej. 2:<br>var a = ［"Hello", "World", "!"］<br>var b = string.Join(";", a, 1)<br>>`0,0,@b@<br>// Imprime "World;!"<br><br>P. ej. 3:<br>var a = ［"Hello", "World", "!"］<br>var b = string.Join(";", a, 0, 2)<br>>`0,0,@b@<br>// Imprime "Hello;World"</td>
+  </tr>
+  <tr>
+    <td>string.Size(str)<br><eg>Devuelve integer</td>
+    <td>Recibe como parámetro una variable de texto y calcula su longitud, en número de glifos.<eg><br>P. ej.:<br>var a = Hello World!<br>var size = string.Size(a)<br>>longitud = @size@</td>
+  </tr>
+  <tr>
+    <td>string.Split(str)<br>string.Split(str, s…)<br>string.Split(str, s…, bool)<br>string.Split(str, bool)<br><eg>Devuelve array</td>
+    <td>Recibe un texto y lo divide en un arreglo de textos, dado un conjunto de separadores <eg>s…</eg>. Si no se proporcionan separadores, el texto se divide donde haya un espacio. Un parámetro booleano opcional especifica si se deben descartar las entradas vacías.<eg><br>P. ej.:<br>var a = string.Split("Hello World !")<br>for i = 0 .. a.Count()-1<br>  >`0,@i@,［@i@］ = @a［i］@<br>// Divide el texto en: "Hello", "World", "!"<br><br>P. ej. 2:<br>var a = string.Split("Hello World !", " ", "l")<br>for i = 0 .. a.Count()-1<br>  >`0,@i@,［@i@］ = @a［i］@<br>// Divide el texto en: "He", " ", "o", "Wor", "d", "!"<br><br>P. ej. 3:<br>var a<br>a = string.Split("Hello World !","l","r",true)<br>for i = 0 .. a.Count()-1<br>  >`0,@i@,［@i@］ = @a［i］@<br>// Divide el texto en: "He", "o Wo", "d !"</td>
+  </tr>
+  <tr>
+    <td>string.Sub(str, startAt)<br><eg>Devuelve string</td>
+    <td>Recibe como parámetros una variable de texto y un índice inicial, y corta el texto desde ese punto en adelante.<eg><br>P. ej.:<br>var a = Hello World!<br>var subString = string.Sub(a, 6)<br>>subtexto = @subString@<br>// subString es igual a "World!"</td>
+  </tr>
+  <tr>
+    <td>string.Sub(str, startAt, length)<br><eg>Devuelve string</td>
+    <td>Recibe como parámetros una variable de texto, un índice inicial y una longitud, y corta el texto desde ese punto inicial hasta la longitud dada.<eg><br>P. ej.:<br>var a = Hello World!<br>var subString = string.Sub(a, 6, 3)<br>>subtexto = @subString@<br>// subString es igual a "Wor"</td>
+  </tr>
+  <tr>
+    <td>string.ToLower(str)<br><eg>Devuelve string</td>
+    <td>Cambia todas las letras de un texto a minúsculas.<eg><br>P. ej.:<br>var a = "Foo"<br>a = string.ToLower(a)<br>>@a@<br>// Imprime "foo" en la pantalla</td>
+  </tr>
+  <tr>
+    <td>string.ToUpper(str)<br><eg>Devuelve string</td>
+    <td>Cambia todas las letras de un texto a mayúsculas.<eg><br>P. ej.:<br>var a = "Foo"<br>a = string.ToUpper(a)<br>>@a@<br>// Imprime "FOO" en la pantalla</td>
+  </tr>
+  <tr><td>sys<br>‾‾‾<td>(Por el momento, el espacio de nombres sys no funciona como debería)</td></tr>
+  <tr>
+    <td>sys.cacheRemoteFiles<br><eg>boolean</td>
+    <td>Indica si los archivos importados de forma remota se deben guardar en caché entre partidas. Por defecto es <eg>true</eg>. Si se establece en false, los scripts remotos se vuelven a descargar cuando empiezas a jugar desde la pantalla de Lugares. Puede ser útil cambiarlo durante el desarrollo y la iteración de scripts nuevos que se publican de forma remota. Esta propiedad global persiste entre partidas.<eg><br>P. ej.:<br>// Usamos la tecla "up" para activar o desactivar<br>// la caché remota durante una iteración rápida<br>?key = upBegin<br>  sys.cacheRemoteFiles = !sys.cacheRemoteFiles<br>  ?sys.cacheRemoteFiles<br>    >Caché remota ACTIVADA<br>  :<br>    >Caché remota DESACTIVADA</td>
+  </tr>
+  <tr>
+    <td>sys.fileUrl<br><eg>string (solo lectura)</td>
+    <td>Obtiene la ruta de archivos actual que se usa al importar scripts. El valor por defecto depende de tu dispositivo. En PC, el valor por defecto es <eg>local</eg>. En móvil, el valor por defecto es <eg>https://StonestoryRPG.com/stonescript/</eg><eg><br>P. ej.:<br>>`0,1,fileUrl = @sys.fileUrl@</td>
+  </tr>
+  <tr>
+    <td>sys.SetFileUrl(str)<br><eg>No devuelve ningún valor</td>
+    <td>Cambia el origen de los scripts importados al usar los comandos <eg>import</eg> o <eg>new</eg>. Solo se puede llamar desde la Piedra mental y da un error si se escribe en un script importado. Acepta cualquier URL como ubicación remota, pero también acepta los valores <eg>"local"</eg> y <eg>"remote"</eg> como atajos para apuntar fácilmente a tu unidad local o al repositorio oficial de Stone Story RPG, respectivamente. Si se pasa <eg>null</eg> como parámetro, la URL de archivos vuelve al valor por defecto de tu dispositivo. Esta propiedad global persiste entre partidas.<eg><br>P. ej.:<br>sys.SetFileUrl(<br>^"https://MyCoolDomain.com/scripts/")<br>import MyCombatScript</td>
+  </tr>
+  <tr>
+    <td>sys.MindConnect()<br><eg>No devuelve ningún valor</td>
+    <td>(Función experimental) Solo funciona cuando <eg>sys.MindConnect()</eg> es la única línea de texto en tu Piedra mental. Activa una interfaz que espera una conexión de otros programas, como un script de Python. Una vez conectado, el programa externo puede ejecutar comandos de Stonescript y evaluar variables de estado del juego.<br>Más información aquí:<br><a href="https://github.com/artificial-potato/SSRPGInterface">https://github.com/artificial-potato/SSRPGInterface</a>
+  </tr>
+  <tr>
+    <td>sys.isMobile<br><eg>Devuelve bool</td>
+    <td>Devuelve <eg>true</eg> si el usuario está en Android o iOS.
+  </tr>
+  <tr>
+    <td>sys.isPC<br><eg>Devuelve bool</td>
+    <td>Devuelve <eg>true</eg> si el usuario está en Win/Mac/Linux.
+  </tr>
+  <tr>
+    <td>sys.os<br><eg>Devuelve string</td>
+    <td>El sistema operativo del usuario, como "Android", "iOS", "Linux", "OSX" o "Windows".
+  </tr>
+  <tr><td>Localización de textos<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td><td>Stonescript admite 12 idiomas en el momento de escribir esto. Unas pocas operaciones permiten que los scripts personalizados se adapten al idioma elegido por el jugador.</td></tr>
+  <tr>
+  <tr>
+    <td>te.language<br><eg>string</td>
+    <td>El código del idioma seleccionado por el jugador en los ajustes. Valores posibles: EN, PT-BR, ZH-CN, ZH-TW, FR, DE, RU, ES-LA, ES-EU, JP, KR y TK.<eg><br>P. ej.:<br>var lang = te.language<br>&gt;Idioma = @lang@</td>
+  </tr>
+  <tr>
+    <td>te.xt(str)<br><eg>Devuelve string</td>
+    <td>Traduce un texto dado en inglés al idioma seleccionado por el jugador. Si no se encuentra una versión traducida, se devuelve el texto de entrada. También se puede usar como entrada un identificador de texto (TID), aunque la extensa lista de TID queda fuera del alcance de este manual.<eg><br>P. ej.:<br>var button = ui.AddButton()<br>button.text = te.xt(Play)<br>// Cambia tu idioma en los ajustes para ver este ejemplo en acción</td>
+  </tr>
+  <tr>
+    <td>te.GetTID(str)<br><eg>Devuelve string</td>
+    <td>Devuelve el identificador de texto (TID) de un texto dado. Se espera que el texto de entrada esté en el idioma seleccionado por el jugador.<eg><br>P. ej.:<br>var tid = te.GetTID("Play")<br>>`0,1,@tid@<br>// Imprime tid_button_play en la pantalla</td>
+  </tr>
+  <tr>
+    <td>te.ToEnglish(str)<br><eg>Devuelve string</td>
+    <td>Traduce un texto dado del idioma seleccionado por el jugador al texto original en inglés. Si no se encuentra una versión traducida, se devuelve el texto de entrada.<eg><br>P. ej.:<br>>`0,1,@te.ToEnglish("Jogar")@<br>// Si en los ajustes se elige portugués, imprime "Play"<br>// en caso contrario, imprime "Jogar"</td>
+  </tr>
+  <tr><td>time (tiempo)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>time.FormatCasual(int)<br>time.FormatCasual(int,bool)<br><eg>Devuelve string</td>
+    <td>Convierte una cantidad de fotogramas en un texto de tiempo legible, como "1m 23s". El segundo parámetro (bool) es opcional; si es 'true', se maximiza la precisión del resultado.<eg><br>P. ej.:<br>>`0,0,Tiempo actual =<br>^ @time.FormatCasual(totaltime, true)@</td>
+  </tr>
+  <tr>
+    <td>time.FormatDigital(int)<br>time.FormatDigital(int,bool)<br><eg>Devuelve string</td>
+    <td>Convierte una cantidad de fotogramas en un texto de tiempo legible, como "1:23". El segundo parámetro (bool) es opcional; si es 'true', se maximiza la precisión del resultado.<eg><br>P. ej.:<br>>`0,0,Tiempo actual =<br>^ @time.FormatDigital(totaltime, true)@</td>
+  </tr>
+  <tr><td>UI<br>‾‾</td><td><br>Consulta la sección <a href="#user-interface">Interfaz de usuario</a> para más detalles sobre el sistema avanzado de UI de Stonescript. Funciones diversas del espacio de nombres <eg>ui</eg>:</td></tr>
+  <tr>
+    <td>ui.OpenInv()<br><eg>No devuelve ningún valor</td>
+    <td>Abre la pantalla de inventario.</td>
+  </tr>
+  <tr>
+    <td>ui.OpenMind()<br><eg>No devuelve ningún valor</td>
+    <td>Abre la pantalla de la Piedra mental.</td>
+  </tr>
+  <tr>
+    <td>ui.ShowBanner(str)<br>ui.ShowBanner(str,str)<br><eg>No devuelve ningún valor</td>
+    <td>Muestra el cartel animado con hasta dos mensajes. La animación del cartel se reinicia cada vez que se llama a ui.ShowBanner().<eg><br>P. ej.:<br>?time = 120<br>  ui.ShowBanner("¡Hola, mundo!")</td>
+  </tr>
+  <tr><td>vector2<br>‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>vector2.Length(x, y)<br><eg>Devuelve number</td>
+    <td>Devuelve la longitud de un vector 2D, dados sus componentes x e y.<br><eg>P. ej.:<br>var len = vector2.Length(3, 4)<br>// len es igual a 5</td>
+  </tr>
+  <tr><td></td></tr>
+  <tr><td>Otros<br>‾‾‾‾‾</td></tr>
+  <tr>
+    <td>Type(var)<br><eg>Devuelve string</td>
+    <td>Evalúa el tipo de una variable y devuelve una representación en texto. Los tipos posibles incluyen 'string', 'int', 'bool', 'function', 'object' y 'null'.<eg><br>P. ej.:<br>var a = 0<br>?Type(a) = int<br>  >La variable 'a' es un entero.</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="import"><div id="separator"><!---------------------------></div>
+
+·:·:· Importar scripts externos ·:·:·
+<font color="#bbbbbb">
+Tu script no tiene que estar entero en la Piedra mental. Stonescript permite cargar archivos externos mediante las palabras clave 'import' y 'new'. Para que los scripts externos funcionen, deben estar en tu <a href="https://stonestoryrpg.com/faq.html#Technical%20Help">carpeta de guardado</a>, dentro de una carpeta /Stonescript, y terminar en '.txt'.
+
+En el ejemplo más básico, un script externo se importa y se ejecuta como si estuviera directamente en tu Piedra mental, lo que resulta una forma cómoda de organizar los scripts de farmeo:
+<eg>
+import Rocky
+import Deadwood
+import Caves
+import Forest
+</eg>
+Cuando se importa un script, se copia en su propio contenedor y se devuelve como una referencia. Las variables declaradas en el script externo están aisladas y no interactúan con las variables de otros scripts. En este ejemplo, un script de utilidad de impresión ofrece servicios simplificados:
+<eg><f>
+// PrintUtil.txt
+func LowerLeft(x, y, color, message)
+  y = y + screen.h
+  >`@x@,@y@,@color@,@message@
+
+func LowerRight(x, y, color, message)
+  x = x + screen.w
+  y = y + screen.h
+  >`@x@,@y@,@color@,@message@
+
+// Script principal en la Piedra mental
+var print = import PrintUtil
+disable hud
+print.LowerLeft(0,-1,#ffffff,"Salud: " + hp)
+</f></eg>
+Las soluciones avanzadas pueden importar el mismo script varias veces con el comando 'new', por ejemplo, para implementar componentes o un paradigma orientado a objetos:
+<eg><f>
+// Vector.txt
+var x = 0
+var y = 0
+
+func init(_x, _y)
+  x = _x
+  y = _y
+
+func subtract(otherVect)
+  x = x - otherVect.x
+  y = y - otherVect.y
+
+// Script principal en la Piedra mental
+var vectFrom = new Components/Vector
+var vectTo = new Components/Vector
+
+vectFrom.init(5, 4)
+vectTo.init(8, 2)
+vectTo.subtract(vectFrom)
+
+>x = @vectTo.x@, y = @vectTo.y@
+</f></eg>
+Los scripts externos pueden implementar una función 'ToString()', lo que permite usarlos directamente en comandos de impresión avanzada:
+<eg><f>
+// Vector.txt
+var x = 0
+var y = 0
+
+func init(_x, _y)
+  x = _x
+  y = _y
+
+func ToString()
+  return "(" + x + ", " + y + ")"
+
+// Script principal en la Piedra mental
+var v = import Components/Vector
+v.init(3,5)
+>Vector = @v@
+</f></eg>
+Los scripts externos se pueden importar desde subcarpetas:
+<eg><f>
+import Games/Blackjack
+import Cosmetics/PetFrog
+import Cosmetics/Hats
+</f></eg>
+Aunque son similares, hay dos diferencias importantes entre 'import' y 'new'. Con 'import' se devuelve el mismo objeto cada vez. Si importas el mismo script desde varios lugares, todos usan el mismo objeto. Los scripts importados con 'new' son copias únicas, pero el cuerpo de su script solo se ejecuta 1 vez, en lugar de en cada fotograma.
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="ascii-art"><div id="separator"><!---------------------------></div>
+
+·:·:· Arte ASCII ·:·:·
+<font color="#bbbbbb">
+En Stonescript, el arte ASCII personalizado se puede incluir dentro de los scripts y dibujar en la pantalla con los comandos de impresión avanzada. Hay varios métodos para hacerlo, y algunos glifos tienen un comportamiento especial:
+<f>
+#  - Espacio en blanco. Transparencia. No se dibuja.
+\n - Salto de línea. Hace que el dibujo continúe en la línea siguiente. ADVERTENCIA: Este es un operador costoso y no se debe usar para separar líneas en dibujos grandes. Usa el bloque ascii/asciiend en su lugar.
+</f>
+
+Método 1 - Impresión avanzada
+
+Este ejemplo dibuja un círculo verde en la parte superior izquierda de la pantalla.
+<eg><f>
+>`1,0,#green,ascii
+#.-.
+(   )
+#`-´
+asciiend
+</f></eg>
+
+Método 2 - Variables
+
+Este ejemplo guarda el arte de un pez espeluznante en una variable y luego lo dibuja en rojo en la parte superior izquierda de la pantalla.
+<eg><f>
+var fishSprite
+fishSprite = ascii
+###(°_##
+#_/_ o\#
+#´  `'"#
+asciiend
+
+>`0,3,#red,@fishSprite@
+</f></eg></font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="loops"><div id="separator"><!---------------------------></div>
+
+·:·:· Bucles ·:·:·
+<font color="#bbbbbb"><f>
+
+Los bucles permiten que una sección de código se ejecute varias veces. Para crear un bucle, usa la palabra clave 'for' de esta forma:
+<eg>
+for v = a..b
+</eg>
+La variable 'v' empieza el bucle con el valor 'a' y su valor aumenta hasta llegar a 'b'; entonces el bucle termina:
+<eg>
+for i = 1..5
+  >`0,@i@,i = @i@
+</eg>
+La variable de iteración 'v' no se debe declarar antes del 'for' y está contenida en el ámbito del bucle. Sin embargo, los valores inicial y final 'a' y 'b' se pueden declarar antes del bucle:
+<eg>
+var min = 1
+var max = 4
+var sum
+sum = 0
+for j = min..max
+  sum = sum + j
+>suma = @sum@
+</eg>
+Los bucles también pueden ir en la dirección opuesta y usar números negativos:
+<eg>
+var g
+g = ""
+for k = 5..-2
+  g = g + k
+>g = @g@
+</eg>
+Los bucles se pueden anidar unos dentro de otros y combinar con expresiones matemáticas para formar algoritmos complejos:
+<eg>
+for x = 1..9
+  for y = x/2 .. x/2 + 6
+    >`@x@,@y@,*
+</eg>
+Para salir del bucle antes de tiempo, modifica la variable de iteración para que quede fuera del rango:
+<eg>
+var n
+n = ""
+for i = 1..5
+  ?i = 3
+    i = -1
+  n = n + i
+>n = @n@
+</eg>
+De forma similar, puedes salir del bucle con el comando <eg>break</eg>:
+<eg>
+for i = 1..5
+  ?i = 3
+    break
+</eg>
+Los bucles también admiten el comando <eg>continue</eg>. Cuando se llama, se saltan las instrucciones que hay debajo de <eg>continue</eg> y el bucle sigue iterando:
+<eg>
+var n
+n = ""
+for i = 1..5
+  ?i = 3
+    continue
+  n = n + i
+>n = @n@
+</eg>
+Es posible recorrer los elementos de un <a href="#arrays">arreglo</a> con esta forma:
+<eg>
+var a = [1, 2, 3]
+var n
+n = ""
+for value : a
+  n = n + value
+>n = @n@
+</eg></font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="arrays"><div id="separator"><!---------------------------></div>
+
+·:·:· Arreglos (arrays) ·:·:·
+<font color="#bbbbbb"><f>
+Los arreglos (arrays) son un tipo especial de variable. Ofrecen una forma de organizar valores y objetos de forma secuencial en una colección que se asigna a una sola variable.
+
+<table>
+  <tr>
+    <td>Operación<br>---------</td>
+    <td>Descripción<br>-----------</td>
+  </tr>
+  <tr>
+    <td>a = []</td>
+    <td>Inicializa un arreglo nuevo. Más abajo encontrarás más información.</td>
+  </tr>
+  <tr>
+    <td>a[integer]</td>
+    <td>Lee el valor en una posición dada.<br><eg>P. ej.:<br>var myArray = [10, 3]<br>?myArray[1] = 3<br>  >Sí, el valor en [1] es igual a 3</td>
+  </tr>
+  <tr>
+    <td>a.Add(value)</td>
+    <td>Añade un nuevo valor/objeto al final del arreglo.<br><eg>P. ej.:<br>var myArray = []<br>myArray.Add(10)</td>
+  </tr>
+  <tr>
+    <td>a.Clear()</td>
+    <td>Elimina todos los elementos del arreglo y lo deja vacío. Es más eficiente que volver a declarar el arreglo con [].<br><eg>P. ej.:<br>var myArray = [10, 3]<br>myArray.Clear()</td>
+  </tr>
+  <tr>
+    <td>a.Contains(value)</td>
+    <td>Determina si un valor dado está dentro del arreglo. Devuelve true si se encuentra; false en caso contrario.<br><eg>P. ej.:<br>var myArray = [10, 3]<br>?myArray.Contains(3)<br>  >Sí</td>
+  </tr>
+  <tr>
+    <td>a.Count()</td>
+    <td>Devuelve el número de elementos del arreglo.<br><eg>P. ej.:<br>var myArray = ["apple","banana"]<br>var size = myArray.Count()<br>>Tamaño del arreglo = @size@</td>
+  </tr>
+  <tr>
+    <td>a.Emplace(integer, value)</td>
+    <td>Reemplaza el valor en una posición dada por un valor nuevo.<br><eg>P. ej.:<br>var myArray = [10, 3]<br>myArray.Emplace(0, 4)<br>var value = myArray[0]<br>>El valor en [0] ahora es @value@</td>
+  </tr>
+  <tr>
+    <td>a.IndexOf(value)</td>
+    <td>Busca un valor dado dentro del arreglo. Devuelve un número entero que indica la posición de la primera aparición del valor. Si no se encuentra el valor, devuelve -1.<br><eg>P. ej.:<br>var myArray = [10, 3]<br>var index = myArray.IndexOf(3)<br>>Encontrado en la posición @index@</td>
+  </tr>
+  <tr>
+    <td>a.Insert(integer, value)</td>
+    <td>Añade un nuevo valor/objeto en una posición específica del arreglo. Los elementos a la derecha se desplazan a la posición siguiente.<br><eg>P. ej.:<br>var myArray = [10, 3]<br>myArray.Insert(1, "apple")<br>// Ahora el arreglo es [10, "apple", 3]</td>
+  </tr>
+  <tr>
+    <td>a.RemoveAt(integer)</td>
+    <td>Elimina un elemento del arreglo en una posición específica. Devuelve el valor eliminado.<br>Empieza en cero: <eg>myArray.RemoveAt(0)</eg> elimina el primer elemento.<br>Los elementos a la derecha se desplazan a la posición anterior.<br><eg>P. ej.:<br>var myArray = [1, 2, 3]<br>myArray.RemoveAt(1)<br>// Ahora el arreglo es [1, 3]</td>
+  </tr>
+  <tr>
+    <td>a.Sort()</td>
+    <td>Organiza los elementos del arreglo en orden ascendente. Si el arreglo contiene objetos de distintos tipos, también se ordena, pero no hay un resultado definido y no se garantiza que los elementos queden agrupados por tipo.<br><eg>P. ej.:<br>var myArray = ["Cherry", 2, "Apple", 1, true, false, "Banana", 3]<br>var value<br><br>myArray.Sort()<br><br>for i = 0 .. myArray.Count() - 1<br>  value = myArray[i]<br>  >`0,@i@,@value@</td>
+  </tr>
+</table>
+
+Estas son algunas de las distintas formas de inicializar y usar arreglos:
+<eg>
+var emptyCollection = []
+
+var magicNumbers = [10, 3, 0, 15, -7]
+
+var someStrings = ["apple", "banana", "cherry"]
+
+var sameButMultiLine = [
+  "apple",
+  "banana",
+  "cherry",
+]
+
+var redeclaredEachFrame
+redeclaredEachFrame = [] // No es bueno para el PC
+
+var clearedEachFrame = []
+clearedEachFrame.Clear() // Mejor para la CPU y la memoria
+
+var clearedEachLoop = []
+?loc.begin | loc.loop
+  clearedEachLoop.Clear()
+
+var multiDimensional = [[], [], []]
+
+var objectCollection = [
+  new Components/Float,
+  new Components/Float,
+  new Components/Vector,
+]
+
+var animationFrames = [ascii
+───┼
+  O/
+ /|
+ / \
+asciiend
+^,ascii
+   ---.
+  O    \
+ /|\┼───
+ / \
+asciiend
+^]
+</eg>
+
+Recorrer arreglos con un bucle:
+<eg>
+var myArray = ["Apple", "Banana", "Cherry"]
+var count
+var value
+
+count = myArray.Count()
+?count > 0
+  for i = 0 .. count - 1
+    value = myArray[i]
+    >`0,@i@,@value@
+
+// Este ejemplo imprime nombres de frutas a la izquierda de la pantalla
+</eg>
+
+Acceso multidimensional:
+<eg>
+var a = [[1,2], [3,4]]
+var value
+
+value = a[1][0]
+>Se encontró el valor @value@ en (1, 0)
+</eg></font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="custom-input"><div id="separator"><!---------------------------></div>
+
+·:·:· Entrada personalizada ·:·:·
+<font color="#bbbbbb">
+Stonescript puede leer las entradas del jugador mediante el estado del juego ?key. Esto se puede usar para controlar comportamientos avanzados, como distintos modos para la IA, pero las entradas personalizadas permiten crear experiencias completamente nuevas sobre la base de Stone Story.
+
+<eg><f>En este ejemplo, el símbolo @ se puede mover por la pantalla como el personaje principal de un clásico juego tipo Rogue. Los códigos de tecla (leftBegin, etc.) se refieren al momento inicial en que se pulsa el botón.
+
+var x = 0
+var y = 0
+
+?key = leftBegin
+  x--
+  ?x < 0
+    x = 0
+?key = rightBegin
+  x++
+
+?key = upBegin
+  y--
+  ?y < 0
+    y = 0
+?key = downBegin
+  y++
+
+>`@x@,@y@,#ffffff,@
+</f></eg>
+
+Tabla con todos los códigos de tecla disponibles:
+
+<table>
+  <tr>
+    <td>Mantenida<br>---------</td>
+    <td>Pulsada<br>-------</td>
+    <td>Soltada<br>-------</td>
+	<td>Tecla en PC<br>-----------</td>
+  </tr>
+  <tr>
+    <td>left</td>
+    <td>leftBegin</td>
+    <td>leftEnd</td>
+	<td>A o ←</td>
+  </tr>
+  <tr>
+    <td>right</td>
+    <td>rightBegin</td>
+    <td>rightEnd</td>
+	<td>D o →</td>
+  </tr>
+  <tr>
+    <td>up</td>
+    <td>upBegin</td>
+    <td>upEnd</td>
+	<td>W o ↑</td>
+  </tr>
+  <tr>
+    <td>down</td>
+    <td>downBegin</td>
+    <td>downEnd</td>
+	<td>S o ↓</td>
+  </tr>
+  <tr>
+	<td>primary</td>
+	<td>primaryBegin</td>
+	<td>primaryEnd</td>
+	<td>Clic izq., Return</td>
+  </tr>
+  <tr>
+	<td>back</td>
+	<td>backBegin</td>
+	<td>backEnd</td>
+	<td>X</td>
+  </tr>
+  <tr>
+	<td>ability1</td>
+	<td>ability1Begin</td>
+	<td>ability1End</td>
+	<td>Shift</td>
+  </tr>
+  <tr>
+	<td>ability2</td>
+	<td>ability2Begin</td>
+	<td>ability2End</td>
+	<td>Control</td>
+  </tr>
+  <tr>
+	<td>bumpL</td>
+	<td>bumpLBegin</td>
+	<td>bumpLEnd</td>
+	<td>Z</td>
+  </tr>
+  <tr>
+	<td>bumpR</td>
+	<td>bumpRBegin</td>
+	<td>bumpREnd</td>
+	<td>C</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="user-interface"><div id="separator"><!---------------------------></div>
+
+·:·:· Interfaz de usuario ·:·:·
+<font color="#bbbbbb">
+Botones, texto, animaciones... Stonescript ofrece un sistema para construir diseños complejos e interfaces de usuario de alto rendimiento. Por defecto existe un Panel "raíz" (root) invisible, en la base del sistema. Se pueden añadir otros elementos de UI al Panel raíz, incluidos otros Paneles, para formar una estructura de árbol. Todos los elementos se dibujan juntos, en un solo paso, en el orden en que se añadieron.
+<eg><f>
+root
+│
+├─ Panel
+│  ├─ Text
+│  ├─ Arte ASCII
+│  └─ Button
+│
+├─ Panel
+│  ├─ Panel
+|  |  └─ Text
+...
+</f></eg>
+
+<table>
+  <tr><td>UI<br>‾‾</td><td>Llama a las funciones del espacio de nombres <eg>ui</eg> para construir la interfaz.</td></tr>
+  <tr>
+    <td>ui.root<br><eg>Panel</td>
+    <td>El objeto de UI base sobre el que se construye todo el árbol.<eg><br>P. ej.:<br>disable hud<br>ui.root.visible = true</td>
+  </tr>
+  <tr>
+    <td>ui.AddAnim(string)<br><eg>Devuelve Anim</td>
+    <td>Añade un objeto Anim al Panel raíz. Acepta como parámetro una hoja de sprites de animación.<eg><br>P. ej.:<br>?loc.begin<br>  ui.AddAnim(ascii<br>\o)<br>%%<br>(o/<br>asciiend)</td>
+  </tr>
+  <tr>
+    <td>ui.AddButton()<br><eg>Devuelve Button</td>
+    <td>Añade un objeto Button al Panel raíz.<eg><br>P. ej.:<br>func OnPressed()<br>  > ¡Hola, mundo!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = Púlsame<br>  button.SetPressed(OnPressed)</td>
+  </tr>
+  <tr>
+    <td>ui.AddPanel()<br><eg>Devuelve Panel</td>
+    <td>Añade un objeto Panel al Panel raíz. Los Paneles son un tipo de objeto importante, ya que sirven de contenedores para otros elementos.<eg><br>P. ej.:<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.color = #red</td>
+  </tr>
+  <tr>
+    <td>ui.AddStyle()<br><eg>Devuelve int</td>
+    <td>Añade un estilo nuevo que se puede usar para dibujar Componentes rectangulares, como Paneles y Botones. Devuelve el número de ID del nuevo estilo. Está protegido contra añadir el mismo estilo varias veces; en ese caso no cambia nada y se devuelve el mismo ID. Como distintos scripts pueden llamar a ui.AddStyle(), se recomienda guardar el ID en una variable en lugar de escribir números de estilo fijos en el script.<eg><br>P. ej.:<br>var customStyle = ui.AddStyle("<br>^123<br>^456<br>^789")<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.style = customStyle</td>
+  </tr>
+  <tr>
+    <td>ui.AddText()<br>ui.AddText(string)<br><eg>Devuelve Text</td>
+    <td>Añade un objeto Text al Panel raíz.<eg><br>P. ej.:<br>?loc.begin<br>  var t = ui.AddText()<br>  t.text = "¡Hola, mundo!"</td>
+  </tr>
+  <tr>
+    <td>ui.Clear()<br><eg>No devuelve ningún valor</td>
+    <td>Elimina todos los elementos de UI del contenedor principal.<eg><br>P. ej.:<br>?key = backBegin<br>  ui.Clear()</td>
+  </tr>
+  <tr><td><br>Component<br>‾‾‾‾‾‾‾‾‾</td><td><br>Component es un tipo base para todos los demás tipos de UI. Esto significa que los demás elementos (Paneles, Text, Botones y Anim) tienen todos las siguientes propiedades:</td></tr>
+  <tr>
+    <td>component.x<br><eg>integer</td>
+    <td>La posición X del componente relativa a su posición de anclaje (dock).</td>
+  </tr>
+  <tr>
+    <td>component.y<br><eg>integer</td>
+    <td>La posición Y del componente relativa a su posición de anclaje (dock).</td>
+  </tr>
+  <tr>
+    <td>component.w<br><eg>integer</td>
+    <td>El ancho del componente. El valor por defecto varía según el tipo de objeto.<br><eg>P. ej.:<br>button.w = string.Size(button.text) + 4<br>// Ajusta el tamaño de un botón a su texto actual, +2 a cada lado</td>
+  </tr>
+  <tr>
+    <td>component.h<br><eg>integer</td>
+    <td>La altura del componente. El valor por defecto es 5.<br><eg>P. ej.:<br>panel.h = panel.parent.h<br>// Iguala la altura de un panel a la de su panel padre</td>
+  </tr>
+  <tr>
+    <td>component.absoluteX<br>component.absoluteY<br><eg>integer<br>solo lectura</td>
+    <td>La posición del componente relativa a la pantalla.<br><eg>P. ej.:<br>var t<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.anchor = bottom_right<br>  p.dock = bottom_right<br>  t = ui.AddText("Foo")<br>  p.Add(t)<br>`0,1,Pos. relativa = @t.x@,@t.y@<br>>`0,2,Pos. absoluta = @t.absoluteX@,@t.absoluteY@</td>
+  </tr>
+  <tr>
+    <td>component.anchor<br><eg>string</td>
+    <td>Propiedad de diseño automático que representa el pivote interno del componente. Indica al sistema de UI cómo posicionar el componente con respecto a sí mismo. El valor por defecto es "center_center". Valores posibles: top_left, top_center, top_right, center_left, center_center, center_right, bottom_left, bottom_center y bottom_right.</td>
+  </tr>
+  <tr>
+    <td>component.dock<br><eg>string</td>
+    <td>Propiedad de diseño automático similar a <eg>anchor</eg>. Sin embargo, <eg>dock</eg> representa el pivote externo, o la posición dentro del padre en la que se coloca el componente. En caso de duda, usa el mismo valor tanto para <eg>anchor</eg> como para <eg>dock</eg>, que es la situación más común.<br><eg>P. ej.:<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.anchor = top_right<br>  p.dock = top_right<br>  p.w = 20<br>  p.h = 9<br>  var t = ui.AddText("HelloWorld!")<br>  t.anchor = left_bottom<br>  t.dock = bottom_left<br>  t.x = 2<br>  t.h = t.lines.Count() + 1<br>  p.Add(t)</td>
+  </tr>
+  <tr>
+    <td>component.ax<br><eg>string</td>
+    <td>La parte X de <eg>anchor</eg>. Valores posibles: left, center y right.</td>
+  </tr>
+  <tr>
+    <td>component.ay<br><eg>string</td>
+    <td>La parte Y de <eg>anchor</eg>. Valores posibles: top, center y bottom.</td>
+  </tr>
+  <tr>
+    <td>component.dx<br><eg>string</td>
+    <td>La parte X de <eg>dock</eg>. Valores posibles: left, center y right.</td>
+  </tr>
+  <tr>
+    <td>component.dy<br><eg>string</td>
+    <td>La parte Y de <eg>dock</eg>. Valores posibles: top, center y bottom.<br><eg>P. ej.:<br>var p<br>?loc.begin<br>  p = ui.AddPanel()<br>  p.ax = right<br>  p.ay = top<br>  p.dx = right<br>  p.dy = top</td>
+  </tr>
+  <tr>
+    <td>component.parent<br><eg>Panel<br>solo lectura</td>
+    <td>Referencia al Panel padre del componente. Puede referirse al Panel <eg>root</eg> si el componente se creó pero nunca se añadió a otro Panel. Cuando se llama a <eg>panel.Add(component)</eg>, el padre del componente cambia.</td>
+  </tr>
+  <tr>
+    <td>component.visible<br><eg>varios tipos<br>bool/string</td>
+    <td>Visibilidad del componente. El valor por defecto es "inherit". Valores posibles: true, false e inherit. Si se establece en 'true', el componente siempre es visible, sin importar el estado de su padre. Si se establece en 'false', el componente es invisible, sin importar su padre. Sin embargo, si se establece en 'inherit', el componente sigue la visibilidad de su padre.</td>
+  </tr>
+  <tr>
+    <td>component.Recycle()<br><eg>No devuelve ningún valor</td>
+    <td>Quita el componente de su Panel padre. Se reutilizará en futuras llamadas a ui.Add_(). Todas las variables que hagan referencia al elemento reciclado se deben poner en null o reasignar para evitar errores.</td>
+  </tr>
+  <tr><td><br>Panel > Component<br>‾‾‾‾‾</td><td><br>Los Paneles son Componentes rectangulares que sirven de contenedores para otros Componentes. Una cadena de Paneles añadidos unos a otros forma una estructura de árbol.</td></tr>
+  <tr>
+    <td>panel.children<br><eg>Component[]</td>
+    <td>Arreglo con todos los componentes hijos que se han añadido al Panel con <eg>panel.Add()</eg>.</td>
+  </tr>
+  <tr>
+    <td>panel.clip<br><eg>bool</td>
+    <td>Indica si los límites del Panel se deben usar para restringir el dibujo de los componentes hijos. Si es true, no se dibujan las partes de los componentes hijos que quedan fuera de los límites del Panel.<br><eg>P. ej.:<br>var p<br>?loc.begin<br>  p = ui.AddPanel()<br>  p.w = 4<br>  p.h = 3<br>  var t = ui.AddText("The quick brown fox jumps<br>^ over the lazy dog.")<br>  p.Add(t)<br><br>?time%30 < 15<br>  p.clip = true<br>:<br>  p.clip = false</td>
+  </tr>
+  <tr>
+    <td>panel.color<br><eg>string</td>
+    <td>El color del panel, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.</td>
+  </tr>
+  <tr>
+    <td>panel.style<br><eg>int</td>
+    <td>Número de ID del estilo actual del Panel. El valor por defecto es 1. Valores posibles de -8 a 8. Se pueden añadir más estilos con <eg>ui.AddStyle()</eg></td>
+  </tr>
+  <tr>
+    <td>panel.Add(Component)<br>panel.Add(Component, int)<br><eg>No devuelve ningún valor</td>
+    <td>Añade un Componente a un Panel. El Componente pasa a ser hijo del Panel y el Panel pasa a ser el padre del Componente. El orden en que se añaden los elementos a un Panel afecta al orden de dibujo. Los Componentes se pueden insertar en una posición de orden específica mediante el parámetro entero opcional. Sin ese parámetro, el Componente se añade como último hijo del Panel. Esta función también se puede usar para cambiar el orden de dibujo de Componentes que ya son hijos del Panel.</td>
+  </tr>
+  <tr>
+    <td>panel.Clear()<br><eg>No devuelve ningún valor</td>
+    <td>Elimina todos los elementos de UI del Panel. Los Componentes que se quitan de esta forma se reciclan en el sistema de UI y se reutilizarán en futuras llamadas a ui.Add_(). Todas las variables que hagan referencia a esos elementos se deben poner en null o reasignar para evitar errores.</td>
+  </tr>
+  <tr>
+    <td>panel.Remove(Component)<br>panel.Remove(int)<br><eg>No devuelve ningún valor</td>
+    <td>Quita un Componente específico de un Panel, o quita el Componente en un número de índice especificado. Los Componentes que se quitan de esta forma se reciclan en el sistema de UI y se reutilizarán en futuras llamadas a ui.Add_(). Todas las variables que hagan referencia a esos elementos se deben poner en null o reasignar para evitar errores.</td>
+  </tr>
+  <tr><td><br>Text > Component<br>‾‾‾‾</td><td><br>Cuadro de texto de varias líneas. Admite metadatos de color.</td></tr>
+  <tr>
+    <td>text.align<br><eg>string</td>
+    <td>La alineación/justificación del texto dentro del cuadro. El valor por defecto es "left". Valores posibles: left, center y right.</td>
+  </tr>
+  <tr>
+    <td>text.color<br><eg>string</td>
+    <td>El color del texto, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.</td>
+  </tr>
+  <tr>
+    <td>text.lines<br><eg>string[]</td>
+    <td>Arreglo de textos con las líneas de texto ya divididas después de que el cuadro de texto ha dado formato a su contenido. No incluye los metadatos de color.</td>
+  </tr>
+  <tr>
+    <td>text.text<br><eg>string</td>
+    <td>El contenido completo del cuadro de texto. Una parte del texto se puede colorear con los metadatos [color=#rrggbb][/color].<br><eg>P. ej.:<br>?loc.begin<br>  var t = ui.AddText()<br>  t.text = "Hello [color=#red]World[/color]!"</td>
+  </tr>
+  <tr><td><br>Button > Component<br>‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>button.text<br><eg>string</td>
+    <td>El texto que aparece dentro del botón.<br><eg>P. ej.:<br>button.text = player.name<br>// ¡Pon tu nombre en el botón!</td>
+  </tr>
+  <tr>
+    <td>button.tcolor<br><eg>string</td>
+    <td>El color del texto dentro del botón, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.<br><eg>P. ej.:<br>button.tcolor = #ff0000<br>// Cambia a rojo el color del texto del botón</td>
+  </tr>
+  <tr>
+    <td>button.bcolor<br><eg>string</td>
+    <td>El color del borde del botón, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.<br><eg>P. ej.:<br>>@button.bcolor@<br>button.bcolor = #880000<br>// Imprime el color actual del borde y luego lo cambia a rojo oscuro</td>
+  </tr>
+  <tr>
+    <td>button.hcolor<br><eg>string</td>
+    <td>El color de resaltado del botón cuando está pulsado, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.<br><eg>P. ej.:<br>?loc.begin<br>  var b = ui.AddButton()<br>  b.hcolor = #yellow</td>
+  </tr>
+  <tr>
+    <td>button.sound<br><eg>string</td>
+    <td>El <a href="#sounds">efecto de sonido</a> que suena cuando se pulsa el botón. Por defecto es "confirm".<br><eg>P. ej.:<br>button.sound = buy<br>// Cambia el botón para que reproduzca el sonido de compra al pulsarlo</td>
+  </tr>
+  <tr>
+    <td>button.style<br><eg>int</td>
+    <td>Número de ID del estilo actual del Botón. El valor por defecto es 1. Valores posibles de -8 a 8. Se pueden añadir más estilos con <eg>ui.AddStyle()</eg></td>
+  </tr>
+  <tr>
+    <td>button.SetPressed(f)<br><eg>función de callback</td>
+    <td>Asigna una función que se llama cuando se pulsa el botón. La función puede tener cualquier número de parámetros (incluso ninguno). Cuando se llama a la función, el primer parámetro es una referencia al propio botón.<br><eg>P. ej.:<br>var button1<br>var button2<br>func OnPressed(btn)<br>  ?btn = button1<br>    >Se pulsó el botón 1<br>  :<br>    >Se pulsó el botón 2<br><br>?loc.begin<br>  button1 = ui.AddButton()<br>  button1.y = 1<br>  button1.SetPressed(OnPressed)<br><br>  button2 = ui.AddButton()<br>  button2.y = 6<br>  button2.SetPressed(OnPressed)</td>
+  </tr>
+  <tr>
+    <td>button.SetDown(f)<br><eg>función de callback</td>
+    <td>Similar a .SetPressed(), .SetDown() asigna una función que se llama cuando empieza la pulsación del botón (primer contacto del usuario).</td>
+  </tr>
+  <tr>
+    <td>button.SetUp(f)<br><eg>función de callback</td>
+    <td>Similar a .SetPressed(), .SetUp() asigna una función que se llama cuando la pulsación termina encima del botón (último contacto del usuario).<br><eg>P. ej.:<br>func OnDown()<br>  > ¡Abajo!<br><br>func OnUp()<br>  > ¡Arriba!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = Púlsame<br>  button.SetDown(OnDown)<br>  button.SetUp(OnUp)</td>
+  </tr>
+  <tr><td><br>Anim > Component<br>‾‾‾‾</td><td><br>Animaciones de hojas de sprites ASCII que se pueden añadir a la UI.</td></tr>
+  <tr>
+    <td>anim.color<br><eg>string</td>
+    <td>El color de la animación, en <a href="https://htmlcolorcodes.com/" target="_blank">formato hexadecimal RGB</a>.</td>
+  </tr>
+  <tr>
+    <td>anim.duration<br><eg>int</td>
+    <td>Duración de la animación, en fotogramas.</td>
+  </tr>
+  <tr>
+    <td>anim.flipX<br><eg>bool</td>
+    <td>Si es true, voltea el arte horizontalmente, sobre su pivote.</td>
+  </tr>
+  <tr>
+    <td>anim.flipY<br><eg>bool</td>
+    <td>Si es true, voltea el arte verticalmente, sobre su pivote.</td>
+  </tr>
+  <tr>
+    <td>anim.frame<br><eg>int</td>
+    <td>Fotograma de la animación que se está dibujando. Se puede cambiar para poner la animación en un fotograma específico.</td>
+  </tr>
+  <tr>
+    <td>anim.gamePause<br><eg>bool</td>
+    <td>Si es true, la animación pausa automáticamente la reproducción si el jugador pausa el juego, y la reanuda si el jugador sale de la pantalla de pausa.</td>
+  </tr>
+  <tr>
+    <td>anim.loop<br><eg>bool</td>
+    <td>Si es true, la animación vuelve a empezar desde el principio en cuanto llega al final de su duración.</td>
+  </tr>
+  <tr>
+    <td>anim.playing<br><eg>bool<br>solo lectura</td>
+    <td>Verdadero si la animación se está reproduciendo.</td>
+  </tr>
+  <tr>
+    <td>anim.paused<br><eg>bool<br>solo lectura</td>
+    <td>Verdadero si la animación se está reproduciendo, pero se ha pausado con una llamada a <eg>anim.Pause()</eg>.</td>
+  </tr>
+  <tr>
+    <td>anim.pivotX<br>anim.pivotY<br><eg>int</td>
+    <td>Desplazamiento adicional del pivote que se puede usar para ajustar con precisión dónde se dibuja el arte ASCII con respecto a su posición.</td>
+  </tr>
+  <tr>
+    <td>anim.playOnStart<br><eg>bool</td>
+    <td>Si es true, la animación empieza a reproducirse lo antes posible.</td>
+  </tr>
+  <tr>
+    <td>anim.AddLayer(string)<br><eg>Devuelve Anim</td>
+    <td>Añade un nuevo sprite ASCII encima de este. A medida que la animación se reproduce (o su fotograma se cambia con <eg>anim.frame</eg>), todas las capas permanecen sincronizadas. Cada capa tiene su propio conjunto de propiedades de color, pivote, etc. Las ventajas de usar capas de animación para arte ASCII complejo incluyen un mejor rendimiento y una mejor calidad del código. Si la animación se recicla, todas las capas se limpian a la vez.<eg><br>P. ej.:<br>var a = ui.AddAnim(asciiArtA)<br>var layer2 = a.AddLayer(asciiArtB)<br>layer2.color = #bbbbbb</td>
+  </tr>
+  <tr>
+    <td>anim.Load(string)<br><eg>No devuelve ningún valor</td>
+    <td>Asigna una nueva hoja de sprites ASCII.</td>
+  </tr>
+  <tr>
+    <td>anim.Pause()<br><eg>No devuelve ningún valor</td>
+    <td>Suspende la reproducción de la animación en su fotograma actual. Una llamada posterior a <eg>anim.Play()</eg> reanuda la reproducción.</td>
+  </tr>
+  <tr>
+    <td>anim.Play()<br><eg>No devuelve ningún valor</td>
+    <td>Empieza a reproducir la animación, o reanuda la reproducción si se había pausado.<br><eg>P. ej.:<br>var dance<br>?loc.begin<br>  dance = ui.AddAnim(ascii<br>(O/<br>%%<br>\O)<br>asciiend)<br>  dance.duration = 20<br>  dance.loop = true<br>  dance.Play()</td>
+  </tr>
+  <tr>
+    <td>anim.Stop()<br><eg>No devuelve ningún valor</td>
+    <td>Suspende la reproducción y devuelve la animación a su primer fotograma.</td>
+  </tr>
+  <tr><td><br>Canvas > Component<br>‾‾‾‾‾‾</td><td><br>Contenedor optimizado para dibujar glifos y colores arbitrarios.</td></tr>
+  <tr>
+    <td>canvas.blend<br><eg>string</td>
+    <td>El modo de fusión del lienzo (canvas) al combinarse con los elementos que tiene detrás. Valores posibles: Opaque, Multiply, Divide, Add, Subtract. El valor por defecto es "opaque".<br><eg>P. ej.:<br>var filter1 = ui.AddCanvas()<br>var filter2 = ui.AddCanvas()<br>filter1.w = screen.w<br>filter1.h = screen.h<br>filter2.w = screen.w<br>filter2.h = screen.h<br><br>filter1.blend = multiply
+<br>filter1.SetFG(#aa5555)<br>filter1.SetBG(#dddddd)<br><br>filter2.blend = add
+<br>filter2.SetFG(#aa6600)<br>filter2.SetBG(#662200)</td>
+  </tr>
+  <tr>
+    <td>canvas.Get(int,int)<br><eg>Devuelve string</td>
+    <td>Devuelve el glifo en una posición específica x,y del lienzo.</td>
+  </tr>
+  <tr>
+    <td>canvas.Set(str)<br><eg>No devuelve ningún valor</td>
+    <td>Rellena todo el lienzo con un glifo dado.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("X")</td>
+  </tr>
+  <tr>
+    <td>canvas.Set(int,int,str)<br><eg>No devuelve ningún valor</td>
+    <td>Cambia una posición específica x,y del lienzo a un glifo dado.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set(0, 0, "A")</td>
+  </tr>
+  <tr>
+    <td>canvas.Set(int,int, fg,str)<br>canvas.Set(int,int, fg,bg,str)<br><eg>No devuelve ningún valor</td>
+    <td>Variantes para cambiar el lienzo en una posición específica y, a la vez, establecer los colores de primer plano y de fondo.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  for x = 0..canvas.w<br>    for y = 0..canvas.h<br>      var fg = color.Random()<br>      var bg = color.Random()<br>      canvas.Set(x, y, fg, bg, ▄)</td>
+  </tr>
+  <tr>
+    <td>canvas.SetFG(color)<br><eg>No devuelve ningún valor</td>
+    <td>Establece un color de primer plano en todo el lienzo.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("R")<br>  canvas.SetFG(#red)</td>
+  </tr>
+  <tr>
+    <td>canvas.SetFG(int,int, color)<br><eg>No devuelve ningún valor</td>
+    <td>Cambia el color de primer plano en una posición específica x,y.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("X")<br>  canvas.SetFG(2, 1, #ff00ff)<br></td>
+  </tr>
+  <tr>
+    <td>canvas.SetBG(color)<br><eg>No devuelve ningún valor</td>
+    <td>Establece un color de fondo en todo el lienzo.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("g")<br>  canvas.SetBG(#00aa00)</td>
+  </tr>
+  <tr>
+    <td>canvas.SetBG(int,int, color)<br><eg>No devuelve ningún valor</td>
+    <td>Cambia el color de fondo en una posición específica x,y.<br><eg>P. ej.:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("X")<br>  canvas.SetBG(2, 1, #yellow)</td>
+  </tr>
+</table></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="tips"><div id="separator"><!---------------------------></div>
+
+·:·:· Consejos ·:·:·
+<font color="#bbbbbb">
+<f>El espacio (sangría) importa al definir lo que ocurre como resultado de las comparaciones '?' (ámbito).</f>
+
+<f>El script se puede cambiar en mitad de una partida pulsando 'M' en el teclado.</f>
+
+<f>El botón de encendido en la parte superior derecha de la Piedra mental ACTIVA/DESACTIVA el script.</f>
+
+<f>Si se llama a varios comandos equip, se aplica el último.</f>
+
+<f>El script se ejecuta 30 veces por segundo (una vez por fotograma).</f>
+
+<f>Para experimentar con distintos scripts, se recomienda copiarlos en un editor de texto externo, como el Bloc de notas.</f>
+
+<f>Los atajos habituales, como Ctrl+A, Ctrl+C y Ctrl+V, son útiles.</f>
+
+<f>Mantener pulsada la tecla Tab en el juego te da mucha información sobre el estado del juego y muestra una lista de errores recientes de Stonescript.</f>
+
+<f>Un comando de impresión se puede dividir en varias líneas usando '\n' en el texto.</f>
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="default-script"><div id="separator"><!---------------------------></div>
+
+·:·:· Script predeterminado ·:·:·
+<font color="#bbbbbb"><f>
+import UI/MindstoneButton
+
+?hp < 7
+  activate potion
+?loc = caves
+  equipL sword
+  equipR shield
+  ?foe = boss
+    equip crossbow
+</f></font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="ability_ids"><div id="separator"><!---------------------------></div>
+
+·:·:· Apéndice - ID de recarga de habilidades ·:·:·
+<font color="#bbbbbb"><f>
+<table>
+  <tr>
+    <td>Objeto<br>------</td>
+    <td>ID de recarga<br>-------------</td>
+    <td><br></td>
+  </tr>
+  <tr>
+    <td>Talismán de éter</td>
+    <td>"talisman_aether"</td>
+  </tr>
+  <tr>
+    <td>Bardiche</td>
+    <td>"bardiche"</td>
+  </tr>
+  <tr>
+    <td>Escudo de embestida</td>
+    <td>"bash"</td>
+  </tr>
+  <tr>
+    <td>Espada del dios caído</td>
+    <td>"blade"</td>
+  </tr>
+  <tr>
+    <td>Devorar (fuego ceniciento)</td>
+    <td>"cinderwisp"</td>
+  </tr>
+  <tr>
+    <td>Máscara sectaria</td>
+    <td>"mask"</td>
+  </tr>
+  <tr>
+    <td>Escudo veloz</td>
+    <td>"dash"</td>
+  </tr>
+  <tr>
+    <td>Talismán de fuego</td>
+    <td>"talisman_fire"</td>
+  </tr>
+  <tr>
+    <td>Hacha</td>
+    <td>"hatchet"</td>
+  </tr>
+  <tr>
+    <td>Martillo pesado</td>
+    <td>"heavy_hammer"</td>
+  </tr>
+  <tr>
+    <td>Varuleta</td>
+    <td>"lollipop_wand"</td>
+  </tr>
+  <tr>
+    <td>Piedra mental</td>
+    <td>"mind"</td>
+  </tr>
+  <tr>
+    <td>Bastón de lucha</td>
+    <td>"quarterstaff"</td>
+  </tr>
+  <tr>
+    <td>Brazo de esqueleto</td>
+    <td>"skeleton_arm"</td>
+  </tr>
+  <tr>
+    <td>Devorar (tejevacío)</td>
+    <td>"voidweaver"</td>
+  </tr>
+  <tr>
+    <td>Varita catastrófica</td>
+    <td>"wand_aether"</td>
+  </tr>
+  <tr>
+    <td>Varita explosiva</td>
+    <td>"wand_fire"</td>
+  </tr>
+  <tr>
+    <td>Varita de escarcha</td>
+    <td>"wand_ice"</td>
+  </tr>
+  <tr>
+    <td>Varita de plaga</td>
+    <td>"wand_poison"</td>
+  </tr>
+  <tr>
+    <td>Varita de reinicio</td>
+    <td>"wand_vigor"</td>
+  </tr>
+  <tr>
+    <td>Varita de gravedad</td>
+    <td>"wand_stone"</td>
+  </tr>
+  <tr>
+    <td>Bastón agarrante</td>
+    <td>"staff_aether"</td>
+  </tr>
+  <tr>
+    <td>Bastón infernal</td>
+    <td>"staff_fire"</td>
+  </tr>
+  <tr>
+    <td>Bastón de la eternidad</td>
+    <td>"staff_ice"</td>
+  </tr>
+  <tr>
+    <td>Bastón de frenesí</td>
+    <td>"staff_poison"</td>
+  </tr>
+  <tr>
+    <td>Bastón preventivo</td>
+    <td>"staff_vigor"</td>
+  </tr>
+  <tr>
+    <td>Bastón acrobático</td>
+    <td>"staff_stone"</td>
+  </tr>
+  <tr>
+    <td>Pala</td>
+    <td>"shovel"</td>
+  </tr>
+</table>
+</f></font>
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="sounds"><div id="separator"><!---------------------------></div>
+
+·:·:· Apéndice - Efectos de sonido ·:·:·
+<font color="#bbbbbb">
+Stonescript puede reproducir efectos de sonido del juego, según una lógica personalizada.
+
+<eg><f>En este ejemplo, el sonido 'unequip' se reproduce cada vez que el jugador pierde salud:
+
+var lasthp = hp
+?hp < lasthp
+  play unequip
+lasthp = hp</f></eg>
+
+La mayoría de los sonidos tienen variaciones que se reproducen al azar o en secuencia. Si el mismo sonido se reproduce más de una vez en un solo fotograma, se ignora. Si se reproducen más de 5 sonidos por segundo, se limitan.
+
+Esta es la lista completa de sonidos disponibles en Stone Story RPG:
+
+acronian_cultist_power_up
+air_hiss
+ant_attack
+ant_death
+ant_hill
+ant_walk
+auggie_voice
+bang_go_forward
+bardiche_cast
+bat_attack
+bat_attack_small
+bat_death
+bat_death_small
+bat_wing
+bat_wing_small
+bearer3_talk
+bearer4_talk
+bearer4_talk_evolving
+bearer5_talk
+bearer_attack
+bearer_attack_hit
+bearer_death
+bearer_evolving
+bearer_scream
+bearer_stealing
+bearer_super_attack
+bell_ringer_attack
+bell_ringer_attack_hit
+blade_drag
+blade_glow
+blade_pallas_attack
+blade_raise
+bomb_cart_explosion
+bomb_cart_fuse
+bomb_cart_move
+boo_voice
+booklet_close
+booklet_open
+booklet_turn_page
+bronze_gate_close
+bronze_gate_locked
+bronze_gate_open
+bronze_guardian_attack1
+bronze_guardian_attack2
+bronze_guardian_attack3
+bronze_guardian_attack4
+bronze_guardian_death
+bronze_guardian_ears_ring
+bronze_guardian_fuse
+bronze_guardian_helmet
+bronze_guardian_power_up
+bronze_guardian_pulling_hammer
+bronze_guardian_removing_hammer
+bronze_guardian_steps
+bronze_guardian_turbine
+buy
+click
+confirm
+controller_death
+controller_whip_attack
+controller_whip_hit
+cross_deadwood_bump
+cross_deadwood_row
+cross_deadwood_splash
+crossbow_cast
+crossbow_hit
+cult_guard_attack
+cult_guard_attack_hit
+cult_marksman_attack
+cult_marksman_attack_hit
+cult_sorcerer_attack
+cult_sorcerer_attack_hit
+cultist_death
+devolved_talk
+dog_bark
+dominotaur_awake
+dominotaur_death
+dominotaur_whip_attack
+dominotaur_whip_hit
+dysangelos_guidance
+dysangelos_guidance_1
+dysangelos_guidance_2
+dysangelos_guidance_3
+dysangelos_intro_talk
+elementalist_aether_attack
+elementalist_aether_attack_hit
+elementalist_aether_blink
+elementalist_death
+elementalist_evolving
+elementalist_fire_attack
+elementalist_fire_attack_hit
+elementalist_fire_blink
+elementalist_ice_attack
+elementalist_ice_attack_hit
+elementalist_ice_blink
+elementalist_poison_attack
+elementalist_poison_attack_hit
+elementalist_poison_blink
+elementalist_vigor_attack
+elementalist_vigor_attack_hit
+elementalist_vigor_blink
+epilogue_devolving
+epilogue_talk
+epliogue_player_evolves
+equip
+error
+falling_stonefolk
+fire_beast_1
+fire_beast_2
+fire_elemental_attack
+fire_elemental_attack_hit
+fire_elemental_awake
+fire_elemental_death
+fire_geyser
+fire_orbs
+first_controller
+fissure_break_apart
+fissure_unmake
+flying_serpent_loop
+frog
+ghost_attack
+ghost_attack_small
+ghost_death
+ghost_death_small
+ghost_loop
+ghost_loop_small
+ghost_tomb_death
+giant_ice_elemental_attack
+grappling_cast
+grappling_hit
+grappling_idle
+hammer_cast
+hammer_hit
+hans_scream
+hans_talk_intro
+hans_talk_reward
+hatchet_cast
+hatchet_hit
+haunted_gate_key_bounce_1
+haunted_gate_key_bounce_2
+haunted_gate_key_bounce_3
+haunted_gate_key_into_gate
+haunted_gate_npc_voice
+haunted_gate_opening
+haunted_gate_point_lost
+haunted_gate_shuffle
+haunted_gate_shuffle_fast
+haunted_gate_torch_off
+haunted_gate_torch_on
+haunted_gate_try_to_open
+ice_elemental_attack
+ice_elemental_attack_hit
+ice_elemental_awake
+ice_elemental_death
+ice_pillar
+insta_kill
+key_drop
+ki_eater_attack
+ki_eater_attack_hit
+ki_eater_awake
+ki_eater_death
+ki_gobbler_attack
+ki_gobbler_attack_hit
+ki_gobbler_awake
+ki_gobbler_death
+ki_slerper_attack
+ki_slerper_attack_hit
+ki_slerper_awake
+ki_slerper_death
+ki_slerper_walk
+level_up
+life_gain
+logo_full
+logo_short
+lost_item_boost
+mask_summon_1
+mask_summon_2
+metal_drop
+mindstone_found
+mindstone_off
+mindstone_on
+mine_walker_attack_a
+mine_walker_attack_b
+mine_walker_attack_hit
+mine_walker_awake
+mine_walker_death
+mine_walker_helmet_break
+mine_walker_step
+morel_punch
+mosquito_attack
+mosquito_death
+mosquito_loop
+mushroom_boss_awake
+mushroom_boss_death
+mushroom_boss_fat_slam
+mushroom_boss_punch
+mushroom_boss_shoot
+mushroom_boss_split
+nagaraja_attack_eat
+nagaraja_attack_lick
+nagaraja_attack_swallow
+nagaraja_awake_roar
+nagaraja_awake_swallow
+nagaraja_awake_tongue_1
+nagaraja_awake_tongue_2
+nagaraja_choir
+nagaraja_dead
+nagaraja_poison_attack
+nagaraja_poison_attack_hit
+nagaraja_tongue_damaged
+nagaraja_tongue_lift
+nagaraja_tongue_smell
+nagaraja_tongue_wrap
+nagaraja_wail
+nagaraja_wail_brick
+open_note
+paint_splat
+pallas_voice
+perfected_attack
+perfected_attack_hit
+perfected_death
+perfected_defense
+perfected_energy_ball
+perfected_energy_ball_hit
+perfected_fly_end
+perfected_fly_loop
+perfected_fly_start
+perfected_summon
+perfected_talk
+pickup_bronze
+pickup_stone
+pickup_success
+pickup_tar
+pickup_wood
+player_death
+player_hit
+player_kick
+player_punch
+poison_adept_attack
+poison_adept_attack_hit
+poison_powerup
+potion_berserk
+potion_cleansing
+potion_defensive
+potion_experience
+potion_healing
+potion_invisibility
+potion_lightning
+potion_lucky
+potion_strength
+potion_vampiric
+progress_1
+progress_2
+progress_3
+progress_4
+progress_5
+progress_6
+progress_7
+progress_8
+progress_9
+prompt_choice
+quarterstaff_cast
+quest_stone_jump
+quest_stone_unlock
+ranting_tree_halt
+ranting_tree_talk_again
+ranting_tree_talk_avenge
+ranting_tree_talk_extra
+ranting_tree_talk_get_out
+ranting_tree_talk_halt
+ranting_tree_talk_how_dare
+ranting_tree_talk_impressive
+ranting_tree_talk_very_well
+scarab_awake
+scarab_bite
+scarab_death
+scarab_horn
+scarab_wings
+scorpion_death
+scotty_a_pleasure
+scotty_a_worthy_opponent
+scotty_deuced
+scotty_failte_back
+scotty_getting_good
+scotty_grr
+scotty_guess_which
+scotty_hell_be_back
+scotty_intro
+scotty_lets_harden
+scotty_make_ye_guess
+scotty_noo_jist
+scotty_out_of_treasure
+scotty_perhaps_the_rules
+scotty_pick_some_treasure
+scotty_shall_we_up
+scotty_there_he_is
+scotty_we_have_wee_use
+scotty_well_met
+scotty_well_then
+scotty_wizard
+scotty_wrong_choice
+scout_arrives
+scout_dialog
+scout_focus
+scout_leaves
+scout_wing
+serpent_attack
+serpent_death
+serpent_handler_release
+serpent_hiss
+serpent_slither
+shield_dash
+shop_door_enter
+shop_door_open
+shovel_cast
+sightstone_cast
+skeletimmy_attack
+skeletimmy_death
+skeleton_boss_arm1
+skeleton_boss_arm2
+skeleton_boss_arm_reconnect
+skeleton_boss_arm_woosh
+skeleton_boss_attack
+skeleton_boss_awake
+skeleton_boss_bone_bounce
+skeleton_boss_death
+skeleton_boss_hand_slam
+skeleton_boss_idle
+skeleton_boss_legs_die
+skeleton_boss_summon_minions
+skeletony_attack
+skeletony_awake_a
+skeletony_awake_b
+skeletony_death
+skeletony_walk
+slave_npc
+slave_outro_chatter
+slave_outro_transition
+slave_outro_voice
+smithy_hammer
+smithy_hammer_fail
+snail_attack
+snail_attack_small
+snail_death
+snail_death_small
+snail_walk
+soul_stone
+soul_stone_drop
+spider_attack
+spider_boss_attack
+spider_boss_awake
+spider_boss_death
+spider_death
+spider_death_small
+spider_eggs_spawn
+spider_walk
+stone_throw_cast
+stone_throw_hit
+sword_cast
+sword_hit
+talisman_reveal
+temple_npc_chant
+temple_npc_clear_throat
+temple_npc_talk
+torch_cast
+torch_hit
+torch_idle
+treasure_close
+treasure_drop
+treasure_drop_common
+treasure_drop_epic
+treasure_drop_giant
+treasure_drop_humble
+treasure_drop_rare
+treasure_item_blue
+treasure_item_cyan
+treasure_item_green
+treasure_item_lost
+treasure_item_pop
+treasure_item_rainbow
+treasure_item_red
+treasure_item_show
+treasure_item_yellow
+treasure_open
+tree_boss_attack
+tree_boss_awake
+tree_boss_death
+tree_boss_idle
+tree_boss_spike
+triskelion_fuse
+ui_starfirst
+ui_starnew
+ui_starold1
+ui_starold2
+ui_starold3
+ui_starold4
+unequip
+uulaa_voice
+wand_aether_cast
+wand_aether_hit
+wand_air_cast
+wand_air_hit
+wand_cast
+wand_drop
+wand_fire_cast
+wand_fire_hit
+wand_hit
+wand_ice_cast
+wand_ice_hit
+wand_poison_cast
+wand_poison_hit
+wand_vigor_cast
+wand_vigor_hit
+waterfall_hook_hit
+waterfall_land
+waterfall_rope_grab
+waterfall_rope_swing
+waterfall_splash
+worm_rider_hop
+xp_tick
+yeti_attack
+yeti_attack_flick
+yeti_attack_hit
+yeti_awake_blow
+yeti_awake_explosion
+yeti_awake_inhale
+yeti_awake_lick
+yeti_blow
+yeti_blow_ice_wall
+yeti_death
+yeti_inhale
+yeti_inhale_lick
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="music"><div id="separator"><!---------------------------></div>
+
+·:·:· Apéndice - Música ·:·:·
+<font color="#bbbbbb">
+Stonescript puede reproducir pistas de música del juego, según una lógica personalizada. Las pistas disponibles dependen de la plataforma.
+<eg><f>
+?loc.begin | loc.loop
+  music.Play(temple_0)</f></eg>
+
+Esta es la lista completa de música disponible en Stone Story RPG:
+
+<eg>Mina sofocante</eg>
+bronze_guardian_3
+bronze_guardian_4
+bronze_guardian_5
+bronze_guardian_cyan
+bronze_mine_0
+bronze_mine_1
+bronze_mine_2
+bronze_mine_3
+bronze_mine_4
+bronze_mine_5
+bronze_mine_cyan
+slave_outro_climb
+slave_outro_loop
+
+<eg>Cuevas del terror</eg>
+caustic_caves
+spider_boss
+
+<eg>Cañón Leñoseco</eg>
+cross_deadwood_river
+cross_deadwood_wind
+deadwood_0
+deadwood_1
+deadwood_2
+deadwood_3
+deadwood_4
+deadwood_5
+deadwood_cyan
+tree_boss
+waterfall_descent
+poena
+
+<eg>Salas encantadas</eg>
+skeleton_boss
+undead_crypt_0
+undead_crypt_1
+undead_crypt_2
+undead_crypt_3
+undead_crypt_4
+undead_crypt_5
+undead_crypt_cyan
+undead_crypt_intro
+
+<eg>Cresta helada</eg>
+bridge_broken
+bridge_crossing
+icy_ridge_0
+icy_ridge_1
+icy_ridge_2
+icy_ridge_3
+icy_ridge_4
+icy_ridge_5
+icy_ridge_cyan
+yeti
+
+<eg>Bosque de setas</eg>
+fire_loop
+fungus_forest_0
+fungus_forest_1
+fungus_forest_2
+fungus_forest_3
+fungus_forest_4
+fungus_forest_5
+fungus_forest_cyan
+mushroom_boss
+mushroom_boss_cyan
+shop
+
+<eg>Planicie rocosa</eg>
+rocky_plateau_0
+rocky_plateau_1
+rocky_plateau_2
+rocky_plateau_3
+rocky_plateau_4
+rocky_plateau_5
+rocky_plateau_epilogue
+rocky_plateau_fight
+rocky_plateau_talk
+
+<eg>Templo</eg>
+nagaraja
+temple_0
+temple_1
+temple_2
+temple_3
+temple_4
+temple_5
+temple_cyan
+
+<eg>Eventos</eg>
+event_fall
+event_hamartia
+event_spring
+event_stonejam
+event_summer
+event_winter
+
+<eg>Otros</eg>
+credits
+main_menu
+bone_factory
+osteophone
+uulaa
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="ambient"><div id="separator"><!---------------------------></div>
+
+·:·:· Apéndice - Sonidos ambientales ·:·:·
+<font color="#bbbbbb">
+Stonescript puede reproducir varias capas de audio ambiental de fondo, según una lógica personalizada.
+<eg><f>
+?loc.begin
+  ambient.Stop()
+  ambient.Add(ambient_crypt)</f></eg>
+
+Esta es la lista completa de audio ambiental disponible en Stone Story RPG:
+
+ambient_mines
+ambient_caves
+ambient_bronze_gate
+ambient_deadwood
+ambient_mushroom
+ambient_bridge
+ambient_icy
+ambient_cave
+ambient_rocky
+ambient_temple
+ambient_crypt
+ambient_haunted_gate
+ambient_pallas
+waterfall_a
+waterfall_b
+waterfall_c
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<div id="scripts"><div id="separator"><!---------------------------></div>
+
+·:·:· Apéndice - Todos los scripts importables ·:·:·
+<font color="#bbbbbb">
+import Chisel
+import CozyCave
+import Fishing
+import TrainAdventure
+
+import Components/MapGenV3
+import Components/OVERHAUL
+import Components/Rainbowifier
+import Components/Vector
+
+import Cosmetics/67abilities
+import Cosmetics/Acrocorn
+import Cosmetics/AcronianGuardian
+import Cosmetics/AuroraBorealis
+import Cosmetics/BadApple
+import Cosmetics/Balloon
+import Cosmetics/Beach
+import Cosmetics/Bolesh
+import Cosmetics/CandyFall
+import Cosmetics/CaveParty
+import Cosmetics/cDonut
+import Cosmetics/ChristmasTree
+import Cosmetics/ChrWings
+import Cosmetics/ConfettiHead
+import Cosmetics/CruiseShip
+import Cosmetics/CultGroup
+import Cosmetics/DragonWorm
+import Cosmetics/Drill
+import Cosmetics/Explosion
+import Cosmetics/FireFly
+import Cosmetics/Fireworks
+import Cosmetics/FrogInvasion
+import Cosmetics/Giftbag
+import Cosmetics/HHCandyDecor
+import Cosmetics/Infected
+import Cosmetics/Knight
+import Cosmetics/Mech
+import Cosmetics/MidnightFarmer
+import Cosmetics/MineManager
+import Cosmetics/MinersSupport
+import Cosmetics/MushroomAnt
+import Cosmetics/MushroomHead
+import Cosmetics/Party
+import Cosmetics/PartyNoisemaker
+import Cosmetics/pirat
+import Cosmetics/Portobello
+import Cosmetics/POW
+import Cosmetics/Prismatic2
+import Cosmetics/PumpkinCarving
+import Cosmetics/Pumpkins
+import Cosmetics/quips
+import Cosmetics/SantaFlyingSleigh
+import Cosmetics/SillyGoose
+import Cosmetics/SleepyStonehead
+import Cosmetics/Snailwarrior
+import Cosmetics/SpookyScarySkeletons
+import Cosmetics/SpringBloom
+import Cosmetics/StoneClause
+import Cosmetics/StoneheadFall
+import Cosmetics/StoneHeadless
+import Cosmetics/StonePhone
+import Cosmetics/Storm
+import Cosmetics/SummerCorona
+import Cosmetics/SuperStoneHead
+import Cosmetics/TheSun
+import Cosmetics/Turret
+import Cosmetics/TwinSuns
+import Cosmetics/WavyScarf
+import Cosmetics/WitchBroom
+
+import Foes/FlowerFoes
+import Foes/PallasCrown
+import Foes/PumpkinWraith
+import Foes/SurferGuardian
+
+import Games/2048
+import Games/Arena
+import Games/Asteroids
+import Games/Blackjack
+import Games/Boarding
+import Games/BurgerRush
+import Games/cColorTetris
+import Games/cGomoku
+import Games/cTetris
+import Games/DigitsPuzzle
+import Games/DungeonCrawler
+import Games/FeedABat
+import Games/FlyupText
+import Games/FrogBog
+import Games/FrogJump
+import Games/GetawayDriver
+import Games/GrowPlants
+import Games/KiJo
+import Games/KillerRPG
+import Games/Metallophone
+import Games/Minesweeper
+import Games/PlayCards
+import Games/PlayingCards
+import Games/Rhythm
+import Games/Simon
+import Games/Snake
+import Games/SpearThrowing
+import Games/SSRPGIdle
+import Games/Stone-dle
+import Games/StoneasaurGame
+import Games/StoneBoxman
+import Games/StoneDungeon
+import Games/Stonemon
+import Games/Sudoku
+import Games/SudokuEnchant
+import Games/SwordGame
+import Games/TowerDefense
+import Games/UnpossibleQuiz
+import Games/WhackaMole
+
+import Hats/BEEGhead
+import Hats/CalaveritaDeAzucar
+import Hats/CatHat
+import Hats/ChefHat
+import Hats/Cordiceps
+import Hats/DefectFaceplate
+import Hats/DiscoVisor
+import Hats/DragonHead
+import Hats/Dysanhead
+import Hats/Enchanthead
+import Hats/Fedora
+import Hats/GlitchHead
+import Hats/Headphones
+import Hats/Helmet
+import Hats/HrimnirHair
+import Hats/IroncladMask
+import Hats/JesterHat
+import Hats/LanternTalisman
+import Hats/Mughead
+import Hats/MushroomHat
+import Hats/NewWaveHat
+import Hats/PirateHat
+import Hats/RainbowWitch
+import Hats/ReindeerHead
+import Hats/SantaHat
+import Hats/ShuffleHat
+import Hats/SilentSkull
+import Hats/Skully
+import Hats/StarCloak
+import Hats/TennaHat
+import Hats/Tonimator-800
+import Hats/Treeman
+import Hats/WitchHat
+
+import Pets/Bear
+import Pets/Bird
+import Pets/BlackHole
+import Pets/Boo
+import Pets/Bunny
+import Pets/CatBalloon
+import Pets/CatWithReffer
+import Pets/CavePets
+import Pets/Chick
+import Pets/Crab
+import Pets/Cranius
+import Pets/Dog
+import Pets/Dracula
+import Pets/Dragon
+import Pets/Fly
+import Pets/FoesNoMore
+import Pets/Frog
+import Pets/JackOLantern
+import Pets/LegsTurkey
+import Pets/Mushroom
+import Pets/OiiaCat
+import Pets/Panda
+import Pets/ParasolaNimbus
+import Pets/PartyDominitaur
+import Pets/Pomeranian
+import Pets/PortableBar
+import Pets/RoyaltyDeliverer
+import Pets/Seagull
+import Pets/Skully
+import Pets/Snail
+import Pets/Snake
+import Pets/SnowBunny
+import Pets/Snowman
+import Pets/Spider
+import Pets/SpringBuddy
+import Pets/Stick_Bug
+import Pets/Stonehead
+import Pets/Sun
+import Pets/TarPusher
+import Pets/Wisp
+
+import UI/A2S
+import UI/BetterInfo2
+import UI/BetterText
+import UI/BonsaiTimer
+import UI/BorderClock
+import UI/BossBar
+import UI/BossGauge
+import UI/BossHealthBar
+import UI/BragMeter
+import UI/Calculator
+import UI/CDTime
+import UI/ClickAbilities
+import UI/damageFlash
+import UI/DragController
+import UI/EdiCustomUI
+import UI/FaceHUD
+import UI/FoeStateTracker
+import UI/FreeChestTracker
+import UI/HauntedGate
+import UI/InfoFloat
+import UI/ItemName
+import UI/LiveSplit
+import UI/MindstoneButton
+import UI/MiniMap
+import UI/MusicBox
+import UI/OkamiroyUtils
+import UI/PefWindow
+import UI/PlayerStateTracker
+import UI/RecordPlayer
+import UI/ScrollText
+import UI/StealMeter
+import UI/ToolBelt
+import UI/VisualStatusEffects
+import UI/ChiselFiles/Additional Documentation
+import UI/ChiselFiles/SetLayer
+import UI/FancyUI/colour
+import UI/FancyUI/fancyui
+import UI/FancyUI/print
+
+import Weapons/AR
+import Weapons/ArmorGenerator
+import Weapons/EmbueDaggers
+import Weapons/IceCannon
+import Weapons/LanternTalisman
+import Weapons/MajPack
+import Weapons/MajVines
+import Weapons/OilLamp
+import Weapons/PsyCrusher
+import Weapons/RecoilKick
+import Weapons/RootBats
+import Weapons/Scythe
+import Weapons/ShockwaveWhip
+import Weapons/SpellBook
+</font>
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+<font color="#505050">
+Copyright Martian Rex, Inc. 2020
+
+</font>
+</div>
+
+<br>
+</body></html>

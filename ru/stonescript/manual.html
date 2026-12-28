@@ -24,12 +24,13 @@
 <f>
 <div id="logo"><a href="https://StoneStoryRPG.com" target="_blank"><img src="https://stonestoryrpg.com/capsule_b_231x87.png" alt="Stone Story RPG" align="middle"></a></div>
 
+<answer><center><a href="https://stonestoryrpg.com/stonescript/manual.html">English</a> | <a href="https://stonestoryrpg.com/es/stonescript/manual.html">Español</a> | <a href="https://stonestoryrpg.com/jp/stonescript/manual.html">日本語</a> | Русский</center></answer>
 <div id="title-separator"><!---------------------------></div>
 
 <center>· ·:·: Stonescript :·:· ·</center>
 <div id="title-separator"><!---------------------------></div>
-<center><font color="#808080">v4.11.2 - 2025/02/23</font></center>
-<answer><center><a href="https://stonestoryrpg.com/ru/stonescript">введение</a> | руководство | <a href="https://stonestoryrpg.com/stonescript/beta.html">beta</a>  ·:·  <a href="https://stonestoryrpg.com/releasenotes">release notes</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
+<center><font color="#808080">v4.37.0 - 2026/12/07</font></center>
+<answer><center><a href="https://stonestoryrpg.com/ru/stonescript">введение</a> | руководство  ·:·  <a href="https://stonestoryrpg.com/releasenotes">release notes</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
 <center><font color="#808080">      _ ______________________ _            
   ,:´      \____        __.---<font color="#ffffff">,.</font> `.         
  :.!  __________\_______\__`--<font color="#ffffff">`´</font>__ \        
@@ -181,7 +182,7 @@
   </tr>
   <tr>
     <td>?loc.begin</td>
-    <td>Это условие истинно только на самом первом кадре игры, когда time = 0, до любых других вычислений. Ложно при цикле Уробороса. Полезно, чтобы переопределять переменные.<eg><br>Например:<br>var i<br>?loc.begin<br>  i = 0<br>  ?loc = caves<br>    i = -100</eg></td>
+    <td>Это условие истинно только на самом первом кадре локации, когда time = 0, до любых других вычислений. Ложно при цикле Уробороса. Полезно, чтобы переопределять переменные.<eg><br>Например:<br>var i<br>?loc.begin<br>  i = 0<br>  ?loc = caves<br>    i = -100</eg></td>
   </tr>
   <tr>
     <td>?loc.loop</td>
@@ -189,7 +190,11 @@
   </tr>
   <tr>
     <td>?loc.isQuest</td>
-    <td>Истинно, если сейчас игрок находится на специальной локации из легенды или специального задания, в ином случае ложно.<eg><br>Например:<br>?loc.isQuest<br>  &gt;`0,1,Мы на специальной квестовой локаци</eg></td>
+    <td>Истинно, если сейчас игрок находится на специальной локации из легенды или специального задания, в ином случае ложно.<eg><br>Например:<br>?loc.isQuest<br>  &gt;`0,1,Мы на специальной квестовой локации</eg></td>
+  </tr>
+  <tr>
+    <td>?loc.twoWay</td>
+    <td>Истинно, если на этой локации игрок может менять направление, в ином случае ложно.<eg><br>Например:<br>?loc.twoWay<br>  &gt;`0,1,Здесь можно развернуться</eg></td>
   </tr>
   <tr>
     <td>loc.averageTime</td>
@@ -348,6 +353,22 @@
     <td>Числовое значение нынешнего состояния предмета, и количество кадров, которое предмет провел в этом состоянии.<eg><br>Например:<br>&gt;`0,1,@item.left.state@:@item.left.time@<br>&gt;`0,2,@item.right.state@:@item.right.time@</eg></td>
   </tr>
   <tr>
+    <td>?item.smallLeft<br>?item.smallRight</td>
+    <td>Малый предмет, надетый рядом с левой или правой рукой. Малые предметы - это талисманы, рунные камни и камни душ. В Ascension некоторое снаряжение открывает малый слот: Крылья (Wings), Длинный лук (Longbow) и Короткий лук (Shortbow) открывают левый, а Маска культиста (Cultist Mask) - правый. Значение пустое, если в этом слоте нет предмета.<eg><br>Например:<br>&gt;`0,1,Малый слева:@item.smallLeft@<br>&gt;`0,2,Малый справа:@item.smallRight@</eg></td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.gp<br>?item.smallRight.gp</td>
+    <td>Сила оружия (GP / Gear Power) предмета в левом или правом малом слоте. Значение равно -1, если в этом слоте нет предмета.<eg><br>Например:<br>&gt;`0,1,GP малого слева:@item.smallLeft.gp@<br>&gt;`0,2,GP малого справа:@item.smallRight.gp@</eg></td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.id<br>?item.smallRight.id</td>
+    <td>ID предмета в левом или правом малом слоте. Значение пустое, если в этом слоте нет предмета.<eg><br>Например:<br>&gt;`0,1,ID малого слева:@item.smallLeft.id@<br>&gt;`0,2,ID малого справа:@item.smallRight.id@</eg></td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.state<br>?item.smallLeft.time<br>?item.smallRight.state<br>?item.smallRight.time</td>
+    <td>Числовое значение нынешнего состояния предмета в малом слоте, и количество кадров, которое предмет провел в этом состоянии. Значения равны -1, если в этом слоте нет предмета.<eg><br>Например:<br>&gt;`0,1,@item.smallLeft.state@:@item.smallLeft.time@<br>&gt;`0,2,@item.smallRight.state@:@item.smallRight.time@</eg></td>
+  </tr>
+  <tr>
     <td>?item.potion</td>
     <td>Ваше зелье в данный момент. Строка включает "auto", если в котле включен автозалив.<eg><br>Например:<br>?item.potion ! empty &amp; item.potion = auto<br>  activate potion</eg></td>
   </tr>
@@ -362,6 +383,14 @@
   <tr>
     <td>?pickup.z</td>
     <td>Положение подбираемого объекта по координате Z.<eg><br>Например:<br>?pickup.z &gt; 7<br>  equipL star stone</eg></td>
+  </tr>
+  <tr>
+    <td>?pickup.count</td>
+    <td>Количество подбираемых объектов в пределах 46 единиц впереди игрока.<eg><br>Например:<br>?pickup.count &gt; 0<br>  equipL star stone</eg></td>
+  </tr>
+  <tr>
+    <td>?pickup.GetCount(int)</td>
+    <td>Количество подбираемых объектов в пределах указанного числа единиц впереди игрока. Передайте отрицательное число, чтобы посчитать объекты позади игрока. Замаскированный мимик считается подбираемым объектом.<eg><br>Например:<br>?pickup.GetCount(-20) &gt; 0<br>  &gt;`0,1,Позади меня что-то лежит</eg></td>
   </tr>
   <tr>
     <td>?armor</td>
@@ -456,8 +485,8 @@
     <td>Состояние <a href="https://stonestoryrpg.com/ru/stonescript/manual.html#custom-input">кастомной клавиши ввода</a>.<eg><br>Данный код выведет нажатую в данный момент клавишу:<br>&gt;@key@</eg></td>
   </tr>
   <tr>
-    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.bronze<br>?res.crystals</td>
-    <td>Количество ресурсов в инвентаре у игрока.<eg><br>Например:<br>?loc = Deadwood<br>  &gt;Wood = @res.wood@<br><br>Или:<br>&gt;`0,1,#magenta, ♦ @res.crystals@</eg></td>
+    <td>?lbtime</td>
+    <td>Номер кадра, на котором была пройдена локация, для таблицы рекордов. Остается равным 0, пока босс локации не побежден.<eg><br>Например:<br>&gt;`0,0,Время для таблицы рекордов = @lbtime@</eg></td>
   </tr>
   <tr>
     <td>?player.direction</td>
@@ -468,12 +497,20 @@
     <td>Количество кадров, за которое игрок сдвинется на одну позицию вперед.<eg><br>&gt;`0,1,Скорость: @player.framesPerMove@</eg></td>
   </tr>
   <tr>
+    <td>player.moveX<br>player.moveZ<br>player.moveAddX<br>player.moveAddZ</td>
+    <td>Информация о текущем движении игрока. <eg>moveX</eg> и <eg>moveZ</eg> показывают скорость (шагов в секунду) в единицах по 30 (игра работает с частотой 30 кадров в секунду). <eg>moveAddX</eg> и <eg>moveAddZ</eg> показывают накопленный бонус движения: когда он достигает 30, игрок делает шаг.<eg><br>&gt;`0,1,MoveX=@player.moveX@<br>&gt;`0,2,MoveZ=@player.moveZ@<br>&gt;`0,3,MoveAddX=@player.moveAddX@<br>&gt;`0,4,MoveAddZ=@player.moveAddZ@</eg></td>
+  </tr>
+  <tr>
     <td>player.name</td>
     <td>Имя игрока.<eg><br>Данный пример показывает имя игрока над его головой:<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>&gt;o@x@,-2,@name@</eg></td>
   </tr>
   <tr>
     <td>player.GetNextLegendName()</td>
-    <td>Следующая разблокированная легенда, которую игрок еще не прошел.<eg></eg></td>
+    <td>Следующая разблокированная легенда, которую игрок еще не прошел.</td>
+  </tr>
+  <tr>
+    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.coin<br>?res.bronze<br>?res.crystals</td>
+    <td>Количество ресурсов в инвентаре у игрока.<eg><br>Например:<br>?loc = Deadwood<br>  &gt;Wood = @res.wood@<br><br>Или:<br>&gt;`0,1,#magenta, ♦ @res.crystals@</eg></td>
   </tr>
   <tr>
     <td>?rng</td>
@@ -524,12 +561,28 @@
     <td>Возвращает количество кадров, которое призванное существо провело в нынешнем состоянии. Индекс не является необходимым параметром и по умолчанию равен нулю (первому призванному). Возвращает -1, если по данному индексу нет призывов.<eg><br>Например:<br>&gt;`0,1,Summon time:@summon.GetTime()@</eg></td>
   </tr>
   <tr>
+    <td>?trap</td>
+    <td>Ближайшая к игроку ловушка, впереди или позади, в пределах 48 единиц. Значение содержит ID, состояние и дистанцию ловушки. Оно пустое, если поблизости нет ловушек.<eg><br>Например:<br>?trap<br>  &gt;`0,1,Ловушка: @trap@</eg></td>
+  </tr>
+  <tr>
+    <td>?trap.id</td>
+    <td>Вид ближайшей ловушки: trap_proximity_spikes, trap_timed_blade или trap_linked_crush. У всех ловушек одного вида одинаковый ID. Значение пустое, если поблизости нет ловушек.<eg><br>Например:<br>?trap.id = trap_timed_blade<br>  &gt;`0,1,Лезвия!</eg></td>
+  </tr>
+  <tr>
+    <td>?trap.state</td>
+    <td>Состояние ближайшей ловушки: 0 - бездействует, 1 - взведена и вот-вот ударит, 2 - бьет. Значение равно -1, если поблизости нет ловушек.<eg><br>Например:<br>?trap.state = 1<br>  &gt;`0,1,Осторожно!</eg></td>
+  </tr>
+  <tr>
+    <td>?trap.distance</td>
+    <td>Дистанция между игроком и центром ближайшей ловушки. Значение положительное, если ловушка впереди, и отрицательное, если позади. Ловушка занимает несколько единиц, поэтому игрок может стоять прямо на ней. Значение равно 9999, если поблизости нет ловушек.<eg><br>Например:<br>?trap.distance &gt; 0 &amp; trap.distance &lt; 10<br>  ?trap.state &gt; 0<br>    &gt;`0,1,Подождем ловушку</eg></td>
+  </tr>
+  <tr>
     <td>?totalgp</td>
     <td>Общая сила оружия (GP / Gear Power) инвентаря игрока, рассчитанная с учетом уровня и зачарований предметов.<eg><br>Например:<br>&gt;Мои GP = @totalgp@</eg></td>
   </tr>
   <tr>
     <td>?time</td>
-    <td>Номер нынешнего кадра локации.<eg><br>Например:<br>?time % 300 = 0<br>  &gt;Это сообщение выводится каждые 10 минут.</eg></td>
+    <td>Номер нынешнего кадра локации.<eg><br>Например:<br>?time % 300 = 0<br>  &gt;Это сообщение выводится каждые 10 секунд.</eg></td>
   </tr>
   <tr>
     <td>?totaltime</td>
@@ -537,7 +590,7 @@
   </tr>
   <tr>
     <td>time.msbn</td>
-    <td>Время в формате Unix показывает кол-во миллисекунд, прошедших с <br>00:00:00 1 января 1970 года. Не учитывает високосные года. Возвращает объект типа BigNumber.<eg><br>Например:<br>&gt;@time.msbn@</eg></td>
+    <td>Время в формате Unix показывает кол-во миллисекунд, прошедших с <br>00:00:00 1 января 1970 года (UTC). Не учитывает секунды координации. Возвращает объект типа BigNumber.<eg><br>Например:<br>&gt;@time.msbn@</eg></td>
   </tr>
   <tr>
     <td>time.year, time.month, time.day, time.hour, time.minute, time.second</td>
@@ -560,7 +613,7 @@
 <table>
   <tbody><tr>
     <td>activate (ability)</td>
-    <td>Активирует способность предмета. Параметр (ability) может принимать следующие значения: potion, P, left, L, right, R. Также работает с ID способностей.<eg><br>Например:<br>activate R<br>(активирует способность правого предмета, например, топора)</eg></td>
+    <td>Активирует способность предмета. Параметр (ability) может принимать следующие значения: potion, P, left, L, right, R, smallLeft, sL, smallRight, sR. Также работает с ID способностей.<eg><br>Например:<br>activate R<br>(активирует способность правого предмета, например, топора)<br><br>Или:<br>activate sL<br>(активирует способность предмета в левом малом слоте, например, огненного талисмана рядом с Крыльями)</eg></td>
   </tr>
   <tr>
     <td>brew (ingredients)</td>
@@ -572,11 +625,11 @@
   </tr>
   <tr>
     <td>equipL (str)</td>
-    <td>Снаряжает вас предметом в левую руку, который лучше всех подходит под заданные критерии.<eg><br>Например:<br>equipL poison d_sword</eg></td>
+    <td>Снаряжает вас предметом в левую руку, который лучше всех подходит под заданные критерии. Если открыт левый малый слот, малый предмет попадет туда (см. item.smallLeft).<eg><br>Например:<br>equipL poison d_sword</eg></td>
   </tr>
   <tr>
     <td>equipR (str)</td>
-    <td>Снаряжает вас предметом в правую руку, который лучше всех подходит под заданные критерии.<eg><br>Например:<br>equipR vigor shield</eg></td>
+    <td>Снаряжает вас предметом в правую руку, который лучше всех подходит под заданные критерии. Если открыт правый малый слот, малый предмет попадет туда (см. item.smallRight).<eg><br>Например:<br>equipR vigor shield</eg></td>
   </tr>
   <tr>
     <td>equip @var@</td>
@@ -644,15 +697,23 @@
   </tr>
   <tr>
     <td>enable abilities</td>
-    <td>Возвращает возможность активации способностей, вызванную "disable abilities".</td>
+    <td>Возвращает возможность активации способностей, отключенную предыдущей командой "disable abilities".</td>
   </tr>
   <tr>
     <td>disable banner</td>
-    <td>Отключает отображение баннера с названием локации в начале забега.</td>
+    <td>Отключает отображение горизонтального баннера с названием локации, который появляется в начале и в конце локации.</td>
   </tr>
   <tr>
     <td>enable banner</td>
     <td>Возвращает отображение баннера с названием локации.</td>
+  </tr>
+  <tr>
+    <td>disable diagnostics</td>
+    <td>Отключает отображение состояния игры и диагностики. На ПК эту информацию можно увидеть, удерживая клавишу Tab. Данная команда позволяет управлять ею через Stonescript.</td>
+  </tr>
+  <tr>
+    <td>enable diagnostics</td>
+    <td>Включает отображение состояния игры и диагностики. На ПК эту информацию можно увидеть, удерживая клавишу Tab. Данная команда позволяет управлять ею через Stonescript.</td>
   </tr>
   <tr>
     <td>disable hud (opts)</td>
@@ -696,7 +757,7 @@
   </tr>
   <tr>
     <td>disable player</td>
-    <td>Скрывает игрока. Нет эффекта во время боя, изменение исключительно косметическое.</td>
+    <td>Скрывает игрока. Не влияет на бой, изменение исключительно косметическое.</td>
   </tr>
   <tr>
     <td>enable player</td>
@@ -704,7 +765,7 @@
   </tr>
   <tr>
     <td>play (sound) (pitch)</td>
-    <td>Проигрывает <a href="https://stonestoryrpg.com/ru/stonescript/manual.html#sounds">звуковой эффект</a> с (необязательным) уровнем питча. По умолчанию питч равен 100.<eg><br>Например:<br>?key = primary<br>  play buy<br>?key = up<br>  play buy 200<br><br>Или:<br>var pitch<br>?time%30 = 0<br>  pitch = rng/100 + 50<br>  &gt;@pitch@<br>  play buy @pitch@</eg></td>
+    <td>Проигрывает <a href="https://stonestoryrpg.com/ru/stonescript/manual.html#sounds">звуковой эффект</a> с (необязательным) уровнем питча. По умолчанию питч равен 100: большие значения повышают тон, меньшие - понижают.<eg><br>Например:<br>?key = primary<br>  play buy<br>?key = up<br>  play buy 200<br><br>Или:<br>var pitch<br>?time%30 = 0<br>  pitch = rng/100 + 50<br>  &gt;@pitch@<br>  play buy @pitch@</eg></td>
   </tr>
 </tbody></table></font>
 <a href="https://stonestoryrpg.com/ru/stonescript/manual.html#"><font color="#505050">^К началу</font></a>
@@ -774,7 +835,7 @@ immune_to_physical
   </tr>
   <tr>
     <td style="min-width: 3em"> &amp;</td>
-    <td>Логические оператор И.<eg><br>Например:<br>?loc=caves &amp; foe=boss</eg></td>
+    <td>Логический оператор И.<eg><br>Например:<br>?loc=caves &amp; foe=boss</eg></td>
   </tr>
   <tr>
     <td style="min-width: 3em"> |</td>
@@ -782,7 +843,7 @@ immune_to_physical
   </tr>
   <tr>
     <td style="min-width: 3em"> &gt;</td>
-    <td>Сравнение 'больше чем'. Можно использовать, например, со сложностью локаици, количеством врагов, здоровьем, и т.д.<eg><br>Например:<br>?foe.count &gt; 10<br>  equip shiny bardiche</eg></td>
+    <td>Сравнение 'больше чем'. Можно использовать, например, со сложностью локации, количеством врагов, здоровьем, и т.д.<eg><br>Например:<br>?foe.count &gt; 10<br>  equip shiny bardiche</eg></td>
   </tr>
   <tr>
     <td style="min-width: 3em"> &lt;</td>
@@ -935,7 +996,7 @@ func TestScope(a)
 
 TestScope(3)
 </eg>
-Когда функции вызывают другие функции или сами себя, создается стек выполнения, который может расти до необъятных размеров, пока игра ен вылетит. Для того, чтобы сберечь ресурсы компьютера, в Stonescript есть лимит стека (215), и при его превышении будет выброшено исключение.
+Когда функции вызывают другие функции или сами себя, создается стек выполнения, который может расти до необъятных размеров, пока игра не вылетит. Для того, чтобы сберечь ресурсы компьютера, в Stonescript есть лимит стека (215), и при его превышении будет выброшено исключение.
 </f></font>
 
 <a href="https://stonestoryrpg.com/ru/stonescript/manual.html#"><font color="#505050">^К началу</font></a>
@@ -963,19 +1024,19 @@ TestScope(3)
   </tr>
   <tr><td><br>BigNumber<br>‾‾‾‾‾‾‾‾‾</td><td><br>BigNumber (БольшоеЧисло) - специальный тип объекта, дающий возможность работать с большими числами размером выше 32 бит. Хоть они и могут содержать только положительные и отрицательные целочисленные значения, операции с ними работают как с дробными, так и с обычными целыми числами наравне с другими числами типа BigNumber.</td></tr>
   <tr>
-    <td>b.Add(num)<br>b.Add(BigNumber)<br><eg>Возвращает itself</eg></td>
+    <td>b.Add(num)<br>b.Add(BigNumber)<br><eg>Возвращает сам себя</eg></td>
     <td>Прибавляет число к BigNumber (+)<br><eg>Например:<br>var bn = math.BigNumber(12)<br>bn.Add(5)<br>&gt;@bn@<br>// 17</eg></td>
   </tr>
   <tr>
-    <td>b.Sub(num)<br>b.Sub(BigNumber)<br><eg>Возвращает itself</eg></td>
+    <td>b.Sub(num)<br>b.Sub(BigNumber)<br><eg>Возвращает сам себя</eg></td>
     <td>Вычитает число из BigNumber (-)<br><eg>Например:<br>var bn = math.BigNumber(12)<br>bn.Sub(5)<br>&gt;@bn@<br>// 7</eg></td>
   </tr>
   <tr>
-    <td>b.Mul(num)<br>b.Mul(BigNumber)<br><eg>Возвращает itself</eg></td>
+    <td>b.Mul(num)<br>b.Mul(BigNumber)<br><eg>Возвращает сам себя</eg></td>
     <td>Умножает BigNumber на число (*)<br><eg>Например:<br>var myBigNum1 = math.BigNumber(12)<br>var myBigNum2 = math.BigNumber(12)<br>myBigNum1.Mul(5)<br>myBigNum2.Mul(1.5)<br>&gt;@myBigNum1@ @myBigNum2@<br>// 60 18</eg></td>
   </tr>
   <tr>
-    <td>b.Div(num)<br>b.Div(BigNumber)<br><eg>Возвращает itself</eg></td>
+    <td>b.Div(num)<br>b.Div(BigNumber)<br><eg>Возвращает сам себя</eg></td>
     <td>Делит BigNumber на число (/)<br><eg>Например:<br>var myBigNum1 = math.BigNumber(12)<br>var myBigNum2 = math.BigNumber(12)<br>myBigNum1.Div(5)<br>myBigNum2.Div(1.5)<br>&gt;@myBigNum1@ @myBigNum2@<br>// 2 8</eg></td>
   </tr>
   <tr>
@@ -1042,7 +1103,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>draw.Box(x, y, w, h, color, style)<br><eg>Ничего не возвращает</eg></td>
-    <td>Отрисовывает прямоугольник в указанной позиции указанного размера. Граница определена цветом и номером стиля. Отрицательные значения стиля делают границу прозрачной. ПРЕДОСТЕРЕЖЕНИЕ - В данный момент продвинутые функции вывода печатают текст поверх таких прямоугольников.<br><eg>Используйте этот пример, чтобы исследовать различные стили нажатием кнопок влево/вправо<br>var style = 1<br>?key = leftBegin<br>  style--<br>?key = rightBegin<br>  style++<br>draw.Box(10, 5, 30, 15, #333333, style)<br>&gt;`12,6,#ffffff,Style = @style@<br>&gt;`12,8,#888888,Нажмите Влево/Вправо\nдля смены стиля</eg></td>
+    <td>Отрисовывает прямоугольник в указанной позиции указанного размера. Граница определена цветом и номером стиля. Отрицательные значения стиля делают центр прямоугольника прозрачным. ПРЕДОСТЕРЕЖЕНИЕ - В данный момент продвинутые функции вывода печатают текст поверх таких прямоугольников.<br><eg>Используйте этот пример, чтобы исследовать различные стили нажатием кнопок влево/вправо<br>var style = 1<br>?key = leftBegin<br>  style--<br>?key = rightBegin<br>  style++<br>draw.Box(10, 5, 30, 15, #333333, style)<br>&gt;`12,6,#ffffff,Style = @style@<br>&gt;`12,8,#888888,Нажмите Влево/Вправо\nдля смены стиля</eg></td>
   </tr>
   <tr>
     <td>draw.Clear()<br><eg>Ничего не возвращает</eg></td>
@@ -1063,7 +1124,11 @@ TestScope(3)
   </tr>
   <tr><td>event<br>‾‾‾‾‾</td></tr>
   <tr>
-    <td>event.GetObjectiveId(int)<br><eg>Возвращает string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>Возвращает int</eg></td>
+    <td>event.id<br><eg>Возвращает string</eg></td>
+    <td>Уникальный идентификатор активного события сообщества или сезонного события. Не имеет значения, если активного события нет.<eg><br>Например:<br>&gt;`0,1,Событие: @event.id@</eg></td>
+  </tr>
+  <tr>
+    <td>event.GetObjectiveId(int)<br>event.GetObjectiveDescription<br>(int)<br><eg>Возвращает string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>Возвращает int</eg></td>
     <td>Возвращает информацию об активных целях в событии сообщества или сезонном событии. Принимает индекс желаемой цели. Обычно в событиях есть лимит на 3 активные цели, следовательно, параметр должен быть 0, 1 или 2.<br><eg>Например:<br>var id<br>var p<br>var g<br>id = event.GetObjectiveId(0)<br>p = event.GetObjectiveProgress(0)<br>g = event.GetObjectiveGoal(0)<br>&gt;`0,1,@id@:@p@/@g@</eg></td>
   </tr>
   <tr><td>item<br>‾‾‾‾</td></tr>
@@ -1095,7 +1160,7 @@ TestScope(3)
     <td>item.GetTreasureLimit()<br><eg>Возвращает integer</eg></td>
     <td>Возвращает лимит сундуков в инвентаре игрока. Другими словами, это максимальная вместимость.<br><eg>Например:<br>var trs<br>var max<br>trs = item.GetTreasureCount()<br>max = item.GetTreasureLimit()<br>&gt;`0,2,Сокровищ: @trs@/@max@
   </eg></td></tr>
-  <tr><td>key<br>‾‾‾</td><td><br>Пространство имен key позволяет кастомизировать дефолтные клавиши и комбинации клавиш. Эта система основана на  <eg>действиях (сокращенно "act")</eg> и <eg>клавишах</eg>, где каждое действие соответствует определенному типу ввода/комбинации клавиш, а каждый ключ соответствует физическому нажатию клавиши. Список всех доступных клавиш, которые можно назначить действиям, можно найти <a href="https://docs.unity3d.com/ScriptReference/KeyCode.html" target="_Blank">здесь</a>. Такие изменения сохраняются между забегами (в данный момент они не сохраняются в хранилище). Для оптимизации рекомендуется не менять бинды каждый кадр.<br>
+  <tr><td>key<br>‾‾‾</td><td><br>Пространство имен key позволяет кастомизировать дефолтные клавиши и комбинации клавиш. Эта система основана на  <eg>действиях (сокращенно "act")</eg> и <eg>клавишах</eg>, где каждое действие соответствует определенному типу ввода/комбинации клавиш, а каждая клавиша соответствует физическому нажатию клавиши. Список всех доступных клавиш, которые можно назначить действиям, можно найти <a href="https://docs.unity3d.com/ScriptReference/KeyCode.html" target="_Blank">здесь</a>. Такие изменения сохраняются между забегами (в данный момент они не сохраняются в хранилище). Для оптимизации рекомендуется не менять бинды каждый кадр.<br>
 <table>
   <tbody><tr>
     <td>Действие<br>--------</td>
@@ -1132,6 +1197,14 @@ TestScope(3)
   <tr>
     <td>ItemRight</td>
     <td>R</td>
+  </tr>
+  <tr>
+    <td>ItemSmallLeft</td>
+    <td>J</td>
+  </tr>
+  <tr>
+    <td>ItemSmallRight</td>
+    <td>K</td>
   </tr>
   <tr><td></td></tr>
   <tr>
@@ -1218,7 +1291,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>key.GetActKey2(act)<br><eg>Возвращает string</eg></td>
-    <td>Возвращает вторую клавишу, назначенную действию. Возвращает "None", если действию не назначены никакие клавиши.</td>
+    <td>Возвращает вторую клавишу, назначенную действию. Возвращает "None", если действию не назначена вторая клавиша.</td>
   </tr>
   <tr>
     <td>key.GetActLabel(act)<br><eg>Возвращает string</eg></td>
@@ -1296,7 +1369,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>math.Lerp(a, b, t)<br><eg>Возвращает число</eg></td>
-    <td>Производит линейную интерполяцию от <eg>a</eg> до <eg>b</eg> в момент времени (процент) <eg>t</eg>.<br><eg>Например:<br>var number = math.Lerp(0.0, 20.0, 0.75)<br>// number равно 15.0<br><br>Например:2:<br>var n = 0.0<br>?key = Begin<br>  n = 0.0<br>n = math.Lerp(n, 100, 0.02)<br>&gt;n = @n@<br>// Variable n движется к 100, со скоростью 2% в кадр. Когда клавиша нажата, сбрасывается</eg></td>
+    <td>Производит линейную интерполяцию от <eg>a</eg> до <eg>b</eg> в момент времени (процент) <eg>t</eg>.<br><eg>Например:<br>var number = math.Lerp(0.0, 20.0, 0.75)<br>// number равно 15.0<br><br>Пример 2:<br>var n = 0.0<br>?key = Begin<br>  n = 0.0<br>n = math.Lerp(n, 100, 0.02)<br>&gt;n = @n@<br>// Переменная n движется к 100, со скоростью 2% в кадр. Когда клавиша нажата, сбрасывается</eg></td>
   </tr>
   <tr>
     <td>math.Log(num, base)<br><eg>Возвращает число</eg></td>
@@ -1367,6 +1440,10 @@ TestScope(3)
   <tr><td></td></tr>
   <tr><td>player<br>‾‾‾‾‾‾</td></tr>
   <tr>
+    <td>player.SetDirection(int)<br><eg>Ничего не возвращает</eg></td>
+    <td>Поворачивает игрока направо (1) или налево (-1) на локациях, где игрок может менять направление (см. loc.twoWay). Не действует, пока кнопка направления отключена.<eg><br>Например:<br>?loc.twoWay &amp; player.direction = 1<br>  player.SetDirection(-1)</eg></td>
+  </tr>
+  <tr>
     <td>player.ShowScaredFace(num)<br><eg>Ничего не возвращает</eg></td>
     <td>Если у игрока включена большая голова, то лицо на ней будет испуганным заданное количество времени.<eg><br>Например:<br>?key = primaryBegin<br>  player.ShowScaredFace(1)</eg></td>
   </tr>
@@ -1407,7 +1484,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>storage.Get(string)<br><eg>Возвращает value</eg></td>
-    <td>Возвращает значение, хранящееся по заданному ключу.<br><eg>Например:<br>var value = storage.Get("highscore")<br>?value<br>  &gt;Рекоорд = @value@<br>:<br>  &gt;Рекорд не найден.</eg></td>
+    <td>Возвращает значение, хранящееся по заданному ключу.<br><eg>Например:<br>var value = storage.Get("highscore")<br>?value<br>  &gt;Рекорд = @value@<br>:<br>  &gt;Рекорд не найден.</eg></td>
   </tr>
   <tr>
     <td>storage.Get(string, value)<br><eg>Возвращает value</eg></td>
@@ -1444,7 +1521,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>string.Equals(str1, str2)<br><eg>Возвращает boolean</eg></td>
-    <td>Проверяет точное равенство двух строк.<eg><br>Например:<br>var a = "foo"<br>?string.Equals(a, "foo")<br>  &gt;Строки равны<br>:<br>  &gt;Строки НЕ равны<br>// В данном случае строки равны, и string.Equals() возвращает true</eg></td>
+    <td>Возвращает true, если две строки полностью совпадают, иначе false. Учитывает регистр.<eg><br>Например:<br>var a = "foo"<br>?string.Equals(a, "foo")<br>  &gt;Строки равны<br>:<br>  &gt;Строки НЕ равны<br>// В данном случае строки равны, и string.Equals() возвращает true</eg></td>
   </tr>
   <tr>
     <td>string.Format(str1, ...)<br><eg>Возвращает string</eg></td>
@@ -1468,15 +1545,15 @@ TestScope(3)
   </tr>
   <tr>
     <td>string.Split(str)<br>string.Split(str, s…)<br>string.Split(str, s…, bool)<br>string.Split(str, bool)<br><eg>Возвращает array</eg></td>
-    <td>Принимает строку и разбивает ее на массив строк, основываясь на наборе разделителей <eg>s…</eg>. Если разделители не переданы, то строка делится на пробелы. Опциональный параметр типа bool определяет, будут ли удалены пустые строки.<eg><br>Например:<br>var a = string.Split("Hello World !")<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "Hello", "World", "!"<br><br>Пример 2:<br>var a = string.Split("Hello World !", " ", "l")<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "He", " ", "o", "Wor", "d", "!"<br><br>Пример 3:<br>var a<br>a = string.Split("Hello World !","l","r",true)<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "He", "o Wo", "d !"</eg></td>
+    <td>Принимает строку и разбивает ее на массив строк, основываясь на наборе разделителей <eg>s…</eg>. Если разделители не переданы, то строка делится по пробелам. Опциональный параметр типа bool определяет, будут ли удалены пустые строки.<eg><br>Например:<br>var a = string.Split("Hello World !")<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "Hello", "World", "!"<br><br>Пример 2:<br>var a = string.Split("Hello World !", " ", "l")<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "He", " ", "o", "Wor", "d", "!"<br><br>Пример 3:<br>var a<br>a = string.Split("Hello World !","l","r",true)<br>for i = 0 .. a.Count()-1<br>  &gt;`0,@i@,［@i@］ = @a［i］@<br>// Разделит строку на: "He", "o Wo", "d !"</eg></td>
   </tr>
   <tr>
     <td>string.Sub(str, startAt)<br><eg>Возвращает string</eg></td>
-    <td>Принимает строку и стартовый индекс, и разделяет строку, начиная с этого индекса.<eg><br>Например:<br>var a = Hello World!<br>var subString = string.Sub(a, 6)<br>&gt;substring = @subString@<br>// subString equals "World!"</eg></td>
+    <td>Принимает строку и стартовый индекс, и разделяет строку, начиная с этого индекса.<eg><br>Например:<br>var a = Hello World!<br>var subString = string.Sub(a, 6)<br>&gt;substring = @subString@<br>// subString равно "World!"</eg></td>
   </tr>
   <tr>
     <td>string.Sub(str, startAt, length)<br><eg>Возвращает string</eg></td>
-    <td>Принимает строку, стартовый индекс и длину, и возвращает строку конкретной длины, начиная с указанного индекса..<eg><br>Например:<br>var a = Hello World!<br>var subString = string.Sub(a, 6, 3)<br>&gt;substring = @subString@<br>// subString равно "Wor"</eg></td>
+    <td>Принимает строку, стартовый индекс и длину, и возвращает строку конкретной длины, начиная с указанного индекса.<eg><br>Например:<br>var a = Hello World!<br>var subString = string.Sub(a, 6, 3)<br>&gt;substring = @subString@<br>// subString равно "Wor"</eg></td>
   </tr>
   <tr>
     <td>string.ToLower(str)<br><eg>Возвращает string</eg></td>
@@ -1486,10 +1563,10 @@ TestScope(3)
     <td>string.ToUpper(str)<br><eg>Возвращает string</eg></td>
     <td>Меняет все буквы в строке на заглавные.<eg><br>Например:<br>var a = "Foo"<br>a = string.ToUpper(a)<br>&gt;@a@<br>// Выведет "FOO"</eg></td>
   </tr>
-  <tr><td>sys<br>‾‾‾</td><td>(The sys namespace is not functioning as intended at the moment)</td></tr>
+  <tr><td>sys<br>‾‾‾</td><td>(В данный момент пространство имен sys не работает должным образом)</td></tr>
   <tr>
     <td>sys.cacheRemoteFiles<br><eg>boolean</eg></td>
-    <td>Указывает, стоит ли кэшировать импортированные удаленно файлы между забегами. По умолчанию <eg>true</eg>. Если false, то скрипты будут загружены заново каждый раз, когда вы начинаете новый забег. Полезно, если вы меняете удаленные скрипты во время разработки. Эта переменная сохраняется между забегами.<eg><br>Например:<br>// Переключаем кнопкой 'вверх'<br>// вкл/выкл удаленное кэширование во время быстрых итераций<br>?key = upBegin<br>  sys.cacheRemoteFiles = !sys.cacheRemoteFiles<br>  ?sys.cacheRemoteFiles<br>    &gt;Кэширование ВКЛЮЧЕНО<br>  :<br>    &gt;Кэширование ОТКЛЮЧЕНО</eg></td>
+    <td>Указывает, стоит ли кэшировать импортированные удаленно файлы между забегами. По умолчанию <eg>true</eg>. Если false, то скрипты будут загружены заново каждый раз, когда вы начинаете игру с экрана локаций. Полезно, если вы меняете удаленные скрипты во время разработки. Эта переменная сохраняется между забегами.<eg><br>Например:<br>// Переключаем кнопкой 'вверх'<br>// вкл/выкл удаленное кэширование во время быстрых итераций<br>?key = upBegin<br>  sys.cacheRemoteFiles = !sys.cacheRemoteFiles<br>  ?sys.cacheRemoteFiles<br>    &gt;Кэширование ВКЛЮЧЕНО<br>  :<br>    &gt;Кэширование ОТКЛЮЧЕНО</eg></td>
   </tr>
   <tr>
     <td>sys.fileUrl<br><eg>string (get only)</eg></td>
@@ -1497,7 +1574,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>sys.SetFileUrl(str)<br><eg>Ничего не возвращает</eg></td>
-    <td>Изменяет источник импортируемых с помощью <eg>import</eg> и <eg>new</eg> файлов. Можно вызвать только в Камне Разума, в противном случае выдаст ошибку. Принимает любой URL в качестве удаленного места, но также может принимать значения <eg>"local"</eg> и <eg>"remote"</eg> для простого обращения к вашему локальному диску или официальному репозиторию Stone Story RPG соответственно. Если в качестве параметра передать <eg>null</eg>, то URL сбросится до дефолтного. Сохраняется меджу забегами.<eg><br>Например:<br>sys.SetFileUrl(<br>^"https://MyCoolDomain.com/scripts/")<br>import MyCombatScript</eg></td>
+    <td>Изменяет источник импортируемых с помощью <eg>import</eg> и <eg>new</eg> файлов. Можно вызвать только в Камне Разума, в противном случае выдаст ошибку. Принимает любой URL в качестве удаленного места, но также может принимать значения <eg>"local"</eg> и <eg>"remote"</eg> для простого обращения к вашему локальному диску или официальному репозиторию Stone Story RPG соответственно. Если в качестве параметра передать <eg>null</eg>, то URL сбросится до дефолтного. Сохраняется между забегами.<eg><br>Например:<br>sys.SetFileUrl(<br>^"https://MyCoolDomain.com/scripts/")<br>import MyCombatScript</eg></td>
   </tr>
   <tr>
     <td>sys.MindConnect()<br><eg>Ничего не возвращает</eg></td>
@@ -1536,7 +1613,7 @@ TestScope(3)
   <tr><td>time<br>‾‾‾‾</td></tr>
   <tr>
     <td>time.FormatCasual(int)<br>time.FormatCasual(int,bool)<br><eg>Возвращает string</eg></td>
-    <td>Конвертирует количество кадров в удобное отображение времени, например: "1м 23к". Второй параметр (bool) опционален; если он 'true', то значение возвращается с точностью до кадров.<eg><br>Например:<br>&gt;`0,0,Время =<br>^ @time.FormatCasual(totaltime, true)@</eg></td>
+    <td>Конвертирует количество кадров в удобное отображение времени, например: "1м 23с". Второй параметр (bool) опционален; если он 'true', то значение возвращается с точностью до кадров.<eg><br>Например:<br>&gt;`0,0,Время =<br>^ @time.FormatCasual(totaltime, true)@</eg></td>
   </tr>
   <tr>
     <td>time.FormatDigital(int)<br>time.FormatDigital(int,bool)<br><eg>Возвращает string</eg></td>
@@ -1555,6 +1632,12 @@ TestScope(3)
     <td>ui.ShowBanner(str)<br>ui.ShowBanner(str,str)<br><eg>Ничего не возвращает</eg></td>
     <td>Показывает баннер с сообщениями (до двух). Анимация баннера перезапускается при каждом вызове ui.ShowBanner().<eg><br>Например:<br>?time = 120<br>  ui.ShowBanner("Hello World!")</eg></td>
   </tr>
+  <tr><td>vector2<br>‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>vector2.Length(x, y)<br><eg>Возвращает число</eg></td>
+    <td>Возвращает длину двумерного вектора по его компонентам x и y.<br><eg>Например:<br>var len = vector2.Length(3, 4)<br>// len равно 5</eg></td>
+  </tr>
+  <tr><td></td></tr>
   <tr><td>Прочее<br>‾‾‾‾‾</td></tr>
   <tr>
     <td>Type(var)<br><eg>Возвращает string</eg></td>
@@ -1618,7 +1701,7 @@ vectTo.subtract(vectFrom)
 
 &gt;x = @vectTo.x@, y = @vectTo.y@
 </f></eg>
-Сторонние скрипты могут включать в себя функцию 'ToString()', чтобы их можно было напрямую использовать в продвинутых функциях ввода:
+Сторонние скрипты могут включать в себя функцию 'ToString()', чтобы их можно было напрямую использовать в продвинутых функциях вывода:
 <eg><f>
 // Vector.txt
 var x = 0
@@ -1655,7 +1738,7 @@ import Cosmetics/Hats
 На языке Stonescript, кастомные ASCII-арты можно создавать прямо внутри скрипта и выводить на экран с помощью продвинутых команд вывода. Существует несколько способов сделать это, и у некоторых символов есть особое поведение:
 <f>
 #  - Пустое место. Прозрачный символ. Не отрисовывается.
-\n - Перевод каретки. Отрисовка продолжится на следующей линии. ВНИМАНИЕ: Этот оператор не ресурсоемкий и его не следует использовать для разрыва линий в больших рисунках. Для этого лучше использовать блок ascii или asciiend.
+\n - Перевод каретки. Отрисовка продолжится на следующей линии. ВНИМАНИЕ: Этот оператор ресурсоемкий, и его не следует использовать для разрыва линий в больших рисунках. Для этого лучше использовать блок ascii/asciiend.
 </f>
 
 Способ 1 - Продвинутый вывод
@@ -2034,11 +2117,11 @@ root
   </tr>
   <tr>
     <td>ui.AddStyle()<br><eg>Возвращает int</eg></td>
-    <td>Добавляет новый стиль, который можно использовать для отрисовки прямоугольных компонентов, таких как панели и кнопки. Возвращает ID нового стиля. Имеется защита от добавления одного и того же стиля несколько раз: в таком случае ничего не изменится, и будет возвращен тот же ID. Посколько различные скрипты могут вызывать ui.AddStyle(), рекомендуется сохранить ID в переменную вместо того, чтобы вручную указывать ID стилей.<eg><br>Например:<br>var customStyle = ui.AddStyle("<br>^123<br>^456<br>^789")<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.style = customStyle</eg></td>
+    <td>Добавляет новый стиль, который можно использовать для отрисовки прямоугольных компонентов, таких как панели и кнопки. Возвращает ID нового стиля. Имеется защита от добавления одного и того же стиля несколько раз: в таком случае ничего не изменится, и будет возвращен тот же ID. Поскольку различные скрипты могут вызывать ui.AddStyle(), рекомендуется сохранить ID в переменную вместо того, чтобы вручную указывать ID стилей.<eg><br>Например:<br>var customStyle = ui.AddStyle("<br>^123<br>^456<br>^789")<br>?loc.begin<br>  var p = ui.AddPanel()<br>  p.style = customStyle</eg></td>
   </tr>
   <tr>
     <td>ui.AddText()<br>ui.AddText(string)<br><eg>Возвращает Text</eg></td>
-    <td>Добавляет обхект типа Text на корневую панель.<eg><br>Например:<br>?loc.begin<br>  var t = ui.AddText()<br>  t.text = "Hello World!"</eg></td>
+    <td>Добавляет объект типа Text на корневую панель.<eg><br>Например:<br>?loc.begin<br>  var t = ui.AddText()<br>  t.text = "Hello World!"</eg></td>
   </tr>
   <tr>
     <td>ui.Clear()<br><eg>Ничего не возвращает</eg></td>
@@ -2067,7 +2150,7 @@ root
   </tr>
   <tr>
     <td>component.anchor<br><eg>string</eg></td>
-    <td>Свойство автоматического размещения компонента, отражающее автоматическую точку-якорь. Указывает системе UI, как расположить компонент относительно самого себя. Default value is "center_center". Possible values: top_left, top_center, top_right, center_left, center_center, center_right, bottom_left, bottom_center и bottom_right.</td>
+    <td>Свойство автоматического размещения компонента, отражающее внутреннюю точку-якорь. Указывает системе UI, как расположить компонент относительно самого себя. По умолчанию "center_center". Возможные значения: top_left, top_center, top_right, center_left, center_center, center_right, bottom_left, bottom_center и bottom_right.</td>
   </tr>
   <tr>
     <td>component.dock<br><eg>string</eg></td>
@@ -2182,7 +2265,7 @@ root
   </tr>
   <tr>
     <td>button.SetUp(f)<br><eg>function callback</eg></td>
-    <td>По аналогии с .SetPressed(), .SetUp() назначает функцию, которая вызывается, когда игрок полностью перестает держать кнопку.<br><eg>Например:<br>func OnDown()<br>  &gt; Down!<br><br>func OnUp()<br>  &gt; Up!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = Press me<br>  button.SetDown(OnDown)<br>  button.SetUp(OnUp)</eg></td>
+    <td>По аналогии с .SetPressed(), .SetUp() назначает функцию, которая вызывается, когда нажатие заканчивается поверх кнопки (последнее касание игрока).<br><eg>Например:<br>func OnDown()<br>  &gt; Down!<br><br>func OnUp()<br>  &gt; Up!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = Press me<br>  button.SetDown(OnDown)<br>  button.SetUp(OnUp)</eg></td>
   </tr>
   <tr><td><br>Anim &gt; Component<br>‾‾‾‾</td><td><br>Анимации на основе набора спрайтов ASCII, которые можно добавить на UI.</td></tr>
   <tr>
@@ -2195,11 +2278,11 @@ root
   </tr>
   <tr>
     <td>anim.flipX<br><eg>bool</eg></td>
-    <td>Если true, анимация отражена горизонтально.</td>
+    <td>Если true, анимация отражена горизонтально относительно своей точки-якоря.</td>
   </tr>
   <tr>
     <td>anim.flipY<br><eg>bool</eg></td>
-    <td>Если true, анимация отражена вертикально.</td>
+    <td>Если true, анимация отражена вертикально относительно своей точки-якоря.</td>
   </tr>
   <tr>
     <td>anim.frame<br><eg>int</eg></td>
@@ -2231,7 +2314,7 @@ root
   </tr>
   <tr>
     <td>anim.AddLayer(string)<br><eg>Возвращает Anim</eg></td>
-    <td>Добавляет новый спрайт ASCII поверх этого. Пока анимация проигрывается (или ее кадр меняют с помощью <eg>anim.frame</eg>), все слои синхронизированы. Каждый слой имеет свой набор значений для цвета, точки, и т.д.. Преимущества использования слоев анимации для сложных артов ASCII включают улучшенную производительность и более качественный код. Если анимация удалена, все слои очищаются одновременно.<eg><br>Например:<br>var a = ui.AddAnim(asciiArtA)<br>var layer2 = a.AddLayer(asciiArtB)<br>layer2.color = #bbbbbb</eg></td>
+    <td>Добавляет новый спрайт ASCII поверх этого. Пока анимация проигрывается (или ее кадр меняют с помощью <eg>anim.frame</eg>), все слои синхронизированы. Каждый слой имеет свой набор значений для цвета, точки, и т.д. Преимущества использования слоев анимации для сложных артов ASCII включают улучшенную производительность и более качественный код. Если анимация удалена, все слои очищаются одновременно.<eg><br>Например:<br>var a = ui.AddAnim(asciiArtA)<br>var layer2 = a.AddLayer(asciiArtB)<br>layer2.color = #bbbbbb</eg></td>
   </tr>
   <tr>
     <td>anim.Load(string)<br><eg>Ничего не возвращает</eg></td>
@@ -2270,7 +2353,7 @@ root
   </tr>
   <tr>
     <td>canvas.Set(int,int, fg,str)<br>canvas.Set(int,int, fg,bg,str)<br><eg>Ничего не возвращает</eg></td>
-    <td>Перегрузки для изменения символа на холсте на указанное позиции, также меняя цвета переднего плана и/или фона.<br><eg>Например:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  for x = 0..canvas.w<br>    for y = 0..canvas.h<br>      var fg = color.Random()<br>      var bg = color.Random()<br>      canvas.Set(x, y, fg, bg, ▄)</eg></td>
+    <td>Перегрузки для изменения символа на холсте на указанной позиции, также меняя цвета переднего плана и/или фона.<br><eg>Например:<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  for x = 0..canvas.w<br>    for y = 0..canvas.h<br>      var fg = color.Random()<br>      var bg = color.Random()<br>      canvas.Set(x, y, fg, bg, ▄)</eg></td>
   </tr>
   <tr>
     <td>canvas.SetFG(color)<br><eg>Ничего не возвращает</eg></td>
@@ -2310,7 +2393,7 @@ root
 
 <f>Полезными могут быть такие популярные комбинации клавиш, как Ctrl+A, Ctrl+C, Ctrl+V.</f>
 
-<f>Удерживая Tab во время игры, можно увидеть много полезной информации о состоянии игры, а также с последними ошибками в работе Stonescript (если таковые есть).</f>
+<f>Удерживая Tab во время игры, можно увидеть много полезной информации о состоянии игры, а также последние ошибки в работе Stonescript (если таковые есть).</f>
 
 <f>Команды вывода могут напечатать несколько линий текста: используйте '\n', чтобы их разграничить.</f>
 </font>
@@ -2359,7 +2442,7 @@ import UI/MindstoneButton
     <td>"bash"</td>
   </tr>
   <tr>
-    <td>Меч павшего бога (Blade of the Fallen God)</td>
+    <td>Клинок павшего бога (Blade of the Fallen God)</td>
     <td>"blade"</td>
   </tr>
   <tr>
@@ -2387,6 +2470,10 @@ import UI/MindstoneButton
     <td>"heavy_hammer"</td>
   </tr>
   <tr>
+    <td>Леденечный жезл (Lollipop Wand)</td>
+    <td>"lollipop_wand"</td>
+  </tr>
+  <tr>
     <td>Камень разума (Mind Stone)</td>
     <td>"mind"</td>
   </tr>
@@ -2403,15 +2490,15 @@ import UI/MindstoneButton
     <td>"voidweaver"</td>
   </tr>
   <tr>
-    <td>Жезл действий (Calamity Wand)</td>
+    <td>Жезл бедствий (Calamity Wand)</td>
     <td>"wand_aether"</td>
   </tr>
   <tr>
-    <td>Метеоритный жезл (Explosive Wand)</td>
+    <td>Взрывной жезл (Explosive Wand)</td>
     <td>"wand_fire"</td>
   </tr>
   <tr>
-    <td>Ледяной жезл (Frost Wand)</td>
+    <td>Морозный жезл (Frost Wand)</td>
     <td>"wand_ice"</td>
   </tr>
   <tr>
@@ -2419,7 +2506,7 @@ import UI/MindstoneButton
     <td>"wand_poison"</td>
   </tr>
   <tr>
-    <td>Жезл сброса (Reset Wand)</td>
+    <td>Сбрасывающий жезл (Reset Wand)</td>
     <td>"wand_vigor"</td>
   </tr>
   <tr>
@@ -2447,8 +2534,12 @@ import UI/MindstoneButton
     <td>"staff_vigor"</td>
   </tr>
   <tr>
-    <td>Посох акробата (Acrobatic Staff)</td>
+    <td>Акробатический посох (Acrobatic Staff)</td>
     <td>"staff_stone"</td>
+  </tr>
+  <tr>
+    <td>Лопата (Shovel)</td>
+    <td>"shovel"</td>
   </tr>
 </tbody></table>
 </f></font>
@@ -3071,16 +3162,26 @@ import CozyCave
 import Fishing
 import TrainAdventure
 
+import Components/MapGenV3
+import Components/OVERHAUL
+import Components/Rainbowifier
+import Components/Vector
+
+import Cosmetics/67abilities
 import Cosmetics/Acrocorn
 import Cosmetics/AcronianGuardian
 import Cosmetics/AuroraBorealis
 import Cosmetics/BadApple
+import Cosmetics/Balloon
 import Cosmetics/Beach
 import Cosmetics/Bolesh
+import Cosmetics/CandyFall
 import Cosmetics/CaveParty
+import Cosmetics/cDonut
 import Cosmetics/ChristmasTree
 import Cosmetics/ChrWings
 import Cosmetics/ConfettiHead
+import Cosmetics/CruiseShip
 import Cosmetics/CultGroup
 import Cosmetics/DragonWorm
 import Cosmetics/Drill
@@ -3089,27 +3190,36 @@ import Cosmetics/FireFly
 import Cosmetics/Fireworks
 import Cosmetics/FrogInvasion
 import Cosmetics/Giftbag
+import Cosmetics/HHCandyDecor
 import Cosmetics/Infected
 import Cosmetics/Knight
 import Cosmetics/Mech
+import Cosmetics/MidnightFarmer
 import Cosmetics/MineManager
+import Cosmetics/MinersSupport
 import Cosmetics/MushroomAnt
 import Cosmetics/MushroomHead
 import Cosmetics/Party
 import Cosmetics/PartyNoisemaker
+import Cosmetics/pirat
 import Cosmetics/Portobello
+import Cosmetics/POW
+import Cosmetics/Prismatic2
 import Cosmetics/PumpkinCarving
 import Cosmetics/Pumpkins
 import Cosmetics/quips
 import Cosmetics/SantaFlyingSleigh
 import Cosmetics/SillyGoose
 import Cosmetics/SleepyStonehead
+import Cosmetics/Snailwarrior
 import Cosmetics/SpookyScarySkeletons
 import Cosmetics/SpringBloom
 import Cosmetics/StoneClause
 import Cosmetics/StoneheadFall
 import Cosmetics/StoneHeadless
 import Cosmetics/StonePhone
+import Cosmetics/Storm
+import Cosmetics/SummerCorona
 import Cosmetics/SuperStoneHead
 import Cosmetics/TheSun
 import Cosmetics/Turret
@@ -3126,25 +3236,31 @@ import Games/2048
 import Games/Arena
 import Games/Asteroids
 import Games/Blackjack
+import Games/Boarding
 import Games/BurgerRush
 import Games/cColorTetris
 import Games/cGomoku
 import Games/cTetris
 import Games/DigitsPuzzle
+import Games/DungeonCrawler
 import Games/FeedABat
 import Games/FlyupText
 import Games/FrogBog
 import Games/FrogJump
 import Games/GetawayDriver
 import Games/GrowPlants
+import Games/KiJo
 import Games/KillerRPG
 import Games/Metallophone
 import Games/Minesweeper
+import Games/PlayCards
 import Games/PlayingCards
+import Games/Rhythm
 import Games/Simon
 import Games/Snake
 import Games/SpearThrowing
 import Games/SSRPGIdle
+import Games/Stone-dle
 import Games/StoneasaurGame
 import Games/StoneBoxman
 import Games/StoneDungeon
@@ -3153,35 +3269,50 @@ import Games/Sudoku
 import Games/SudokuEnchant
 import Games/SwordGame
 import Games/TowerDefense
+import Games/UnpossibleQuiz
 import Games/WhackaMole
 
+import Hats/BEEGhead
+import Hats/CalaveritaDeAzucar
 import Hats/CatHat
 import Hats/ChefHat
+import Hats/Cordiceps
 import Hats/DefectFaceplate
 import Hats/DiscoVisor
+import Hats/DragonHead
+import Hats/Dysanhead
 import Hats/Enchanthead
+import Hats/Fedora
+import Hats/GlitchHead
 import Hats/Headphones
 import Hats/Helmet
 import Hats/HrimnirHair
 import Hats/IroncladMask
 import Hats/JesterHat
 import Hats/LanternTalisman
+import Hats/Mughead
 import Hats/MushroomHat
+import Hats/NewWaveHat
 import Hats/PirateHat
+import Hats/RainbowWitch
 import Hats/ReindeerHead
 import Hats/SantaHat
 import Hats/ShuffleHat
 import Hats/SilentSkull
 import Hats/Skully
 import Hats/StarCloak
+import Hats/TennaHat
+import Hats/Tonimator-800
 import Hats/Treeman
 import Hats/WitchHat
 
 import Pets/Bear
+import Pets/Bird
 import Pets/BlackHole
 import Pets/Boo
 import Pets/Bunny
 import Pets/CatBalloon
+import Pets/CatWithReffer
 import Pets/CavePets
 import Pets/Chick
 import Pets/Crab
@@ -3195,15 +3326,22 @@ import Pets/Frog
 import Pets/JackOLantern
 import Pets/LegsTurkey
 import Pets/Mushroom
+import Pets/OiiaCat
 import Pets/Panda
+import Pets/ParasolaNimbus
+import Pets/PartyDominitaur
 import Pets/Pomeranian
+import Pets/PortableBar
 import Pets/RoyaltyDeliverer
+import Pets/Seagull
 import Pets/Skully
 import Pets/Snail
+import Pets/Snake
 import Pets/SnowBunny
 import Pets/Snowman
 import Pets/Spider
 import Pets/SpringBuddy
+import Pets/Stick_Bug
 import Pets/Stonehead
 import Pets/Sun
 import Pets/TarPusher
@@ -3212,8 +3350,10 @@ import Pets/Wisp
 import UI/A2S
 import UI/BetterInfo2
 import UI/BetterText
+import UI/BonsaiTimer
 import UI/BorderClock
 import UI/BossBar
+import UI/BossGauge
 import UI/BossHealthBar
 import UI/BragMeter
 import UI/Calculator
@@ -3221,10 +3361,13 @@ import UI/CDTime
 import UI/ClickAbilities
 import UI/damageFlash
 import UI/DragController
+import UI/EdiCustomUI
 import UI/FaceHUD
 import UI/FoeStateTracker
 import UI/FreeChestTracker
+import UI/HauntedGate
 import UI/InfoFloat
+import UI/ItemName
 import UI/LiveSplit
 import UI/MindstoneButton
 import UI/MiniMap
@@ -3243,11 +3386,14 @@ import UI/FancyUI/colour
 import UI/FancyUI/fancyui
 import UI/FancyUI/print
 
+import Weapons/AR
 import Weapons/ArmorGenerator
 import Weapons/EmbueDaggers
+import Weapons/IceCannon
 import Weapons/LanternTalisman
 import Weapons/MajPack
 import Weapons/MajVines
+import Weapons/OilLamp
 import Weapons/PsyCrusher
 import Weapons/RecoilKick
 import Weapons/RootBats

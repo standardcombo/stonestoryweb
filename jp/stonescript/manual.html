@@ -24,13 +24,13 @@
 <f>
 <div id="logo"><a href="https://StoneStoryRPG.com" target="_blank"><img src="https://stonestoryrpg.com/capsule_b_231x87.png" alt="Stone Story RPG" align="middle"></a></div>
 
-<answer><center><a href="https://stonestoryrpg.com/stonescript/manual.html">English</a> | 日本語</center></answer>
+<answer><center><a href="https://stonestoryrpg.com/stonescript/manual.html">English</a> | <a href="https://stonestoryrpg.com/es/stonescript/manual.html">Español</a> | 日本語 | <a href="https://stonestoryrpg.com/ru/stonescript/manual.html">Русский</a></center></answer>
 <div id="title-separator"><!---------------------------></div>
 
 <center>· ·:·: Stonescript :·:· ·</center>
 <div id="title-separator"><!---------------------------></div>
-<center><font color="#808080">v4.11.2 - 2025/02/23</font></center>
-<answer><center><a href="https://stonestoryrpg.com/jp/stonescript">入門</a> | マニュアル | <a href="https://stonestoryrpg.com/jp/stonescript/beta.html">ベータ</a>  ·:·  <a href="https://stonestoryrpg.com/jp/releasenotes">リリースノート</a> | <a href="https://stonestoryrpg.com/faq.html">よくある質問</a></center></answer>
+<center><font color="#808080">v4.37.0 - 2026/12/07</font></center>
+<answer><center><a href="https://stonestoryrpg.com/jp/stonescript">入門</a> | マニュアル  ·:·  <a href="https://stonestoryrpg.com/jp/releasenotes">リリースノート</a> | <a href="https://stonestoryrpg.com/faq.html">よくある質問</a></center></answer>
 <center><font color="#808080">
       _ ______________________ _            
   ,:´      \____        __.---<font color="#ffffff">,.</font> `.         
@@ -48,9 +48,9 @@
 </font></center>
 </f>
 <font color="#bbbbbb">
-<f>Stonescriptは<a href="https://StoneStoryRPG.com" target="_blank">Stone Story RPG</a>内で使用されるシンプルながら強力なプログラミングであり、明瞭の石で装備の選択を自動化するために利用出来ます。</f>
+<f>Stonescriptは<a href="https://StoneStoryRPG.com" target="_blank">Stone Story RPG</a>内で使用されるシンプルながら強力なプログラミング言語であり、明瞭の石で装備の選択を自動化するために利用出来ます。</f>
 
-<f>Stonescriptを使うのは初めてですか？<a href="https://stonestoryrpg.com/stonescript">チュートリアル</a>から始めてみるといいでしょう。
+<f>Stonescriptを使うのは初めてですか？<a href="https://stonestoryrpg.com/jp/stonescript">チュートリアル</a>から始めてみるといいでしょう。
 
 <f>スクリプトを使いこなせない？共同でスクリプトを作りたい？ぜひ私たちの<a href="https://discord.gg/StoneStoryRPG" target="_blank">Discordコミュニティ</a>に参加してください！<f>
 
@@ -171,7 +171,7 @@
   </tr>
   <tr>
     <td>?loc.name</td>
-    <td>ローカライズされた現在のエリア。<eg><br>使用例：<br>&gt;探検エリア @loc.name@</td>
+    <td>現在のエリアのローカライズされた名前。<eg><br>使用例：<br>&gt;探検エリア @loc.name@</td>
   </tr>
   <tr>
     <td>?loc.stars</td>
@@ -188,6 +188,10 @@
   <tr>
     <td>?loc.isQuest</td>
     <td>現在のエリアが伝説のクエストやカスタムクエストといった特殊なエリアの場合、真になる。それ以外の場合は偽になる。<eg><br>使用例：<br>?loc.isQuest<br>  >`0,1,特殊なクエストエリアにいます</td>
+  </tr>
+  <tr>
+    <td>?loc.twoWay</td>
+    <td>現在のエリアでプレイヤーが向きを変えられる場合、真になる。それ以外の場合は偽になる。<eg><br>使用例：<br>?loc.twoWay<br>  >`0,1,ここでは振り返ることができます</td>
   </tr>
   <tr>
     <td>loc.averageTime</td>
@@ -307,7 +311,7 @@
   </tr>
   <tr>
     <td>?harvest</td>
-    <td>木や岩など、近くの収穫可能なオブジェクト。<eg><br>使用例：<br>?harvest=Boulder<br>  equip shovel</td>
+    <td>木や岩など、次の収穫可能なオブジェクト。<eg><br>使用例：<br>?harvest=Boulder<br>  equip shovel</td>
   </tr>
   <tr>
     <td>?harvest.distance</td>
@@ -346,6 +350,22 @@
     <td>装備されている武器の現在の状態と、その状態の経過フレーム数。<eg><br>使用例：<br>>`0,1,@item.left.state@:@item.left.time@<br>>`0,2,@item.right.state@:@item.right.time@</td>
   </tr>
   <tr>
+    <td>?item.smallLeft<br>?item.smallRight</td>
+    <td>左手または右手の横に装備されている小型アイテム。小型アイテムとは、お守り、魔法石、ソウル・ストーンのこと。Ascensionでは、一部の装備が小型スロットを開放する。翼(Wings)、ロングボウ(Longbow)、ショートボウ(Shortbow)は左のスロットを、カルト団員のマスクは右のスロットを開放する。そのスロットにアイテムがない場合、値は空になる。<eg><br>使用例：<br>>`0,1,左の小型装備:@item.smallLeft@<br>>`0,2,右の小型装備:@item.smallRight@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.gp<br>?item.smallRight.gp</td>
+    <td>左または右の小型スロットにあるアイテムのギアパワー。そのスロットにアイテムがない場合、値は-1になる。<eg><br>使用例：<br>>`0,1,左の小型装備のGP:@item.smallLeft.gp@<br>>`0,2,右の小型装備のGP:@item.smallRight.gp@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.id<br>?item.smallRight.id</td>
+    <td>左または右の小型スロットにあるアイテムのID。そのスロットにアイテムがない場合は空になる。<eg><br>使用例：<br>>`0,1,左の小型装備のID:@item.smallLeft.id@<br>>`0,2,右の小型装備のID:@item.smallRight.id@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.state<br>?item.smallLeft.time<br>?item.smallRight.state<br>?item.smallRight.time</td>
+    <td>小型スロットにあるアイテムの現在の状態と、その状態の経過フレーム数。そのスロットにアイテムがない場合、値は-1になる。<eg><br>使用例：<br>>`0,1,@item.smallLeft.state@:@item.smallLeft.time@<br>>`0,2,@item.smallRight.state@:@item.smallRight.time@</td>
+  </tr>
+  <tr>
     <td>?item.potion</td>
     <td>現在調合されているポーション。大釜の自動補充が有効になっている場合は'auto'が含まれる。<eg><br>使用例：<br>?item.potion ! empty & item.potion = auto<br>  activate potion</td>
   </tr>
@@ -360,6 +380,14 @@
   <tr>
     <td>?pickup.z</td>
     <td>ターゲットにしている素材のZ座標。<eg><br>使用例：<br>?pickup.z > 7<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.count</td>
+    <td>プレイヤーの前方46ユニット以内にある素材の数。<eg><br>使用例：<br>?pickup.count > 0<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.GetCount(int)</td>
+    <td>プレイヤーの前方、指定したユニット数以内にある素材の数。負の数を渡すと、プレイヤーの後方にある素材を数える。擬態しているミミックも素材として数えられる。<eg><br>使用例：<br>?pickup.GetCount(-20) > 0<br>  >`0,1,後ろに素材があります</td>
   </tr>
   <tr>
     <td>?armor</td>
@@ -454,8 +482,8 @@
     <td><a href="#custom-input">カスタムゲーム入力</a>の状態。<eg><br>以下は現在の入力状態を出力する：<br>&gt;@key@</td>
   </tr>
   <tr>
-    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.bronze<br>?res.crystals</td>
-    <td>プレイヤーのインベントリ内にある現在の素材量。<eg><br>使用例1：<br>?loc = Deadwood<br>  >木の枝 = @res.wood@<br><br>使用例2：<br>>`0,1,#magenta, ♦ @res.crystals@</td>
+    <td>?lbtime</td>
+    <td>ランキングに使用される、エリアをクリアした時点のフレーム数。エリアのボスを倒すまでは0のままになる。<eg><br>使用例：<br>>`0,0,ランキングタイム = @lbtime@</td>
   </tr>
   <tr>
     <td>?player.direction</td>
@@ -466,12 +494,20 @@
     <td>プレイヤーが一マス先に移動するのにかかるフレーム数。<eg><br>>`0,1,Player Movement: @player.framesPerMove@</td>
   </tr>
   <tr>
+    <td>player.moveX<br>player.moveZ<br>player.moveAddX<br>player.moveAddZ</td>
+    <td>プレイヤーの現在の移動に関する情報。<eg>moveX</eg>と<eg>moveZ</eg>は速度(1秒あたりの歩数)を30単位で表す(ゲームは30fpsで動作する)。<eg>moveAddX</eg>と<eg>moveAddZ</eg>は移動ボーナスの蓄積量を表し、30に達すると1歩進む。<eg><br>>`0,1,MoveX=@player.moveX@<br>>`0,2,MoveZ=@player.moveZ@<br>>`0,3,MoveAddX=@player.moveAddX@<br>>`0,4,MoveAddZ=@player.moveAddZ@</td>
+  </tr>
+  <tr>
     <td>player.name</td>
     <td>プレイヤーが決めた名前。<eg><br>以下はプレイヤーの名前を頭上に表示する例です：<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>>o@x@,-2,@name@</td>
   </tr>
   <tr>
     <td>player.GetNextLegendName()</td>
-    <td>プレイヤーがまだクリアしていない、次にアンロックされる伝説のクエストの名前。<eg></td>
+    <td>アンロック済みで、プレイヤーがまだクリアしていない次の伝説のクエストの名前。</td>
+  </tr>
+  <tr>
+    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.coin<br>?res.bronze<br>?res.crystals</td>
+    <td>プレイヤーのインベントリ内にある現在の素材量。<eg><br>使用例1：<br>?loc = Deadwood<br>  >木の枝 = @res.wood@<br><br>使用例2：<br>>`0,1,#magenta, ♦ @res.crystals@</td>
   </tr>
   <tr>
     <td>?rng</td>
@@ -522,6 +558,22 @@
     <td>指定されたインデックスの召喚された仲間の状態の経過フレーム数を返す。インデックスパラメータは省略可能で、デフォルトは0(最初の召喚)。指定したインデックスに仲間がいない場合は-1を返す｡<eg><br>使用例：<br>>`0,1,召喚状態の経過時間:@summon.GetTime()@</td>
   </tr>
   <tr>
+    <td>?trap</td>
+    <td>前方と後方の48ユニット以内で、プレイヤーに最も近い罠。値には罠のID、状態、距離が含まれる。範囲内に罠がない場合は空になる。<eg><br>使用例：<br>?trap<br>  >`0,1,罠: @trap@</td>
+  </tr>
+  <tr>
+    <td>?trap.id</td>
+    <td>最も近い罠の種類。trap_proximity_spikes、trap_timed_blade、trap_linked_crushのいずれかになる。同じ種類の罠はすべて同じIDを持つ。範囲内に罠がない場合は空になる。<eg><br>使用例：<br>?trap.id = trap_timed_blade<br>  >`0,1,刃だ！</td>
+  </tr>
+  <tr>
+    <td>?trap.state</td>
+    <td>最も近い罠の状態。待機中は0、作動して攻撃する直前は1、攻撃中は2になる。範囲内に罠がない場合、値は-1になる。<eg><br>使用例：<br>?trap.state = 1<br>  >`0,1,気をつけて！</td>
+  </tr>
+  <tr>
+    <td>?trap.distance</td>
+    <td>プレイヤーと最も近い罠の中心との距離。罠が前方にある場合は正の値、後方にある場合は負の値になる。罠には数ユニットの幅があるため、プレイヤーがその上に立つこともある。範囲内に罠がない場合、値は9999になる。<eg><br>使用例：<br>?trap.distance > 0 & trap.distance < 10<br>  ?trap.state > 0<br>    >`0,1,罠が収まるのを待とう</td>
+  </tr>
+  <tr>
     <td>?totalgp</td>
     <td>インベントリ内の"ギアパワー"の合計値。アイテムの星レベルやエンチャントボーナスから計算される。<eg><br>使用例：<br>&gt;ギアパワー = @totalgp@</td>
   </tr>
@@ -558,7 +610,7 @@
 <table>
   <tr>
     <td>activate (ability)</td>
-    <td>アイテムの能力を発動する。(ability)の値として、'potion' 'P' 'left' 'L' 'right' 'R' そして能力IDを指定できる。<eg><br>使用例：<br>activate R<br>(手斧など右手に装備されたアイテムの能力を発動する)</td>
+    <td>アイテムの能力を発動する。(ability)の値として、'potion' 'P' 'left' 'L' 'right' 'R' 'smallLeft' 'sL' 'smallRight' 'sR' そして能力IDを指定できる。<eg><br>使用例1：<br>activate R<br>(手斧など右手に装備されたアイテムの能力を発動する)<br><br>使用例2：<br>activate sL<br>(翼の横に装備した火のお守りなど、左の小型スロットにあるアイテムの能力を発動する)</td>
   </tr>
   <tr>
     <td>brew (ingredients)</td>
@@ -566,15 +618,15 @@
   </tr>
   <tr>
     <td>equip  (str)</td>
-    <td>アイテムを装備する。(str)には7つの基準がある。両手持ちのアイテムはこの形式のequipコマンドを使わなければならない。<eg><br>使用例：<br>equip vigor crossbow *8 +5</td>
+    <td>アイテムを装備する。(str)に指定できる条件は7つまで。両手持ちのアイテムはこの形式のequipコマンドを使わなければならない。<eg><br>使用例：<br>equip vigor crossbow *8 +5</td>
   </tr>
   <tr>
     <td>equipL (str)</td>
-    <td>指定された条件に最も合うアイテムを左手に装備する。<eg><br>使用例：<br>equipL poison d_sword</td>
+    <td>指定された条件に最も合うアイテムを左手に装備する。左の小型スロットが開いている場合、小型アイテムは代わりにそこへ装備される(item.smallLeftを参照)。<eg><br>使用例：<br>equipL poison d_sword</td>
   </tr>
   <tr>
     <td>equipR (str)</td>
-    <td>指定された条件に最も合うアイテムを右手に装備する。<eg><br>使用例：<br>equipR vigor shield</td>
+    <td>指定された条件に最も合うアイテムを右手に装備する。右の小型スロットが開いている場合、小型アイテムは代わりにそこへ装備される(item.smallRightを参照)。<eg><br>使用例：<br>equipR vigor shield</td>
   </tr>
   <tr>
     <td>equip @var@</td>
@@ -598,7 +650,7 @@
   </tr>
   <tr>
     <td>&gt;oX,Y,[#rrggbb,](str)</td>
-    <td>プレイヤーの位置を基準にした高度な表示。XとYは座標のオフセット。"#rrggbb"はテキストの色を<a href="https://www.colordic.org/" target="_blank">16進数</a>で表記したもの。色は次の定数で設定することもできる。'#white' '#cyan' '#yellow' '#green' '#blue' '#red' 虹色は'rainFF'を使用し、最後の2文字(FF)で明るさを指定する。<eg><br>以下の例では、プレイヤーの位置を基準に、左に6、下に3の位置に赤文字で"Let's go!"と表示する。<br>&gt;o-6,3,#red,Let's go!</td>
+    <td>プレイヤーの位置を基準にした高度な表示。XとYは座標のオフセット。"#rrggbb"はテキストの色を<a href="https://www.colordic.org/" target="_blank">16進数</a>で表記したもの。色は次の定数で設定することもできる。'#white' '#cyan' '#yellow' '#green' '#blue' '#red' 虹色は'#rainFF'を使用し、最後の2文字(FF)で明るさを指定する。<eg><br>以下の例では、プレイヤーの位置を基準に、左に6、下に3の位置に赤文字で"Let's go!"と表示する。<br>&gt;o-6,3,#red,Let's go!</td>
   </tr>
   <tr>
     <td>&gt;hX,Y,[#rrggbb,](str)</td>
@@ -618,7 +670,7 @@
   </tr>
   <tr>
     <td>var (variable)</td>
-    <td>数学、論理、文字列演算で使用できる変数を宣言する。変数の循環と挙動についての詳細は、他の言語と異なる可能性があるため、<a href="#variables">変数の章</a>を参照してください。<eg><br>使用例：<br>var message = Hello World!<br>&gt;@message@</td>
+    <td>数学、論理、文字列演算で使用できる変数を宣言する。変数のライフサイクルと挙動についての詳細は、他の言語と異なる可能性があるため、<a href="#variables">変数の章</a>を参照してください。<eg><br>使用例：<br>var message = Hello World!<br>&gt;@message@</td>
   </tr>
   <tr>
     <td>func (function)</td>
@@ -634,7 +686,7 @@
   </tr>
   <tr>
     <td>new (script)</td>
-    <td>"import"と類似する<a href="#import">外部スクリプト</a>を読み込んで実行する。ただし、"new"で読み込まれたオブジェクトはそれぞれ個別のコピーであり、スクリプト本体は1回しか実行されない。<eg><br>以下の例では、ベクトルオブジェクトを作成して表示する。<br>var v = new Components/Vector<br>v.Init(10, 5)<br>>Vector = @v@</td>
+    <td>"import"と同様に、<a href="#import">外部スクリプト</a>を読み込んで実行する。ただし、"new"で読み込まれたオブジェクトはそれぞれ個別のコピーであり、スクリプト本体は1回しか実行されない。<eg><br>以下の例では、ベクトルオブジェクトを作成して表示する。<br>var v = new Components/Vector<br>v.Init(10, 5)<br>>Vector = @v@</td>
   </tr>
   <tr>
     <td>disable abilities</td>
@@ -651,6 +703,14 @@
   <tr>
     <td>enable banner</td>
     <td>エリア名が表示されるバナー演出を有効化する。</td>
+  </tr>
+  <tr>
+    <td>disable diagnostics</td>
+    <td>ゲームの状態と診断情報の表示を停止する。PCでは、この情報はTabキーを押し続けると表示される。このコマンドを使うと、Stonescriptから表示を制御できる。</td>
+  </tr>
+  <tr>
+    <td>enable diagnostics</td>
+    <td>ゲームの状態と診断情報の表示を開始する。PCでは、この情報はTabキーを押し続けると表示される。このコマンドを使うと、Stonescriptから表示を制御できる。</td>
   </tr>
   <tr>
     <td>disable hud (opts)</td>
@@ -748,8 +808,8 @@ immune_to_stun
 immune_to_ranged
 immune_to_debuff_damage
 immune_to_physical
-*[number]  star level (location or item)
-+[number]  enchantment bonus (item only)
+*[number]  星レベル(エリアまたはアイテム)
++[number]  エンチャントボーナス(アイテムのみ)
 </font>
 
 <a href="#"><font color="#505050">トップへ戻る</font></a>
@@ -788,11 +848,11 @@ immune_to_physical
   </tr>
   <tr>
     <td style="min-width: 3em"> &gt;=</td>
-    <td>値が大きいか、等しいかを比較する。'&gt;'と'='を組み合わせて一つの比較とする。<eg><br>The following two examples are equivalent:<br><br>?loc.stars >= 6<br>  equipR vigor shield<br><br>?loc.stars > 6 | loc.stars = 6<br>  equipR vigor shield</td>
+    <td>値が大きいか、等しいかを比較する。'&gt;'と'='を組み合わせて一つの比較とする。<eg><br>次の2つの例は同じ意味になる：<br><br>?loc.stars >= 6<br>  equipR vigor shield<br><br>?loc.stars > 6 | loc.stars = 6<br>  equipR vigor shield</td>
   </tr>
   <tr>
     <td style="min-width: 3em"> <=</td>
-    <td>値が大きいか、等しいかを比較する。'<'と'='を組み合わせて一つの比較とする。<eg><br>使用例：<br>?hp <= 6<br>  activate potion</td>
+    <td>値が小さいか、等しいかを比較する。'<'と'='を組み合わせて一つの比較とする。<eg><br>使用例：<br>?hp <= 6<br>  activate potion</td>
   </tr>
 </table></font>
 <a href="#"><font color="#505050">トップへ戻る</font></a>
@@ -822,7 +882,7 @@ myVar = myVar - secondVar</eg>
 var i = 0
 i++
 >i = @i@</eg>
-この例では、変数'I'が宣言され、値が0から始まります。その後実行すると、各フレームで'i'の値が1増加し、画面に表示されます。
+この例では、変数'i'が宣言され、値が0から始まります。その後実行すると、各フレームで'i'の値が1増加し、画面に表示されます。
 
 変数が初期値にリセットされるタイミングは、エリアを離れ、再入場して新たな実行を開始した場合のみです。ウロボロスループや、明瞭の石の開閉ではリセットされません。
 
@@ -861,7 +921,7 @@ var myVar = a + " x " + b + " = " + (a * b)
   </tr>
   <tr>
     <td style="min-width: 3em"> /</td>
-    <td>1つの数値や変数をもう1つの数値や変数で除算する。どちらも整数の場合、少数部分は切り捨てられる。<eg><br>使用例：<br>var a = 8<br>a = a / 4<br>// a = 2<br><br>使用例2：<br>var a = 5.0<br>a = a / 2<br>// a = 2.5</td>
+    <td>1つの数値や変数をもう1つの数値や変数で除算する。どちらも整数の場合、小数部分は切り捨てられる。<eg><br>使用例：<br>var a = 8<br>a = a / 4<br>// a = 2<br><br>使用例2：<br>var a = 5.0<br>a = a / 2<br>// a = 2.5</td>
   </tr>
   <tr>
     <td style="min-width: 3em"> ++</td>
@@ -873,7 +933,7 @@ var myVar = a + " x " + b + " = " + (a * b)
   </tr>
   <tr>
     <td style="min-width: 3em"> %</td>
-    <td>余剰演算。割り算の余りを返す。<eg><br>使用例：<br>var a = 5 % 4<br>(a = 1)<br><br>使用例2：<br>?time % 8 < 4<br>  &gt; \O)<br>?time % 8 > 3<br>  &gt; (O/<br>// アニメーションされた絵文字を表示する</td>
+    <td>剰余演算。割り算の余りを返す。<eg><br>使用例：<br>var a = 5 % 4<br>(a = 1)<br><br>使用例2：<br>?time % 8 < 4<br>  &gt; \O)<br>?time % 8 > 3<br>  &gt; (O/<br>// アニメーションされた絵文字を表示する</td>
   </tr>
   <tr>
     <td style="min-width: 3em"> ( )</td>
@@ -893,7 +953,7 @@ var myVar = a + " x " + b + " = " + (a * b)
 <font color="#bbbbbb">
 関数は、スクリプトが複雑になるにつれて、重要な役割を果たします。コードの読みやすさを向上させ、重複を減らします。関数が宣言されると、その内容はすぐには実行されません。その代わり、後で関数が呼び出された時に実行されます。
 
-次の例では、フレームごとに1ずつ増加させるカウンターが作成されています。特定のキーが入力されると、ResetCounter()が呼び出され、カウンターが0にリセットされます。
+次の例では、フレームごとに1ずつ増加させるカウンターが作成されています。いずれかのカスタム入力キーが押されると、ResetCounter()が呼び出され、カウンターが0にリセットされます。
 <f><eg>
 var count = 0
 count++
@@ -933,7 +993,7 @@ func TestScope(a)
 
 TestScope(3)
 </eg>
-関数が他の関数やその関数自身を呼び出すと、実行スタックが生成され、サイズが増え続けるとアプリケーションがクラッシュ可能性があります。コンピューターのリソースを保護するため、Stonescriptではスタックサイズが215に制限されており、それを超えるとエラーが発生します。
+関数が他の関数やその関数自身を呼び出すと、実行スタックが生成され、サイズが増え続けるとアプリケーションがクラッシュする可能性があります。コンピューターのリソースを保護するため、Stonescriptではスタックサイズが215に制限されており、それを超えるとエラーが発生します。
 </font>
 
 <a href="#"><font color="#505050">トップへ戻る</font></a>
@@ -998,11 +1058,11 @@ TestScope(3)
   </tr>
   <tr>
     <td>b.ToFloat()<br><eg>戻り値：float</td>
-    <td>BigNumberを浮動小数点数に変換する。値が大きすぎたり小さすぎる場合はエラーが発生する。<br><eg>E.g.<br>var bn = math.BigNumber(5)<br>var fNumber = bn.ToFloat()<br>>float = @fNumber@</td>
+    <td>BigNumberを浮動小数点数に変換する。値が大きすぎたり小さすぎる場合はエラーが発生する。<br><eg>使用例：<br>var bn = math.BigNumber(5)<br>var fNumber = bn.ToFloat()<br>>float = @fNumber@</td>
   </tr>
   <tr>
     <td>b.ToInt()<br><eg>戻り値：int</td>
-    <td>BigNumberを整数に変換する。値が大きすぎたり小さすぎる場合はエラーが発生する。<br><eg>E.g.<br>var bn = math.BigNumber(5)<br>var iNumber = bn.ToInt()<br>>integer = @iNumber@</td>
+    <td>BigNumberを整数に変換する。値が大きすぎたり小さすぎる場合はエラーが発生する。<br><eg>使用例：<br>var bn = math.BigNumber(5)<br>var iNumber = bn.ToInt()<br>>integer = @iNumber@</td>
   </tr>
   <tr>
     <td>b.ToString()<br><eg>戻り値：string</td>
@@ -1040,7 +1100,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>draw.Box(x, y, w, h, color, style)<br><eg>戻り値なし</td>
-    <td>指定した位置と範囲の四角形を描画する。四角形の境界線は色とスタイル番号で定義される。スタイル番号がマイナスになるとボックスの内側が透明になる。警告 - 現時点では、高度な表示は常にボックスの上に描画される。<br><eg>次の例を使用して、左右の矢印キーさまざまなスタイルを試してみよう<br>var style = 1<br>?key = leftBegin<br>  style--<br>?key = rightBegin<br>  style++<br>draw.Box(10, 5, 30, 15, #333333, style)<br>>`12,6,#ffffff,Style = @style@<br>>`12,8,#888888,左右の矢印キーを押して\nスタイルを変更</td>
+    <td>指定した位置と範囲の四角形を描画する。四角形の境界線は色とスタイル番号で定義される。スタイル番号がマイナスになるとボックスの内側が透明になる。警告 - 現時点では、高度な表示は常にボックスの上に描画される。<br><eg>次の例を使用して、左右の矢印キーでさまざまなスタイルを試してみよう<br>var style = 1<br>?key = leftBegin<br>  style--<br>?key = rightBegin<br>  style++<br>draw.Box(10, 5, 30, 15, #333333, style)<br>>`12,6,#ffffff,Style = @style@<br>>`12,8,#888888,左右の矢印キーを押して\nスタイルを変更</td>
   </tr>
   <tr>
     <td>draw.Clear()<br><eg>戻り値なし</td>
@@ -1048,11 +1108,11 @@ TestScope(3)
   </tr>
   <tr>
     <td>draw.GetSymbol(x, y)<br><eg>戻り値：string</td>
-    <td>指定した位置(x,y)の文字を取得する。<br><eg>次の例では、画面座標を指定し、そこにあるシンボルを描画する。矢印キーを押して[ ]を動かしてみよう<br>var s<br>var x = 20<br>var y = 10<br>var drawX<br>?key=leftBegin<br>  x--<br>?key=rightBegin<br>  x++<br>?key=upBegin<br>  y--<br>?key=downBegin<br>  y++<br>s = draw.GetSymbol(x, y)<br>>`0,1,Symbol = @s@<br>drawX = x - 1<br>>`@drawX@,@y@,[#］<br></td>
+    <td>指定した位置(x,y)の文字を取得する。<br><eg>次の例では、画面座標を指定し、そこにあるシンボルを左上に描画する。矢印キーを押して[ ]を動かしてみよう<br>var s<br>var x = 20<br>var y = 10<br>var drawX<br>?key=leftBegin<br>  x--<br>?key=rightBegin<br>  x++<br>?key=upBegin<br>  y--<br>?key=downBegin<br>  y++<br>s = draw.GetSymbol(x, y)<br>>`0,1,Symbol = @s@<br>drawX = x - 1<br>>`@drawX@,@y@,[#］<br></td>
   </tr>
   <tr>
     <td>draw.Player()<br>draw.Player(x,y)<br><eg>戻り値なし</td>
-    <td>指定した位置に、プレイヤーキャラクターを装備とアドオンを含めて描画する。任意でx,yのオフセット値を指定できる。絶対位置に描画する場合は、screen名前空間を参照して、プレイヤーのローカル位置から画面位置に変換するオフセットを導出する。</td>
+    <td>スクリプト内のこの関数を呼び出した時点で、プレイヤーキャラクターを装備とアドオンを含めて描画する。任意でx,yのオフセット値を指定できる。絶対位置に描画する場合は、screen名前空間を参照して、プレイヤーのローカル位置から画面位置に変換するオフセットを導出する。</td>
   </tr>
   <tr><td><br>int(整数)<br>‾‾‾‾‾‾‾‾</td></tr>
   <tr>
@@ -1061,8 +1121,12 @@ TestScope(3)
   </tr>
   <tr><td>event<br>‾‾‾‾‾</td></tr>
   <tr>
-    <td>event.GetObjectiveId(int)<br><eg>戻り値：string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>戻り値：int</td>
-    <td>コミュニティイベントまたはシーズンイベントの進行中の目標IDを取得する。取得したい目標のインデックスを渡す。イベント目標の数は、基本的に3つまでなので、最初のパラメータは0,1,2のいずれかになる。<br><eg>使用例：<br>var id<br>var p<br>var g<br>id = event.GetObjectiveId(0)<br>p = event.GetObjectiveProgress(0)<br>g = event.GetObjectiveGoal(0)<br>>`0,1,@id@:@p@/@g@</td>
+    <td>event.id<br><eg>戻り値：string</td>
+    <td>開催中のコミュニティイベントまたはシーズンイベントの固有の識別子。開催中のイベントがない場合、値はない。<eg><br>使用例：<br>>`0,1,イベント: @event.id@</td>
+  </tr>
+  <tr>
+    <td>event.GetObjectiveId(int)<br>event.GetObjectiveDescription<br>(int)<br><eg>戻り値：string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>戻り値：int</td>
+    <td>コミュニティイベントまたはシーズンイベントの進行中の目標に関する情報を返す。取得したい目標のインデックスを渡す。イベント目標の数は、基本的に3つまでなので、最初のパラメータは0,1,2のいずれかになる。<br><eg>使用例：<br>var id<br>var p<br>var g<br>id = event.GetObjectiveId(0)<br>p = event.GetObjectiveProgress(0)<br>g = event.GetObjectiveGoal(0)<br>>`0,1,@id@:@p@/@g@</td>
   </tr>
   <tr><td>item(アイテム)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
   <tr>
@@ -1071,11 +1135,11 @@ TestScope(3)
   </tr>
   <tr>
     <td>item.CanActivate(str)<br><eg>戻り値：boolean</td>
-    <td>特定のアイテムが装備されているかつ、能力発動が可能な場合は真となる。アイテムによっては、特定の上限を満たさない限り発動できないものもある。これはitem.GetCooldown()の一部であり、アイテムがクールダウン中でなくても能力発動ができない場合もある。<br><eg>使用例：<br>equip bardiche<br>?item.GetCooldown("skeleton_arm") <= 0<br>  equip skeleton arm<br>  ?item.CanActivate("skeleton_arm")<br>    activate R</td>
+    <td>特定のアイテムが装備されているかつ、能力発動が可能な場合は真となる。アイテムによっては、特定の条件を満たさない限り発動できないものもある。これはitem.GetCooldown()の一部であり、アイテムがクールダウン中でなくても能力発動ができない場合もあるが、クールダウン中のアイテムを発動できることは決してない。<br><eg>使用例：<br>equip bardiche<br>?item.GetCooldown("skeleton_arm") <= 0<br>  equip skeleton arm<br>  ?item.CanActivate("skeleton_arm")<br>    activate R</td>
   </tr>
   <tr>
     <td>item.GetCooldown(str)<br><eg>戻り値：integer</td>
-    <td>指定されたアイテム能力のクールダウン時間をフレーム単位で返す。<br>利用可能なすべての能力IDは、<a href="#ability_ids">こちら</a>を参照してください。注意：能力IDが無効の場合は-1を返します。まだ実装されていない武器の一部の能力も-1を返すことがあります。<br><eg>使用例：<br>?foe = boss & item.GetCooldown("bardiche") <= 0<br>  equip bardiche<br>  activate R
+    <td>指定されたアイテム能力の残りクールダウン時間をフレーム単位で返す。<br>利用可能なすべての能力IDは、<a href="#ability_ids">こちら</a>を参照してください。注意：能力IDが無効の場合は-1を返します。まだ使用していない武器の一部の能力も-1を返します。<br><eg>使用例：<br>?foe = boss & item.GetCooldown("bardiche") <= 0<br>  equip bardiche<br>  activate R
   </tr>
   <tr>
     <td>item.GetCount(str)<br><eg>戻り値：integer</td>
@@ -1093,7 +1157,7 @@ TestScope(3)
     <td>item.GetTreasureLimit()<br><eg>戻り値：integer</td>
     <td>保管可能な宝箱の上限を返す。<br><eg>使用例：<br>var trs<br>var max<br>trs = item.GetTreasureCount()<br>max = item.GetTreasureLimit()<br>>`0,2,Treasures: @trs@/@max@
   </tr>
-  <tr><td>key<br>‾‾‾</td><td><br>keyの名前空間は、標準のゲーム入力およびショートカットを可能にします。このシステムは、<eg>アクション(略称"act")</eg>と<eg>キー</eg>に基づいており、各アクションは入力やショートカットの種類に対応し、各キーは実際のキー入力に対応しています。アクションに割り当て可能なキーの一覧は<a href="https://docs.unity3d.com/ja/560/ScriptReference/KeyCode.html" target="_Blank">こちら</a>で確認できます。アクションの割り当てを変更すると、起動中は保持されます(現時点では、ストレージに保存されません)。最適化のため、毎フレームの割り当ては推奨されていません。<br>
+  <tr><td>key<br>‾‾‾</td><td><br>keyの名前空間は、標準のゲーム入力およびショートカットのカスタマイズを可能にします。このシステムは、<eg>アクション(略称"act")</eg>と<eg>キー</eg>に基づいており、各アクションは入力やショートカットの種類に対応し、各キーは実際のキー入力に対応しています。アクションに割り当て可能なキーの一覧は<a href="https://docs.unity3d.com/ja/560/ScriptReference/KeyCode.html" target="_Blank">こちら</a>で確認できます。アクションの割り当てを変更すると、起動中は保持されます(現時点では、ストレージに保存されません)。最適化のため、毎フレームの割り当ては推奨されていません。<br>
 <table>
   <tr>
     <td>アクション<br>---------</td>
@@ -1130,6 +1194,14 @@ TestScope(3)
   <tr>
     <td>ItemRight(右アイテム)</td>
     <td>R</td>
+  </tr>
+  <tr>
+    <td>ItemSmallLeft(左小型アイテム)</td>
+    <td>J</td>
+  </tr>
+  <tr>
+    <td>ItemSmallRight(右小型アイテム)</td>
+    <td>K</td>
   </tr>
   <tr><td></td></tr>
   <tr>
@@ -1223,13 +1295,13 @@ TestScope(3)
     <td>指定されたアクションに割り当てられている1つ目のキーを示すユーザー向けのラベルを返す。現在の実装では、割り当てられたキーの最初の1文字目を返すため、"LeftShift"のようなキーの場合は分かりにくい可能性がある。</td>
   </tr>
   <tr>
-    <td>key.ResetBinds()<br><eg>no return value</td>
+    <td>key.ResetBinds()<br><eg>戻り値なし</td>
     <td>すべてのアクションのキー割り当てをデフォルトにリセットする。</td>
   </tr>
   <tr><td><br>loc(エリア)<br>‾‾‾‾‾‾‾‾‾‾</td></tr>
   <tr>
     <td>loc.Leave()<br><eg>戻り値なし</td>
-    <td>プレイヤーが手動でリタイアボタンを押したかようにエリアを退出する。</td>
+    <td>プレイヤーが手動でリタイアボタンを押したかのようにエリアを退出する。</td>
   </tr>
   <tr>
     <td>loc.Pause()<br><eg>戻り値なし</td>
@@ -1310,7 +1382,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>math.pi<br><eg>float</td>
-    <td>数学定数π、値は約3.1415926<br><eg>使用例：<br>>PI = @math.pi@<br>// prints the value of π to the screen</td>
+    <td>数学定数π、値は約3.1415926<br><eg>使用例：<br>>PI = @math.pi@<br>// 画面にπの値が表示される</td>
   </tr>
   <tr>
     <td>math.Pow(num, p)<br><eg>戻り値：number</td>
@@ -1351,7 +1423,7 @@ TestScope(3)
   <tr><td></td></tr>
   <tr><td>music(楽曲)<br>‾‾‾‾‾‾‾‾‾‾</td></tr>
   <tr>
-    <td>?music<br><eg>Return string</td>
+    <td>?music<br><eg>戻り値：string</td>
     <td>現在再生中の曲のIDを返す。<br><eg>使用例：<br>>`0,0,再生中 = @music@</td>
   </tr>
   <tr>
@@ -1364,6 +1436,10 @@ TestScope(3)
   </tr>
   <tr><td></td></tr>
   <tr><td>player(プレイヤー)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>player.SetDirection(int)<br><eg>戻り値なし</td>
+    <td>向きを変えられるエリア(loc.twoWayを参照)で、プレイヤーを右(1)または左(-1)に向かせる。方向転換ボタンが無効になっている間は効果がない。<eg><br>使用例：<br>?loc.twoWay & player.direction = 1<br>  player.SetDirection(-1)</td>
+  </tr>
   <tr>
     <td>player.ShowScaredFace(num)<br><eg>戻り値なし</td>
     <td>プレイヤーがビッグヘッドを有効にしている場合、指定された時間の間、表情が怖がったものに変わる。<eg><br>使用例：<br>?key = primaryBegin<br>  player.ShowScaredFace(1)</td>
@@ -1438,7 +1514,7 @@ TestScope(3)
   </tr>
   <tr>
     <td>string.Capitalize(str)<br><eg>戻り値：string</td>
-    <td>文字列の先頭の文字を大文字に変換する。<eg><br>使用例：<br>var a = "foo"<br>a = string.Capitalize(a)<br>>@a@<br>(Prints "Foo")</td>
+    <td>文字列の先頭の文字を大文字に変換する。<eg><br>使用例：<br>var a = "foo"<br>a = string.Capitalize(a)<br>>@a@<br>("Foo"と表示される)</td>
   </tr>
   <tr>
     <td>string.Equals(str1, str2)<br><eg>戻り値：boolean</td>
@@ -1487,7 +1563,7 @@ TestScope(3)
   <tr><td>sys<br>‾‾‾<td>(sys名前空間は現在、意図した通りに機能していません)</td></tr>
   <tr>
     <td>sys.cacheRemoteFiles<br><eg>boolean</td>
-    <td>リモートからインポートされたファイルを、実行時にキャッシュするかどうかを示す。デフォルトは<eg>true</eg>。falseに設定すると、エリア画面からプレイ開始する際にリモートスクリプトが再ダウンロードされる。リモートで展開される新しいスクリプトの開発や反復作業中にこれを変更すると便利。このグローバルプロパティは実行間で保持される。<eg><br>使用例：<br>// 上キーを押してリモートキャッシュをオン/オフにする<br>?key = upBegin<br>  sys.cacheRemoteFiles = !sys.cacheRemoteFiles<br>  ?sys.cacheRemoteFiles<br>    >リモートキャッシュ 有効<br>  :<br>    >リモートキャッシュ 無効</td>
+    <td>リモートからインポートされたファイルを、実行間でキャッシュするかどうかを示す。デフォルトは<eg>true</eg>。falseに設定すると、エリア画面からプレイ開始する際にリモートスクリプトが再ダウンロードされる。リモートで展開される新しいスクリプトの開発や反復作業中にこれを変更すると便利。このグローバルプロパティは実行間で保持される。<eg><br>使用例：<br>// 上キーを押してリモートキャッシュをオン/オフにする<br>?key = upBegin<br>  sys.cacheRemoteFiles = !sys.cacheRemoteFiles<br>  ?sys.cacheRemoteFiles<br>    >リモートキャッシュ 有効<br>  :<br>    >リモートキャッシュ 無効</td>
   </tr>
   <tr>
     <td>sys.fileUrl<br><eg>string (取得専用)</td>
@@ -1513,7 +1589,7 @@ TestScope(3)
     <td>sys.os<br><eg>戻り値：string</td>
     <td>ユーザーのオペレーティングシステムを返す。例えば"Android"、"iOS"、"Linux"、"OSX"、"Windows"などがある。
   </tr>
-  <tr><td>テキストのローカライズ<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td><td>Stonescriptは、現時点で12言語に対応しています。いくつかの操作により、カスタムスクリプトがプレイヤーの選択した言語に適応させることができます。</td></tr>
+  <tr><td>テキストのローカライズ<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td><td>Stonescriptは、現時点で12言語に対応しています。いくつかの操作により、カスタムスクリプトをプレイヤーの選択した言語に適応させることができます。</td></tr>
   <tr>
   <tr>
     <td>te.language<br><eg>string</td>
@@ -1534,11 +1610,11 @@ TestScope(3)
   <tr><td>time(時間)<br>‾‾‾‾‾‾‾‾‾</td></tr>
   <tr>
     <td>time.FormatCasual(int)<br>time.FormatCasual(int,bool)<br><eg>戻り値：string</td>
-    <td>フレーム数を、"1分 23秒"のような人間が読みやすい時間表現に変換する。第2パラメータは任意であり、trueを指定すると結果の制度が最大化される。<eg><br>使用例：<br>>`0,0,現在の時間 =<br>^ @time.FormatCasual(totaltime, true)@</td>
+    <td>フレーム数を、"1分 23秒"のような人間が読みやすい時間表現に変換する。第2パラメータは任意であり、trueを指定すると結果の精度が最大化される。<eg><br>使用例：<br>>`0,0,現在の時間 =<br>^ @time.FormatCasual(totaltime, true)@</td>
   </tr>
   <tr>
     <td>time.FormatDigital(int)<br>time.FormatDigital(int,bool)<br><eg>戻り値：string</td>
-    <td>フレーム数を、"1:23"のような人間が読みやすいデジタル時計風の時間表現に変換する。第2パラメータは任意であり、trueを指定すると結果の制度が最大化される。<eg><br>使用例：<br>>`0,0,現在の時間 =<br>^ @time.FormatDigital(totaltime, true)@</td>
+    <td>フレーム数を、"1:23"のような人間が読みやすいデジタル時計風の時間表現に変換する。第2パラメータは任意であり、trueを指定すると結果の精度が最大化される。<eg><br>使用例：<br>>`0,0,現在の時間 =<br>^ @time.FormatDigital(totaltime, true)@</td>
   </tr>
   <tr><td>UI<br>‾‾</td><td><br>ここは<eg>ui</eg>名前空間のその他の関数についての説明です。Stonescriptの高度なUIシステムに関する詳細は<a href="#user-interface">ユーザーインターフェイス</a>セクションを参照してください。</td></tr>
   <tr>
@@ -1553,6 +1629,12 @@ TestScope(3)
     <td>ui.ShowBanner(str)<br>ui.ShowBanner(str,str)<br><eg>戻り値なし</td>
     <td>最大2つのメッセージを含むアニメーションバナーを表示する。ui.ShowBanner()が呼び出されるたびにバナーのアニメーションは再起動される。<eg><br>使用例：<br>?time = 120<br>  ui.ShowBanner("Hello World!")</td>
   </tr>
+  <tr><td>vector2(ベクトル)<br>‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>vector2.Length(x, y)<br><eg>戻り値：number</td>
+    <td>x成分とy成分から、2Dベクトルの長さを返す。<br><eg>使用例：<br>var len = vector2.Length(3, 4)<br>// lenの値は5になる</td>
+  </tr>
+  <tr><td></td></tr>
   <tr><td>その他<br>‾‾‾‾‾</td></tr>
   <tr>
     <td>Type(var)<br><eg>戻り値：string</td>
@@ -1566,7 +1648,7 @@ TestScope(3)
 
 ·:·:· 外部スクリプトのインポート ·:·:·
 <font color="#bbbbbb">
-スクリプトをすべて明瞭の石に記述する必要はありません。Stonescriptでは、'import'と'new'キーワードを使用して外部ファイルの読み込むことが可能です。外部スクリプトを機能させるには、<a href="https://stonestoryrpg.com/faq.html#Technical%20Help">セーブファイルのフォルダ</a>内にある/Stonescriptフォルダ内に配置され、'.txt'形式で終わる必要があります。
+スクリプトをすべて明瞭の石に記述する必要はありません。Stonescriptでは、'import'と'new'キーワードを使用して外部ファイルを読み込むことが可能です。外部スクリプトを機能させるには、<a href="https://stonestoryrpg.com/faq.html#Technical%20Help">セーブファイルのフォルダ</a>内にある/Stonescriptフォルダ内に配置され、'.txt'形式で終わる必要があります。
 
 最も基本的な例では、外部スクリプトをインポートして実行すると、それが明瞭の石に直接記述されているかのように動作します。これはスクリプトを整理する便利な方法です。
 <eg>
@@ -1997,7 +2079,7 @@ var y = 0
 
 ·:·:· ユーザーインターフェース ·:·:·
 <font color="#bbbbbb">
-ボタン、テキスト、アニメーションなどなど、Stonescriptは複雑なレイアウトと高性能なユーザーインターフェイスを構築するシステムを提供します。デフォルトでは、システムの基盤に見えない"root(ルート)"パネルが存在します。このルートパネルに、他のパネルやUI要素を追加することでツリー構造を形成します。すべての要素は、追加された順序ですべての要素が1度に描画されます。
+ボタン、テキスト、アニメーションなどなど、Stonescriptは複雑なレイアウトと高性能なユーザーインターフェイスを構築するシステムを提供します。デフォルトでは、システムの基盤に見えない"root(ルート)"パネルが存在します。このルートパネルに、他のパネルやUI要素を追加することでツリー構造を形成します。すべての要素は、追加された順序で1度に描画されます。
 <eg><f>
 root
 │
@@ -2020,7 +2102,7 @@ root
   </tr>
   <tr>
     <td>ui.AddAnim(string)<br><eg>戻り値：Anim</td>
-    <td>ルートパネルにアニメーション(Anim)オブジェクトを追加する。<eg><br>使用例：<br>?loc.begin<br>  ui.AddAnim(ascii<br>\o)<br>%%<br>(o/<br>asciiend)</td>
+    <td>ルートパネルにアニメーション(Anim)オブジェクトを追加する。パラメータとしてアニメーションのスプライトシートを受け取る。<eg><br>使用例：<br>?loc.begin<br>  ui.AddAnim(ascii<br>\o)<br>%%<br>(o/<br>asciiend)</td>
   </tr>
   <tr>
     <td>ui.AddButton()<br><eg>戻り値：Button</td>
@@ -2045,11 +2127,11 @@ root
   <tr><td><br>Component<br>‾‾‾‾‾‾‾‾‾</td><td><br>コンポーネントはすべてのUIタイプの基本型です。他の要素(パネル、テキスト、ボタン、アニメーション)はすべて以下のプロパティを持っています。</td></tr>
   <tr>
     <td>component.x<br><eg>integer</td>
-    <td>コンポーネントのX座標。親要素の位置を基準とした相対位置。</td>
+    <td>コンポーネントのX座標。ドック(dock)された位置を基準とした相対位置。</td>
   </tr>
   <tr>
     <td>component.y<br><eg>integer</td>
-    <td>コンポーネントのY座標。親要素の位置を基準とした相対位置。</td>
+    <td>コンポーネントのY座標。ドック(dock)された位置を基準とした相対位置。</td>
   </tr>
   <tr>
     <td>component.w<br><eg>integer</td>
@@ -2180,7 +2262,7 @@ root
   </tr>
   <tr>
     <td>button.SetUp(f)<br><eg>function callaback</td>
-    <td>ボタンを押し終わったとき(最後の接触が終わった瞬間)に実行される関数を指定する。<br><eg>使用例：<br>func OnDown()<br>  > ボタンが押された!<br><br>func OnUp()<br>  > ボタンが離れた!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = ボタンを押してくれ<br>  button.SetDown(OnDown)<br>  button.SetUp(OnUp)</td>
+    <td>ボタンの上で押し終わったとき(最後の接触が終わった瞬間)に実行される関数を指定する。<br><eg>使用例：<br>func OnDown()<br>  > ボタンが押された!<br><br>func OnUp()<br>  > ボタンが離れた!<br><br>?loc.begin<br>  var button = ui.AddButton()<br>  button.y = 1<br>  button.text = ボタンを押してくれ<br>  button.SetDown(OnDown)<br>  button.SetUp(OnUp)</td>
   </tr>
   <tr><td><br>Anim > Component<br>‾‾‾‾</td><td><br>アスキーアートのスプライトシートアニメーションをUIに追加します。</td></tr>
   <tr>
@@ -2284,7 +2366,7 @@ root
   </tr>
   <tr>
     <td>canvas.SetBG(int,int, color)<br><eg>戻り値なし</td>
-    <td>キャンバス上の指定した位置(x,y)の背景を設定する。<br><eg>使用例：<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("X")<br>  canvas.SetBG(2, 1, #yellow)</td>
+    <td>キャンバス上の指定した位置(x,y)の背景色を設定する。<br><eg>使用例：<br>?loc.begin<br>  var canvas = ui.AddCanvas()<br>  canvas.Set("X")<br>  canvas.SetBG(2, 1, #yellow)</td>
   </tr>
 </table></font>
 <a href="#"><font color="#505050">トップへ戻る</font></a>
@@ -2383,6 +2465,10 @@ import UI/MindstoneButton
   <tr>
     <td>ヘビーハンマー</td>
     <td>"heavy_hammer"</td>
+  </tr>
+  <tr>
+    <td>ロリポップの杖</td>
+    <td>"lollipop_wand"</td>
   </tr>
   <tr>
     <td>明瞭の石</td>
@@ -3073,16 +3159,26 @@ import CozyCave
 import Fishing
 import TrainAdventure
 
+import Components/MapGenV3
+import Components/OVERHAUL
+import Components/Rainbowifier
+import Components/Vector
+
+import Cosmetics/67abilities
 import Cosmetics/Acrocorn
 import Cosmetics/AcronianGuardian
 import Cosmetics/AuroraBorealis
 import Cosmetics/BadApple
+import Cosmetics/Balloon
 import Cosmetics/Beach
 import Cosmetics/Bolesh
+import Cosmetics/CandyFall
 import Cosmetics/CaveParty
+import Cosmetics/cDonut
 import Cosmetics/ChristmasTree
 import Cosmetics/ChrWings
 import Cosmetics/ConfettiHead
+import Cosmetics/CruiseShip
 import Cosmetics/CultGroup
 import Cosmetics/DragonWorm
 import Cosmetics/Drill
@@ -3091,27 +3187,36 @@ import Cosmetics/FireFly
 import Cosmetics/Fireworks
 import Cosmetics/FrogInvasion
 import Cosmetics/Giftbag
+import Cosmetics/HHCandyDecor
 import Cosmetics/Infected
 import Cosmetics/Knight
 import Cosmetics/Mech
+import Cosmetics/MidnightFarmer
 import Cosmetics/MineManager
+import Cosmetics/MinersSupport
 import Cosmetics/MushroomAnt
 import Cosmetics/MushroomHead
 import Cosmetics/Party
 import Cosmetics/PartyNoisemaker
+import Cosmetics/pirat
 import Cosmetics/Portobello
+import Cosmetics/POW
+import Cosmetics/Prismatic2
 import Cosmetics/PumpkinCarving
 import Cosmetics/Pumpkins
 import Cosmetics/quips
 import Cosmetics/SantaFlyingSleigh
 import Cosmetics/SillyGoose
 import Cosmetics/SleepyStonehead
+import Cosmetics/Snailwarrior
 import Cosmetics/SpookyScarySkeletons
 import Cosmetics/SpringBloom
 import Cosmetics/StoneClause
 import Cosmetics/StoneheadFall
 import Cosmetics/StoneHeadless
 import Cosmetics/StonePhone
+import Cosmetics/Storm
+import Cosmetics/SummerCorona
 import Cosmetics/SuperStoneHead
 import Cosmetics/TheSun
 import Cosmetics/Turret
@@ -3128,25 +3233,31 @@ import Games/2048
 import Games/Arena
 import Games/Asteroids
 import Games/Blackjack
+import Games/Boarding
 import Games/BurgerRush
 import Games/cColorTetris
 import Games/cGomoku
 import Games/cTetris
 import Games/DigitsPuzzle
+import Games/DungeonCrawler
 import Games/FeedABat
 import Games/FlyupText
 import Games/FrogBog
 import Games/FrogJump
 import Games/GetawayDriver
 import Games/GrowPlants
+import Games/KiJo
 import Games/KillerRPG
 import Games/Metallophone
 import Games/Minesweeper
+import Games/PlayCards
 import Games/PlayingCards
+import Games/Rhythm
 import Games/Simon
 import Games/Snake
 import Games/SpearThrowing
 import Games/SSRPGIdle
+import Games/Stone-dle
 import Games/StoneasaurGame
 import Games/StoneBoxman
 import Games/StoneDungeon
@@ -3155,35 +3266,50 @@ import Games/Sudoku
 import Games/SudokuEnchant
 import Games/SwordGame
 import Games/TowerDefense
+import Games/UnpossibleQuiz
 import Games/WhackaMole
 
+import Hats/BEEGhead
+import Hats/CalaveritaDeAzucar
 import Hats/CatHat
 import Hats/ChefHat
+import Hats/Cordiceps
 import Hats/DefectFaceplate
 import Hats/DiscoVisor
+import Hats/DragonHead
+import Hats/Dysanhead
 import Hats/Enchanthead
+import Hats/Fedora
+import Hats/GlitchHead
 import Hats/Headphones
 import Hats/Helmet
 import Hats/HrimnirHair
 import Hats/IroncladMask
 import Hats/JesterHat
 import Hats/LanternTalisman
+import Hats/Mughead
 import Hats/MushroomHat
+import Hats/NewWaveHat
 import Hats/PirateHat
+import Hats/RainbowWitch
 import Hats/ReindeerHead
 import Hats/SantaHat
 import Hats/ShuffleHat
 import Hats/SilentSkull
 import Hats/Skully
 import Hats/StarCloak
+import Hats/TennaHat
+import Hats/Tonimator-800
 import Hats/Treeman
 import Hats/WitchHat
 
 import Pets/Bear
+import Pets/Bird
 import Pets/BlackHole
 import Pets/Boo
 import Pets/Bunny
 import Pets/CatBalloon
+import Pets/CatWithReffer
 import Pets/CavePets
 import Pets/Chick
 import Pets/Crab
@@ -3197,15 +3323,22 @@ import Pets/Frog
 import Pets/JackOLantern
 import Pets/LegsTurkey
 import Pets/Mushroom
+import Pets/OiiaCat
 import Pets/Panda
+import Pets/ParasolaNimbus
+import Pets/PartyDominitaur
 import Pets/Pomeranian
+import Pets/PortableBar
 import Pets/RoyaltyDeliverer
+import Pets/Seagull
 import Pets/Skully
 import Pets/Snail
+import Pets/Snake
 import Pets/SnowBunny
 import Pets/Snowman
 import Pets/Spider
 import Pets/SpringBuddy
+import Pets/Stick_Bug
 import Pets/Stonehead
 import Pets/Sun
 import Pets/TarPusher
@@ -3214,8 +3347,10 @@ import Pets/Wisp
 import UI/A2S
 import UI/BetterInfo2
 import UI/BetterText
+import UI/BonsaiTimer
 import UI/BorderClock
 import UI/BossBar
+import UI/BossGauge
 import UI/BossHealthBar
 import UI/BragMeter
 import UI/Calculator
@@ -3223,10 +3358,13 @@ import UI/CDTime
 import UI/ClickAbilities
 import UI/damageFlash
 import UI/DragController
+import UI/EdiCustomUI
 import UI/FaceHUD
 import UI/FoeStateTracker
 import UI/FreeChestTracker
+import UI/HauntedGate
 import UI/InfoFloat
+import UI/ItemName
 import UI/LiveSplit
 import UI/MindstoneButton
 import UI/MiniMap
@@ -3245,11 +3383,14 @@ import UI/FancyUI/colour
 import UI/FancyUI/fancyui
 import UI/FancyUI/print
 
+import Weapons/AR
 import Weapons/ArmorGenerator
 import Weapons/EmbueDaggers
+import Weapons/IceCannon
 import Weapons/LanternTalisman
 import Weapons/MajPack
 import Weapons/MajVines
+import Weapons/OilLamp
 import Weapons/PsyCrusher
 import Weapons/RecoilKick
 import Weapons/RootBats
