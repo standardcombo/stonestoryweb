@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" http-equiv="Content-Type" content="text/html; charset=UTF-8; width=device-width; initial-scale=1; minimum-scale=1">
+
+<meta content="Introducción a la Piedra mental" property="og:title">
+<meta content="Da tus primeros pasos con la Piedra mental, una de las reliquias más poderosas de Stone Story RPG." property="og:description">
+<meta content='https://stonestoryrpg.com/mind_stone.png' property='og:image'>
+<meta name="theme-color" content="#ffffff">
+<meta name="twitter:card" content="summary_large_image">
+<link type="application/json+oembed" href="https://stonestoryrpg.com/faq.json" /> 
+
+<title>Introducción a la Piedra mental</title>
+
+<link rel="stylesheet" href="https://stonestoryrpg.com/faq-fixed.css" type="text/css" media="only screen and (min-device-width: 891px)" />
+<link rel="stylesheet" href="https://stonestoryrpg.com/faq-stretch.css" type="text/css" media="only screen and (max-width: 890px)" />
+
+<style type="text/css">
+	eg {
+		color: #707070;
+	}
+</style>
+
+</head>
+<body><div id="content">
+<f>
+<div id="logo"><a href="https://StoneStoryRPG.com" target="_blank"><img src="https://stonestoryrpg.com/capsule_b_231x87.png" alt="Stone Story RPG" align="middle"></a></div>
+
+<answer><center><a href="https://stonestoryrpg.com/stonescript">English</a> | Español | <a href="https://stonestoryrpg.com/jp/stonescript">日本語</a> | <a href="https://stonestoryrpg.com/ru/stonescript">Русский</a></center></answer>
+<div id="title-separator"><!---------------------------></div>
+
+<center>· ·:·: Introducción a la Piedra mental :·:· ·</center>
+<div id="title-separator"><!---------------------------></div>
+
+<answer><center>introducción | <a href="https://stonestoryrpg.com/es/stonescript/manual.html">manual</a>  ·:·  <a href="https://stonestoryrpg.com/releasenotes">notas de la versión</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
+<center><font color="#808080">
+      _ ______________________ _            
+  ,:´      \____        __.---<font color="#ffffff">,.</font> `.         
+ :.!  __________\_______\__`--<font color="#ffffff">`´</font>__ \        
+ :' \ \--------------------------.\ \       
+ ':' · \ <font color="#ffffff">·:. :'· :.:·             </font>\\ \      
+  ':' \ \ <font color="#ffffff">:·' :·:.                 </font>\\ \     
+   ':' · \ <font color="#ffffff">.: ·:: '.:. ':'··:.      </font>\\ \    
+    ':' \ \ <font color="#ffffff">· :..                    </font>\\ \   
+     ':' · \ <font color="#ffffff">:·: ..': :·:. ·:: '.     </font>\\ \  
+      ':' \ \__________________________\\ \ 
+       ':' `     .         \         .     )
+        ':' . . . \ . . . . ' . . . . \ . .;
+          `·.;,;,;,;,;,;,;,;,;,;,;,;,;,;,:' 
+</font></center>
+</f>
+<f>
+En este tutorial aprenderás:<font color="#bbbbbb">
+A usar la Piedra mental para farmear automáticamente el Cañón Leñoseco</font>
+
+Tiempo estimado:<font color="#bbbbbb">
+20 minutos</font>
+
+Conocimientos previos:<font color="#bbbbbb">
+- Haber jugado a Stone Story RPG hasta derrotar a Nagaraja.
+- Entender el valor estratégico de cambiar de arma en mitad de un lugar.
+- Haber construido el Caldero y entender la Poción curativa.
+- Entender que la Piedra de uróboros hace que los lugares se repitan en bucle.</font>
+
+Objetos necesarios:<font color="#bbbbbb">
+- Espada, Escudo y Ballesta de al menos 4 estrellas cada uno.
+- 80 de Brea para las pociones.
+- Tener activada la opción Autorrellenar en tu Caldero.
+
+
+La Piedra mental es una reliquia increíblemente poderosa. Su propósito es automatizar acciones, como cambiar de arma y usar pociones en mitad de una partida. Las instrucciones llegan a la IA del juego y le dicen qué hacer. Si la configuras bien, la Piedra mental permite acciones sobrehumanas, ya que tu personaje se adapta al instante a lo que ocurre en el juego.
+
+Esta reliquia es también la puerta de entrada a la personalización y los cosméticos de Stone Story. ¡Explora lo que han hecho otros jugadores e incluso crea lo tuyo! Hay mascotas, sombreros, interfaces personalizadas, minijuegos completos y mucho más. <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2003221477" target="_blank">Descubre aquí los cosméticos y los mods</a> (en inglés).
+
+Las instrucciones de la Piedra mental se escriben en Stonescript, un lenguaje minimalista diseñado para que lo use cualquiera. Si sabes teclear, sabes usar Stonescript: ¡no hace falta un título en programación! Pero si quieres lanzarte de cabeza, consulta el <a href="https://stonestoryrpg.com/es/stonescript/manual.html">manual de Stonescript</a>, donde se explican en detalle todas las instrucciones disponibles, con ejemplos.
+
+¿Necesitas ayuda? ¿Quieres colaborar en scripts? Visita <a href="https://discord.gg/StoneStoryRPG" target="_blank">nuestro Discord</a>.
+
+
+¡Empecemos!
+
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 1. Vacía la Piedra mental ·:·:·
+<f><font color="#bbbbbb">
+Selecciona todo el texto que viene por defecto en tu Piedra mental y bórralo. Si quieres, puedes conservar el encabezado de <eg>Bezerra, the Sage</eg>, ya que todo texto precedido por <eg>//</eg> no tiene efecto y la IA lo ignora.
+
+Consejo: El atajo para seleccionar todo es Ctrl + A.
+
+        _.,·─·──·────┬───────────────────────·──·─·.,_
+     .:´             |                                `-.
+   .:'               └--------┐                Power     `.
+  /:'                         |          ____,---╓───┐    `\
+ ,:'                          ◘         │    '---╙───┘      \
+ :'                                     |                   `.
+:.'  ╔══════════════════════════════════╧═══════════════╕    |
+:.|  ║                                                  │   '/
+:.!  ║                                                  │   ´!
+:.   ║                                                  │    |
+:.'  ║                                                  │   '|
+:.   ║                                                  │    |
+:.'  ║                                                  │   '|
+:.   ║                                                  │    |
+!.'  ║                                                  │   '|
+:.   ║                                                  │    |
+:.'  ║                                                  │   '|
+:.|  ║                                                  │    |
+:.'  ║                                                  │   '|
+:.   ║                                                  │   .(
+:.'  ║                                                  │   '|
+:.   ║                                                  │    |
+:.'  ║                                                  │   '|
+:.|  ║                                                  │    |
+:.'  ╙────────────────────────┬─────────────────────────┘   ';
+':.\           .              |              .             ./
+ '::.`-        |              °              |            .'
+   '':.:.:.:.:.|.:.:.:.:.:.:.:.:.:.:.:.:.:.:.|.:.:.:.:.:·`
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 2. Curación ·:·:·
+<f>
+ )(
+(~≈)
+ ¯¯
+<font color="#bbbbbb">Las instrucciones consisten en convertir el sentido común en algo que la IA del juego pueda entender. Por ejemplo, si estás a punto de morir, tendría sentido usar una Poción curativa, ¿verdad?
+
+Hay un comando para eso. Escribe lo siguiente en la Piedra mental:
+
+<eg>
+activate potion
+</eg>
+
+Esto le dice a la IA qué hacer. Cuando visites un lugar, intentará activar la poción continuamente, en cada fotograma. En cuanto pierdas algo de salud, la poción se activará. Si llevas una poción que no cura, como la Poción de suerte, se activará en cuanto entres en un lugar. Seguramente no es lo que buscamos, así que vamos a mejorarlo.
+
+Podemos pensar en una instrucción más completa, como esta:
+
+<eg>
+"SI me quedan pocos puntos de salud, ENTONCES activa la poción"
+</eg>
+
+Para traducir eso a Stonescript, cambia la Piedra mental a lo siguiente:
+
+<eg>
+?hp < 7
+  activate potion
+</eg>
+
+La primera línea, <eg>?hp < 7</eg>, hace una pregunta: <eg>"¿Tengo menos de 7 puntos de salud?"</eg> El juego necesita que el signo de interrogación sea lo primero de la línea. Así sabe de inmediato que es una pregunta y cómo leer el resto (¿a que te suena, si escribes en español?).
+
+Fíjate en el espacio añadido delante de <eg>activate potion</eg>. El espacio es importante porque hace que esa línea dependa de la línea que tiene encima. Así, solo se activará si la respuesta a la pregunta de arriba es <eg>"sí"</eg>.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 3. A jugar ·:·:·
+<f><font color="#bbbbbb">
+  \|' /´,  
+ `|    /  ,
+ /\ /  `-´-
+ \ò ó` /´  
+ |   , (   
+ '¡'!| |   
+ |-'´ _'-. 
+¯'_/`´·\  `
+
+Con tu Piedra mental encendida y una poción recién preparada, ve a cualquier lugar peligroso y observa cómo recibes daño de los enemigos. Cuando tus puntos de salud bajen de 7, la poción debería activarse automáticamente.
+
+Consejo: Para volver a abrir la Piedra mental en mitad de un lugar, pulsa 'M'. No hace falta volver al Taller. Cuando cierres la Piedra mental y sigas con el lugar, tu script se volverá a cargar y las nuevas instrucciones que hayas escrito tendrán efecto.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 4. Armas ·:·:·
+<f>
+│ O__
+┼/|)_)
+ / \
+<font color="#bbbbbb">
+Nuestro objetivo en este tutorial es farmear automáticamente el Cañón Leñoseco. Una combinación básica de Espada + Escudo basta para completar el lugar en algunas dificultades y es un buen punto de partida.
+
+Añade lo siguiente al final de tu Piedra mental:
+
+<eg>
+equipL sword
+equipR shield
+</eg>
+
+El comando <eg>equip</eg> hace justo lo que esperas: busca un arma en tu inventario y la equipa. Todo el texto a la derecha del comando son detalles adicionales de la instrucción. La <eg>L</eg> y la <eg>R</eg> indican en qué mano se coloca el arma: izquierda (left) o derecha (right), respectivamente. Puedes añadir más detalles para especificar qué arma equipar, ya que seguramente tienes muchas espadas en tu inventario. Por ejemplo, puedes añadir <eg>*7</eg> para indicar que es un arma de 7 estrellas: <eg>equipL sword *7</eg>. Sin más detalles, la IA buscará tu mejor arma y la equipará, lo cual probablemente esté bien.
+</font>
+   |/) 
+ o.-._ 
+´ /|`-`
+  `'   
+<font color="#bbbbbb">
+Esto funciona bien en general, pero contra los Mosquitos puede ser mejor equipar una Ballesta y evitar todo el daño, porque son muy débiles pero pueden rodearte y hacerte mucho daño:
+
+<eg>
+?foe = mosquito
+  equip crossbow
+</eg>
+
+La palabra clave <eg>foe</eg> nos permite examinar al enemigo que la IA tiene como objetivo y tomar decisiones según el tipo de <eg>foe</eg> (enemigo) que sea.
+
+Habrás notado que no hay ninguna <eg>L</eg> ni <eg>R</eg> en este comando <eg>equip</eg>. Con la Ballesta no daremos más detalles y dejaremos que la IA decida qué es lo mejor. Por ahora, que sea sencillo.
+
+Tu script completo debería quedar así:
+
+<eg>
+?hp < 7
+  activate potion
+
+equipL sword
+equipR shield
+?foe = mosquito
+  equip crossbow
+</eg>
+
+Llegados a este punto, conviene aclarar que tu script se ejecuta de arriba abajo. Primero comprobará la poción, luego equipará la espada y el escudo y, por último, si te enfrentas a un mosquito, equipará la ballesta. El script completo se ejecuta 30 veces por segundo.
+
+Ve al Cañón Leñoseco para ver si todo funciona. Si tu script es un éxito y no has elegido un lugar demasiado difícil para tus armas actuales, deberías poder repetir el lugar en bucle con la Piedra de uróboros y farmearlo muchas veces. Es decir, hasta que te quedes sin Brea para las pociones o tu inventario se llene de tesoros.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 5. Madera ·:·:·
+<f><font color="#bbbbbb">
+    \|
+     |, |/
+  \| |  /-'
+`-─\ | /_/─,
+    \'//
+  '\} {
+    { }
+    } {
+   //\`\
+
+Cuando te acerques a los árboles del Cañón Leñoseco, quizás quieras aprovechar para recolectar madera.
+Añade lo siguiente al final de tu script:
+
+<eg>
+?harvest.distance < 10
+  equip hatchet
+</eg>
+
+En este caso, <eg>L</eg> y <eg>R</eg> tampoco hacen falta, porque de todos modos el Hacha solo se puede equipar en el lado derecho.
+
+¡Visita el Cañón Leñoseco para probar tus últimos cambios!
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 6. Más curación ·:·:·
+<f><font color="#bbbbbb">       ____,
+    _.-·´ o/`___
+  ,´  _.-._\¯¯`-.`.
+ /  ,´           `.`.
+|  :              | :
+|  :.            .' ;
+ \  `':.,,,,,..·´ ,´
+   `-._       _,-´
+        ¯¯¯¯¯
+A estas alturas el script funciona, pero según el nivel de estrellas de tu equipo o la dificultad elegida para el lugar, puede que sigas recibiendo demasiado daño de los enemigos. Mejoremos el script equipando la Piedra de uróboros, que cura con el tiempo mientras está equipada.
+
+Añade lo siguiente:
+
+<eg>
+?foe ! boss & foe.distance > 8
+  equipL ouroboros
+</eg>
+
+La pregunta que se hace aquí es más compleja, así que vamos por partes. En la línea 1, la primera parte pregunta <eg>foe ! boss</eg>, que se traduce como <eg>"El enemigo no es un jefe"</eg>. El signo de exclamación es lo contrario del signo igual.
+
+La segunda parte de la línea 1 es <eg>foe.distance > 8</eg>, que significa <eg>"¿La distancia entre el enemigo y el jugador es mayor que 8?"</eg>. Las dos preguntas de la línea 1 se combinan en una sola con el símbolo <eg>&</eg>, que significa <eg>"Y"</eg> (AND).
+
+La instrucción completa significa:
+
+<eg>
+"Si el próximo enemigo no es un jefe y su distancia al jugador es mayor que 8, equipa la Piedra de uróboros en la mano izquierda."
+</eg>
+
+Consejo: Con una distancia de <eg>8</eg>, la Piedra de uróboros se usará en combate. Esto es útil si el nivel de tu equipo es bajo. En cambio, si usas <eg>17</eg> en lugar de <eg>8</eg>, la Piedra de uróboros queda fuera del combate y los bucles son más rápidos. Esto se debe a que la Piedra de uróboros tiene un alcance de ataque de <eg>17</eg>. El valor <eg>8</eg> permite dar prioridad a la Espada en el cuerpo a cuerpo.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 7. Objetos recogibles ·:·:·
+<f>
+   ,
+ _/-'
+<font color="#bbbbbb">
+Habrás notado que una de las cosas que nos retrasa son los objetos del suelo que hay que recoger. En el Cañón Leñoseco son trozos de madera. Por suerte, la Piedra estelar (cuando está equipada) atrae todos los objetos recogibles y acelera mucho el movimiento.
+
+Añade lo siguiente:
+
+<eg>
+?pickup.distance < 10
+  equipL star
+</eg>
+
+De forma similar a <eg>foe.distance</eg>, esta instrucción pregunta si el próximo objeto recogible está a menos de <eg>10</eg> unidades del jugador. Si es así, equipamos la Piedra estelar en la mano izquierda. Podemos escribir solo <eg>star</eg> y eso basta para identificar la reliquia, porque no hay ningún otro objeto con <eg>star</eg> en su nombre en inglés.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· 8. Todo junto ·:·:·
+<f><font color="#bbbbbb">
+¡Nuestro script para el Cañón Leñoseco está completo! Sin embargo, ahora mismo estas instrucciones se ejecutan en todos los lugares. Seguramente queramos un conjunto de instrucciones específico para cada lugar, así que tenemos que agruparlas y ejecutarlas solo si estamos explorando el Cañón Leñoseco.
+
+Para comprobar en qué lugar estamos, podemos usar la palabra clave <eg>loc</eg>.
+
+Al PRINCIPIO del script, añade lo siguiente:
+
+<eg>
+?loc = deadwood
+</eg>
+
+Además, añade espacio delante de todas las líneas siguientes, para que dependan de la pregunta sobre el lugar. El script completo debería quedar así:
+
+<eg>
+?loc = deadwood
+  ?hp < 7
+    activate potion
+  
+  equipL sword
+  equipR shield
+  ?foe = mosquito
+    equip crossbow
+  
+  ?harvest.distance < 10
+    equip hatchet
+
+  ?foe ! boss & foe.distance > 8
+    equipL ouroboros
+  
+  ?pickup.distance < 10
+    equipL star
+</eg>
+
+Consejo: Puedes copiar y pegar scripts de esta página o de otros jugadores en la Piedra mental con los atajos Ctrl+C / Ctrl+V.
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+·:·:· ¿Y ahora qué? ·:·:·
+<f>
+     .-.
+     \ ´ .-.
+,-.   )  \ ´
+'- `-/¯\-´
+ .· /`°´\ ·.
+ `-´     `-´
+<font color="#bbbbbb">
+A continuación encontrarás recursos externos y minitutoriales.
+
+
+Enlaces
+
+¿Tienes problemas con este tutorial? ¿Necesitas ayuda con otros lugares? Visita <a href="https://discord.gg/StoneStoryRPG" target="_blank">nuestro Discord</a>.
+
+Descubre divertidos <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2003221477" target="_blank">cosméticos y minijuegos</a> creados por la comunidad de Stone Story.
+
+¿Quieres profundizar más? Apréndelo todo en el <a href="https://stonestoryrpg.com/es/stonescript/manual.html">manual de Stonescript</a>.
+
+
+
+Robo de vida (Lifesteal)
+
+Si tienes una buena espada con robo de vida (dL), quizás quieras usarla para controlar tus puntos de salud, en lugar de depender solo de las pociones. Esto mejorará muchísimo tu supervivencia (y ahorrará Brea):
+
+<eg>
+  ?hp < maxhp & foe.distance < 7
+    equipL sword dL
+</eg>
+
+Veneno
+
+Con una buena arma de Veneno (dP) puedes reducir la mayor parte del daño del jefe. De nuevo, esto mejora mucho tu supervivencia, reduce la necesidad de pociones y te permite llegar a lugares de mayor dificultad con equipo menos poderoso:
+
+<eg>
+  ?foe = boss & foe.debuffs.count = 0
+    equipR sword dP
+</eg>
+
+En esta idea comprobamos el número de penalizaciones para no volver a aplicar el Veneno antes de que se agote su tiempo.
+
+
+Movilidad
+
+Para mejorar mucho sus tiempos de bucle, los jugadores suelen usar distintos objetos que aceleran el movimiento, como el Trisquel o el Escudo veloz. El escudo hace su embestida cuando se equipa a una distancia concreta de un enemigo:
+
+<eg>
+  ?foe.distance >= 11 & foe.distance <= 16
+    equipR dashing
+</eg>
+
+
+Activación básica de habilidades
+
+Para tener aún más movilidad, puedes usar la habilidad activable del Bastón de lucha para impulsarte hacia delante mientras caminas. Cómo activar habilidades es una pregunta habitual de los jugadores, pero muchas activaciones de objetos comparten la misma estructura básica. El Bastón de lucha es un ejemplo. Para activarlo con la Piedra mental, puedes usar el siguiente código:
+
+<eg>
+?foe.distance > 17 &
+^item.GetCooldown("quarterstaff") <= 0 &
+^item.CanActivate()
+  equip quarterstaff
+  activate R
+</eg>
+
+Un símbolo nuevo que verás aquí es <eg>^</eg>, que sirve para continuar la línea anterior.
+
+En este ejemplo, usamos la habilidad del Bastón de lucha cuando el jugador está lejos de cualquier enemigo (<eg>?foe.distance > 17</eg>), llamando a <eg>equip quarterstaff</eg> y luego a <eg>activate R</eg>. También usamos <eg>item.CanActivate()</eg> para asegurarnos de que se pueden activar habilidades en ese momento, e <eg>item.GetCooldown()</eg> para comprobar si ha terminado la recarga del impulso del Bastón de lucha.
+
+
+Activación avanzada de habilidades
+
+Aquí las cosas empiezan a complicarse. Aunque muchos objetos, como el Hacha y la Espada del dios caído, se pueden activar igual que el Bastón de lucha, hay uno importante que da muchos problemas a los jugadores, el Bardiche:
+
+<eg>
+?foe = boss & foe.distance <= 10 &
+^item.GetCooldown("bardiche") <= 0 &
+^item.CanActivate() |
+^item.right = bardiche &
+^item.right.state = 2
+  equip bardiche
+  activate R
+</eg>
+
+En este ejemplo usamos la habilidad especial del Bardiche contra el jefe (<eg>?foe = boss</eg>) cuando está a su alcance (<eg>foe.distance <= 10</eg>). Igual que con el Bastón de lucha, comprobamos la recarga del superataque del Bardiche y si se pueden activar habilidades.
+
+Las líneas nuevas que verás van después del símbolo <eg>|</eg>, que significa <eg>"O"</eg> (OR). A diferencia de algunas habilidades que se activan al instante, el Bardiche tiene un tiempo de preparación ("cast") durante el cual tenemos que mantenerlo equipado. El juego te permite equipar otra cosa durante la preparación, pero eso cancela la habilidad, que entra en recarga de todos modos. Para evitarlo, <eg>?item.right = bardiche</eg> comprueba si ya tienes el Bardiche en la mano, y <eg>?item.right.state = 2</eg> comprueba si el arma está en el estado de preparación. En conjunto, el fragmento se traduce más o menos así:
+
+<eg>
+"Si el enemigo es un jefe al alcance y el Bardiche se puede activar, o si ya se está activando, entonces equipa y activa (o sigue activando) el Bardiche."
+</eg>
+
+
+Evitar la sobrescritura con ELSE y ELSE-IF
+
+En la sección anterior escribimos la activación del Bardiche de forma que no se interrumpiera durante su preparación. Pero a veces, según cómo esté estructurado el código de la Piedra mental, se interrumpirá de todos modos. Este frustrante error suele deberse a algo llamado "sobrescritura". Por ejemplo, supongamos que tenemos este script para un lugar:
+
+<eg>
+equip heavy crossbow
+?foe = boss
+  equipL sword
+  equipR hammer
+  ?foe.distance <= 10 &
+  ^item.GetCooldown("bardiche") <= 0 &
+  ^item.CanActivate() |
+  ^item.right = bardiche &
+  ^item.right.state = 2
+    equip bardiche
+    activate R
+</eg>
+
+Normalmente equipamos una Ballesta pesada, pero cuando el enemigo es un jefe, cambiamos a una espada y un martillo y activamos nuestro Bardiche. Al jugar, parece que solo cambiamos una vez, al llegar al jefe. Pero en realidad el juego lo equipa todo en orden: primero la ballesta, luego la espada y el martillo (si el enemigo es un jefe) y luego el Bardiche (si se puede activar). Esto significa que, cuando el juego vuelva a empezar en el siguiente fotograma, equipará la Ballesta pesada ENCIMA de lo que tenías antes, ¡y cancelará la activación del Bardiche!
+
+Entonces, ¿cómo podemos evitar la sobrescritura? Usaremos un símbolo nuevo, <eg>:</eg>, que se puede leer como <eg>"SI NO"</eg> (ELSE). Recuerda que <eg>?</eg> hace una pregunta, y que las instrucciones con sangría se ejecutan cuando la respuesta a esa pregunta es <eg>"sí"</eg>. Poner después un <eg>:</eg> alineado con el <eg>?</eg> hace lo contrario. Las instrucciones que dependen de <eg>:</eg> solo se ejecutan cuando la respuesta a la pregunta es <eg>"no"</eg>.
+
+Para demostrarlo, reescribamos nuestro script con ese símbolo:
+
+<eg>
+?foe = boss
+  ?foe.distance <= 10 &
+  ^item.GetCooldown("bardiche") <= 0 &
+  ^item.CanActivate() |
+  ^item.right = bardiche &
+  ^item.right.state = 2
+    equip bardiche
+    activate R
+  :
+    equipL sword
+    equipR hammer
+:
+  equip heavy crossbow
+</eg>
+
+Fíjate en que, al añadir <eg>:</eg>, cambió el orden de los comandos <eg>equip</eg>. Ahora la pregunta <eg>?foe = boss</eg> está al principio. Gracias al <eg>:</eg> que tiene debajo, nuestra instrucción <eg>equip heavy crossbow</eg> ahora solo se ejecuta cuando el enemigo objetivo NO es un jefe. De forma similar, solo equiparás la espada y el martillo si el Bardiche no se está activando.
+
+También puedes usar un <eg>"SI NO, SI"</eg> (ELSE-IF) combinado, <eg>:?</eg>, para hacer una pregunta nueva en la misma línea. Por ejemplo, el siguiente código hace las comprobaciones en orden, empezando desde arriba:
+
+<eg>
+?pickup.distance < 10
+  equipL star
+:?foe.distance > 10
+  equipR shield
+  equipL triskelion
+:?foe = boss
+  equip ice crossbow
+:
+  equipR shield
+  equipL ice wand
+</eg>
+
+Si se cumple la condición <eg>?pickup.distance < 10</eg>, el código se salta por completo todas las preguntas posteriores. Solo comprobará <eg>?foe.distance</eg> cuando no haya objetos recogibles cerca.
+
+A medida que tu script crezca y se vuelva más complejo, se recomienda usar <eg>:</eg> y <eg>:?</eg> para mantenerlo bien organizado y seguir evitando problemas de sobrescritura.
+
+
+Esquivar
+
+Equipar la Piedra mental en combate hace que esquives hacia atrás. Esto puede ser útil para evitar ataques peligrosos de los jefes, pero para esquivar con Stonescript tienes que conocer el momento exacto.
+
+Las animaciones de ataque de los enemigos se pueden descifrar con dos preguntas: <eg>?foe.state</eg>, que te dice qué animación se está reproduciendo, y <eg>?foe.time</eg>, que te dice cuánto ha avanzado esa animación. Para verlo en acción, podemos usar la siguiente línea de código:
+
+<eg>
+  >Estado del enemigo: @foe.state@, tiempo del enemigo: @foe.time@
+</eg>
+
+El comando <eg>></eg> imprime el resto del texto en la esquina superior izquierda de la pantalla. Una parte es texto que queremos leer, pero donde están <eg>foe.state</eg> y <eg>foe.time</eg> queremos ver los números reales que usa el juego. Para ello, los rodeamos con el símbolo @, y así el juego sabe que no debe tratarlos como texto literal.
+
+Juega un nivel y deberías ver que los números de estado y tiempo cambian según lo que haga el enemigo que tienes delante. Ahora, si esperas a que el jefe te ataque, puedes mirar los números para saber cuándo debes esquivar. P. ej.:
+
+<eg>
+  ?foe = boss
+    ?foe.state = 32 & foe.time = 40
+      equipL mind
+</eg>
+
+Imprimir en la pantalla es muy útil para obtener valores del juego que no conoces. Puedes usarlo no solo para esquivar, sino también para obtener los ID de enemigos o penalizaciones, las recargas de las armas o incluso para crear interfaces (HUD) y cosméticos complejos.
+
+
+Cancelación de la animación de ataque
+
+La cancelación de la animación de ataque (Attack Animation Canceling, o AAC para abreviar) es una técnica que usa la Piedra mental para acelerar la velocidad de ataque de tus armas. Para usarla, escribe el siguiente código al principio de tu Piedra mental:
+
+<eg>
+?item.left.state = 3
+  equipL stone throwing
+  equipL @item.left@
+?item.right.state = 3
+  equipR shield *0*
+  equip @item.right@
+</eg>
+
+Al atacar, las armas pasan por tres estados de animación distintos. Ya vimos el estado de preparación ("cast", estado 2) en nuestro ejemplo de activación del Bardiche; los otros son el de ejecución ("performance", estado 3) y el de recarga ("cooldown", estado 4). El daño se produce al principio del estado de ejecución. La AAC comprueba si el arma de cualquiera de las dos manos está en el estado 3 (<eg>?item.left.state = 3</eg> e <eg>?item.right.state = 3</eg>) y entonces, como el arma ya ha hecho su daño, usa la sobrescritura a propósito para saltar la animación directamente al estado de recarga.
+
+Los objetos que se usan para sobrescribir (<eg>stone throwing</eg>, es decir, Lanzar piedras, y <eg>shield *0*</eg>) están pensados para ser objetos "basura" que no usarás en el combate normal. Después, el script vuelve a equipar aquello con lo que estabas atacando (<eg>equipL @item.left@</eg> y <eg>equip @item.right@</eg>). Esto garantiza que el script de AAC funcione con todas las armas que equipes en tu código de combate, sin necesidad de modificarlo.
+
+</font></f>
+<div id="example"><div id="separator"><!---------------------------></div>
+
+
+<a href="#"><font color="#505050">^Volver arriba</font></a>
+</div>
+
+
+<font color="#505050">
+Copyright Martian Rex, Inc. 2020
+
+</font>
+</div>
+
+<br>
+</body></html>
