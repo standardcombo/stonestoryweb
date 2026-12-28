@@ -24,13 +24,13 @@
 <f>
 <div id="logo"><a href="https://StoneStoryRPG.com" target="_blank"><img src="https://stonestoryrpg.com/capsule_b_231x87.png" alt="Stone Story RPG" align="middle"></a></div>
 
-<answer><center>English | <a href="https://stonestoryrpg.com/jp/stonescript/manual.html">日本語</a></center></answer>
+<answer><center>English | <a href="https://stonestoryrpg.com/es/stonescript/manual.html">Español</a> | <a href="https://stonestoryrpg.com/jp/stonescript/manual.html">日本語</a> | <a href="https://stonestoryrpg.com/ru/stonescript/manual.html">Русский</a></center></answer>
 <div id="title-separator"><!---------------------------></div>
 
 <center>· ·:·: Stonescript :·:· ·</center>
 <div id="title-separator"><!---------------------------></div>
-<center><font color="#808080">v4.27.1 - 2026/01/15</font></center>
-<answer><center><a href="https://stonestoryrpg.com/stonescript">intro</a> | manual | <a href="https://stonestoryrpg.com/stonescript/beta.html">beta</a>  ·:·  <a href="https://stonestoryrpg.com/releasenotes">release notes</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
+<center><font color="#808080">v4.38.0 - 2026/12/28</font></center>
+<answer><center><a href="https://stonestoryrpg.com/stonescript">intro</a> | manual  ·:·  <a href="https://stonestoryrpg.com/releasenotes">release notes</a> | <a href="https://stonestoryrpg.com/faq.html">faq</a></center></answer>
 <center><font color="#808080">
       _ ______________________ _            
   ,:´      \____        __.---<font color="#ffffff">,.</font> `.         
@@ -193,6 +193,10 @@
     <td>True if the current location is a special location from a Legend or custom quest. False otherwise.<eg><br>E.g.<br>?loc.isQuest<br>  >`0,1,We're in a special quest location</td>
   </tr>
   <tr>
+    <td>?loc.twoWay</td>
+    <td>True if the player can change direction in the current location. False otherwise.<eg><br>E.g.<br>?loc.twoWay<br>  >`0,1,You can turn around here</td>
+  </tr>
+  <tr>
     <td>loc.averageTime</td>
     <td>The current location's average completion time. A location's average time is calculated in a weighted manner, where the latest completion time is worth more and older times are worth progressively less the older they are.<eg><br>E.g.<br>&gt;`0,2,Average time =<br>^ @loc.averageTime@ frames</td>
   </tr>
@@ -349,6 +353,22 @@
     <td>The numeric representation for an equipped weapon's current state and elapsed frames within that state.<eg><br>E.g.<br>>`0,1,@item.left.state@:@item.left.time@<br>>`0,2,@item.right.state@:@item.right.time@</td>
   </tr>
   <tr>
+    <td>?item.smallLeft<br>?item.smallRight</td>
+    <td>The small item equipped beside the left or right hand. Small items are the Talismans, the Runestones and the Soul Stones. In Ascension, some equipment opens a small slot: the Wings, Longbow and Shortbow open the left one, and the Cultist Mask opens the right one. The value is empty when there is no item in that slot.<eg><br>E.g.<br>>`0,1,Small left:@item.smallLeft@<br>>`0,2,Small right:@item.smallRight@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.gp<br>?item.smallRight.gp</td>
+    <td>The gear power value of the item in the left or right small slot. The value is -1 when there is no item in that slot.<eg><br>E.g.<br>>`0,1,Small left GP:@item.smallLeft.gp@<br>>`0,2,Small right GP:@item.smallRight.gp@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.id<br>?item.smallRight.id</td>
+    <td>The ID of the item in the left or right small slot. It is empty when there is no item in that slot.<eg><br>E.g.<br>>`0,1,Small left ID:@item.smallLeft.id@<br>>`0,2,Small right ID:@item.smallRight.id@</td>
+  </tr>
+  <tr>
+    <td>?item.smallLeft.state<br>?item.smallLeft.time<br>?item.smallRight.state<br>?item.smallRight.time</td>
+    <td>The numeric representation for the current state of the item in a small slot, and the elapsed frames within that state. The values are -1 when there is no item in that slot.<eg><br>E.g.<br>>`0,1,@item.smallLeft.state@:@item.smallLeft.time@<br>>`0,2,@item.smallRight.state@:@item.smallRight.time@</td>
+  </tr>
+  <tr>
     <td>?item.potion</td>
     <td>The potion currently brewed. Includes "auto" if auto-refill is enabled on the Cauldron.<eg><br>E.g.<br>?item.potion ! empty & item.potion = auto<br>  activate potion</td>
   </tr>
@@ -363,6 +383,14 @@
   <tr>
     <td>?pickup.z</td>
     <td>The z position of the pickup being targeted.<eg><br>E.g.<br>?pickup.z > 7<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.count</td>
+    <td>The number of pickups within 46 units ahead of the player.<eg><br>E.g.<br>?pickup.count > 0<br>  equipL star stone</td>
+  </tr>
+  <tr>
+    <td>?pickup.GetCount(int)</td>
+    <td>The number of pickups within a specific number of units ahead of the player. Pass a negative number to count the pickups behind the player. A disguised Mimic counts as a pickup.<eg><br>E.g.<br>?pickup.GetCount(-20) > 0<br>  >`0,1,There is a pickup behind me</td>
   </tr>
   <tr>
     <td>?armor</td>
@@ -457,8 +485,8 @@
     <td>The state of <a href="#custom-input">custom game input</a>.<eg><br>The following prints the current input:<br>&gt;@key@</td>
   </tr>
   <tr>
-    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.bronze<br>?res.crystals</td>
-    <td>The player's current amount of resources in their inventory.<eg><br>E.g.<br>?loc = Deadwood<br>  >Wood = @res.wood@<br><br>E.g.2<br>>`0,1,#magenta, ♦ @res.crystals@</td>
+    <td>?lbtime</td>
+    <td>The frame number of level completion for leaderboard purposes. Remains at 0 before the location's boss is defeated.<eg><br>E.g.<br>>`0,0,Leaderboard time = @lbtime@</td>
   </tr>
   <tr>
     <td>?player.direction</td>
@@ -478,7 +506,11 @@
   </tr>
   <tr>
     <td>player.GetNextLegendName()</td>
-    <td>The next unlocked Legend quest the player hasn't completed yet.<eg></td>
+    <td>The next unlocked Legend quest the player hasn't completed yet.</td>
+  </tr>
+  <tr>
+    <td>?res.stone<br>?res.wood<br>?res.tar<br>?res.ki<br>?res.coin<br>?res.bronze<br>?res.crystals</td>
+    <td>The player's current amount of resources in their inventory.<eg><br>E.g.<br>?loc = Deadwood<br>  >Wood = @res.wood@<br><br>E.g.2<br>>`0,1,#magenta, ♦ @res.crystals@</td>
   </tr>
   <tr>
     <td>?rng</td>
@@ -529,6 +561,22 @@
     <td>Returns the elapsed number of frames in the current state of a summon. The index parameter is optional and defaults to zero (first summon). Returns -1 if no summons are at that index.<eg><br>E.g.<br>>`0,1,Summon time:@summon.GetTime()@</td>
   </tr>
   <tr>
+    <td>?trap</td>
+    <td>The trap nearest to the player, ahead or behind, within 48 units. The value holds the trap's id, state and distance. It is empty when no trap is in range.<eg><br>E.g.<br>?trap<br>  >`0,1,Trap: @trap@</td>
+  </tr>
+  <tr>
+    <td>?trap.id</td>
+    <td>The kind of the nearest trap: trap_proximity_spikes, trap_timed_blade or trap_linked_crush. Every trap of the same kind has the same id. It is empty when no trap is in range.<eg><br>E.g.<br>?trap.id = trap_timed_blade<br>  >`0,1,Blades!</td>
+  </tr>
+  <tr>
+    <td>?trap.state</td>
+    <td>The state of the nearest trap: 0 while it is idle, 1 while it is primed and about to strike, 2 while it strikes. The value is -1 when no trap is in range.<eg><br>E.g.<br>?trap.state = 1<br>  >`0,1,Watch out!</td>
+  </tr>
+  <tr>
+    <td>?trap.distance</td>
+    <td>The distance between the player and the center of the nearest trap. The value is positive for a trap ahead and negative for a trap behind. A trap covers several units, so the player can stand on it. The value is 9999 when no trap is in range.<eg><br>E.g.<br>?trap.distance > 0 & trap.distance < 10<br>  ?trap.state > 0<br>    >`0,1,Wait for the trap</td>
+  </tr>
+  <tr>
     <td>?totalgp</td>
     <td>The total "Gear Power" of your inventory, calculated from item star levels and enchantment bonuses.<eg><br>E.g.<br>&gt;My gear power = @totalgp@</td>
   </tr>
@@ -565,7 +613,7 @@ These tell the game to do something.
 <table>
   <tr>
     <td>activate (ability)</td>
-    <td>Activates an item ability. (ability) can have these values: potion, P, left, L, right, R. Also works with ability IDs<eg><br>E.g.<br>activate R<br>(activates the ability of the item equipped on the right side, such as the Hatchet)</td>
+    <td>Activates an item ability. (ability) can have these values: potion, P, left, L, right, R, smallLeft, sL, smallRight, sR. Also works with ability IDs<eg><br>E.g.<br>activate R<br>(activates the ability of the item equipped on the right side, such as the Hatchet)<br><br>E.g.2<br>activate sL<br>(activates the ability of the item in the left small slot, such as the Fire Talisman beside the Wings)</td>
   </tr>
   <tr>
     <td>brew (ingredients)</td>
@@ -577,11 +625,11 @@ These tell the game to do something.
   </tr>
   <tr>
     <td>equipL (str)</td>
-    <td>Equips an item to the left hand that best fits the given criteria.<eg><br>E.g.<br>equipL poison d_sword</td>
+    <td>Equips an item to the left hand that best fits the given criteria. If the left small slot is open, a small item goes there instead (see item.smallLeft).<eg><br>E.g.<br>equipL poison d_sword</td>
   </tr>
   <tr>
     <td>equipR (str)</td>
-    <td>Equips an item to the right hand that best fits the given criteria.<eg><br>E.g.<br>equipR vigor shield</td>
+    <td>Equips an item to the right hand that best fits the given criteria. If the right small slot is open, a small item goes there instead (see item.smallRight).<eg><br>E.g.<br>equipR vigor shield</td>
   </tr>
   <tr>
     <td>equip @var@</td>
@@ -658,6 +706,14 @@ These tell the game to do something.
   <tr>
     <td>enable banner</td>
     <td>Restores rendering of the horizontal banner with location name.</td>
+  </tr>
+  <tr>
+    <td>disable diagnostics</td>
+    <td>Stop rendering of game state and diagnostics. On PC this can be displayed by holding the Tab key. This command allows controlling it via Stonescript.</td>
+  </tr>
+  <tr>
+    <td>enable diagnostics</td>
+    <td>Begin rendering of game state and diagnostics. On PC this can be displayed by holding the Tab key. This command allows controlling it via Stonescript.</td>
   </tr>
   <tr>
     <td>disable hud (opts)</td>
@@ -1068,7 +1124,11 @@ While scripts can define their own functions, Stonescript comes with a set of pr
   </tr>
   <tr><td>event<br>‾‾‾‾‾</td></tr>
   <tr>
-    <td>event.GetObjectiveId(int)<br><eg>Returns string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>Returns int</td>
+    <td>event.id<br><eg>Returns string</td>
+    <td>The unique identifier of the community or seasonal event that is active. It has no value when no event is active.<eg><br>E.g.<br>>`0,1,Event: @event.id@</td>
+  </tr>
+  <tr>
+    <td>event.GetObjectiveId(int)<br>event.GetObjectiveDescription<br>(int)<br><eg>Returns string</eg><br><br>event.GetObjectiveProgress<br>(int)<br>event.GetObjectiveGoal(int)<br><eg>Returns int</td>
     <td>Returns information about active objectives in a community or seasonal event. Pass the index of the desired objective. Events are usually limited to a maximum of 3 active objectives, therefore the first parameter would be 0, 1 or 2.<br><eg>E.g.<br>var id<br>var p<br>var g<br>id = event.GetObjectiveId(0)<br>p = event.GetObjectiveProgress(0)<br>g = event.GetObjectiveGoal(0)<br>>`0,1,@id@:@p@/@g@</td>
   </tr>
   <tr><td>item<br>‾‾‾‾</td></tr>
@@ -1137,6 +1197,14 @@ While scripts can define their own functions, Stonescript comes with a set of pr
   <tr>
     <td>ItemRight</td>
     <td>R</td>
+  </tr>
+  <tr>
+    <td>ItemSmallLeft</td>
+    <td>J</td>
+  </tr>
+  <tr>
+    <td>ItemSmallRight</td>
+    <td>K</td>
   </tr>
   <tr><td></td></tr>
   <tr>
@@ -1372,6 +1440,10 @@ While scripts can define their own functions, Stonescript comes with a set of pr
   <tr><td></td></tr>
   <tr><td>player<br>‾‾‾‾‾‾</td></tr>
   <tr>
+    <td>player.SetDirection(int)<br><eg>No return value</td>
+    <td>Turns the player to face right (1) or left (-1), in locations where the player can change direction (see loc.twoWay). It has no effect while the direction button is disabled.<eg><br>E.g.<br>?loc.twoWay & player.direction = 1<br>  player.SetDirection(-1)</td>
+  </tr>
+  <tr>
     <td>player.ShowScaredFace(num)<br><eg>No return value</td>
     <td>If the player has big-head enabled, their facial expression will change to scared for a given amount of time.<eg><br>E.g.<br>?key = primaryBegin<br>  player.ShowScaredFace(1)</td>
   </tr>
@@ -1560,6 +1632,12 @@ While scripts can define their own functions, Stonescript comes with a set of pr
     <td>ui.ShowBanner(str)<br>ui.ShowBanner(str,str)<br><eg>No return value</td>
     <td>Displays the animated banner with up to two messages. The banner animation restarts each time ui.ShowBanner() is called.<eg><br>E.g.<br>?time = 120<br>  ui.ShowBanner("Hello World!")</td>
   </tr>
+  <tr><td>vector2<br>‾‾‾‾‾‾‾</td></tr>
+  <tr>
+    <td>vector2.Length(x, y)<br><eg>Returns number</td>
+    <td>Returns the length of a 2D vector, given its x and y components.<br><eg>E.g.<br>var len = vector2.Length(3, 4)<br>// len equals 5</td>
+  </tr>
+  <tr><td></td></tr>
   <tr><td>Other<br>‾‾‾‾‾</td></tr>
   <tr>
     <td>Type(var)<br><eg>Returns string</td>
