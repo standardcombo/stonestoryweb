@@ -51,6 +51,363 @@ For information about save file locations and about switching to the beta branch
 </f>
 <div id="separator"><!---------------------------></div>
 
+v4.37.0 - 2026/12/07
+<answer>
+Ascension
+- New location: Thundering Tower
+  - Note: It's not possible to beat the final boss, yet.
+- Moonblossom Library: New story sequence with Haevora.
+- Talent tree: Super Cyan is now visible, but locked.
+- Beastiary: Added the Thundering Tower page.
+- Daily quests now include Laboratory, Factory, Treasury and Tower.
+- You can now change direction with the Left/Right, A/D and H keys.
+- Grand Treasury: 4 and 5 stars now complete correctly.
+- Djinn: Increased projectile width, so the attack no longer misses.
+- Djinn: Lowered max armor to 400 at 5 stars.
+- Storm Street 4*: Fixed a Short Bow that never appeared.
+- Leuce's courtyard: The Leuce and Dunbarthe buttons are now translated.
+- Talent tree: Points now refresh each time the screen opens.
+
+Stonescript
+- Added trap, trap.id, trap.state and trap.distance.
+- Added pickup.count and pickup.GetCount(n).
+- foe and loc now show names instead of text ids.
+- Now documented: loc.twoWay, player.SetDirection(), event.id, event.GetObjectiveDescription() and vector2.Length().
+
+General
+- Mobile: Fixed bug where a subscription sometimes didn't renew.
+- Importing save data is more tolerant of different quote symbols.
+- Large refactor of how locations are loaded and chained together.
+
+Bugs
+- Fixed the location selection screen getting stuck on "Saving...".
+- Closing the Items screen no longer undoes a completed run.
+- Temple 0*: Fixed a transparent row at the bottom of the background.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.36.1 - 2026/11/09
+<answer>
+- Fixed asset packages.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.36.0 - 2026/11/08
+<answer>
+Ascension
+- Added new music.
+- Polished some pages in the Beastiary (by CitrionDragon).
+- Fixed attack range and facing direction of summons.
+- Fixed directional bugs in: Stone Staff, AEther Wand, Fire Wand, Stone Wand and Vigor Wand.
+- Other directional fixes: Skeleton Arm, Grappling Hook, Acronian Scout, Hatchet and Shovel.
+
+Other
+- Upgraded the engine to Unity 6.3.
+- Roof Overhead: Added guard to stop pausing cinematic movements (by Kangasaur).
+- Cleaned up duplicate texts.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.35.2 - 2026/09/25
+<answer>
+- Fixed app icon.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.35.1 - 2026/09/25
+<answer>
+Community
+- Stonescript: Added lbtime (by Kangasaur)
+- Stonescript: Added enable/disable diagnostics (by Kangasaur)
+- Transmutable Trials bugs fixed (by Kangasaur)
+- Fixed the Mind Stone teleport bug (by hallifax)
+- Mind Connect: Crash fixed (by ArtificialPotato)
+
+Ascension
+- Treasury 4 and 5 stars now direct to the correct boss fight.
+- Djinn Hand movement polished.
+- Fixed critical error related to selecting gems.
+
+Other
+- Android: Upgraded to API target 36 + IAP 4.15.1
+- Memory leak fixed in Settings screen.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.35.0 - 2026/09/11
+<answer>
+Ascension
+- New location: Grand Treasury
+- Beastiary updated with new pages.
+- All characters now have Sight Stone descriptions.
+- Small tweak to anvil position in Storm Street 2*.
+- Stonehead Factory: Custom location names for 1* and 2*.
+- Renamed Lunar Guardian -> Lunar Sentry.
+- Faire: Asteroids score goal lowered from 200 -> 100.
+
+  Bugs
+  - The Triskelion workstation now unlocks correctly.
+  - Weapons now consistently treat tags and immunity.
+  - Fixed Megalith's attack animation.
+  - Pile of Leftovers: Fixed spawn offset.
+  - Fixed case where Piñata and Emerald Egg were granting common enchantments.
+  - Fixed some locations not looping correctly at higher difficulties.
+  - Fixed some daily quests that were not progressing correctly.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.34.4 - 2026/08/23
+<answer>
+Ascension
+- Fairweather Faire games now load on mobile.
+- Fixed bug where Gemstones could disappear.
+- Restless enemies now have the "blocker" tag.
+- App startup image updated.
+
+General
+- Removed "Skull Piñata" objective from events.
+- Fixed the Sewer page in the Beastiary.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.34.3 - 2026/08/17
+<answer>
+Ascension
+- Android build is now playable.
+- Storm Street background adjustments.
+
+General
+- Stonescript: Added res.coin
+- Comprehensive refactor of character facing direction.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.34.1 - 2026/08/09
+<answer>
+Ascension
+- The Star Stone is downgraded.
+- Stonehead Factory: Fixed offline treasure calculations.
+- Fixed Gemstones being deleted on Mutate workstation.
+- Fixed the Talent Stone's visuals during 3x XP events.
+- Beastiery improvements for Stonehead Factory enemies.
+
+General
+- Fixed hero direction facing issues.
+- Remnants of Five: Fixed script error.
+
+v4.34.0 - 2026/08/07
+<answer>
+Ascension
+- New locations:
+  - Ring of Ressurection
+  - Stonehead Factory
+- Fairweather Faire:
+  - Increased the required score for Frog Jump.
+  - Fixed spelling of "Asteroids".
+  - Added a variety of rare NPCs to the Plaza.
+  - Fixed a crash when saving mini-game progress.
+- Beastiary location icons updated.
+- Wholesome Endeavor: Disabled ability activation at start of boss fight.
+- Fixed some of Dunbarth's guidance texts.
+- Fixed the Poison Elemental's name and description texts.
+
+General
+- Beastiary no longer shows locations across games.
+- loc.Leave() no longer works if leaving the location manually is blocked.
+
+Bugs
+- Fixed bug where the Sight Stone dialog could be queued and appear during menus (by Kangasaur)
+- Fixed a crash that could corrupt the entire save file.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.33.0 - 2026/07/03
+<answer>
+Ascension
+- New location: Fairweather Faire
+- Ascension enemies added to the Beastiary.
+- Ascension weapons added to the Crafting Booklet.
+- Leuce and Dunbarth now update their dialogs as the player makes progress.
+- Tar Hydra reworked.
+- Gems can now be broken apart at the Fissure workstation.
+- Forgemaster's Clay now boosts a Gemstone to 3-stars.
+- Dashing and Bashing shields now benefit from cooldown bonuses.
+- Improved Sightstone icon for the Tar Elemental spawner.
+- Spawners can now face right and spawn behind you.
+- Wholesome Endeavor: Lowered the boss difficulty.
+- Increased enemies in Laboratory 1-star.
+- Tar Blob now drops 3 tar instead of 2.
+
+Longbow
+- Fixed ability cooldown.
+- Fixed pierce description in the details dialog.
+- Improved the projectile exit point.
+
+General
+- Fixed initial mole animations in the Whack-a-Mole minigame.
+- Added exit button to Frog Jump.
+
+Bugs
+- Fixed ability activation of some items (by Kangasaur)
+- Japanese translation fix for ability activation event objective (by ArtificialPotato)
+- Fixed the Iron Defense bundle's image so it shows the correct star level.
+- Sling: Can be broken apart. Existing Slings will lose 1 star level.
+- Fixed the unlocking of Fissure Stone workstation.
+- Fixed the player's health scaling with XP and Talent stones.
+- Fixed a bug where large flipped sprites could fail to render.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.32.2 - 2026/06/12
+<answer>
+Community fixes by Kangasaur
+- Fixed critical error in Plague Wand projectile.
+- Fixed direction of render for Fire Elemental's projectile.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.32.1 - 2026/06/12
+<answer>
+Now active: Dreams of AEther
+
+Ascension
+- New location: Laboratory
+- New item craft: Longbow
+- Wall and floor texture added to the Bloated Stout
+- Reduced the range of Alarming Bot from 38 -> 36
+- Fixed Lunar Guardian Sightstone icon
+
+Community Improvements
+- Lost items can now be split at the Fissure workstation (by Hallifax)
+- Fixed achievements on mobile (by Kangasaur)
+- Fixed daily quests that were impossible to complete (by Hexy)
+- Fixed the OSX save file path for Ascension (by Kangasaur)
+- Summons (e.g. Cinderwisp) now track the player's direction (by Kangasaur)
+- Fixed projectile direction of Plague Wand (by Kangasaur)
+- Fixed localization bug in basic items (by Kangasaur)
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.31.1 - 2026/05/20
+<answer>
+- Fixed crash on load (by Hexy)
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.31.0 - 2026/05/20
+<answer>
+Community Updates (by Toast)
+- PetDragon 1.5
+- FancyUI 1.8
+- BossBar 3.99.2
+- FoeStateTracker 5.2
+- ItemName 1.3.0
+- Chisel 1.3
+
+Bugs
+- Fixed mismatching Talisman activation IDs (by ArtificialPotato)
+- Fixed totalTime in some locations (by Hexy)
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.30.2 - 2026/05/02
+<answer>
+Ascension Alpha - Stability Patch
+- Fixed soft lock case after Haevora NPC scene.
+- Improved enemy targeting for HUD and mindstone when facing left/right.
+- Fixed some blunt/slash weapon interactions.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.30.1 - 2026/05/02
+<answer>
+Ascension Alpha - Stability Patch
+- University 4-5* now complete correctly.
+- Fixed Utility Belt.
+- Bows are no longer elemental when dropped from treasures.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.30.0 - 2026/05/01
+<answer>
+Ascension
+- New location: University of the Moon
+- New item craft: Short Bow
+- New resource: Ki Powder
+
+Changes
+- Added Simplified Chinese translations.
+- The Sight Stone can now be used on Gemson and Dunbarthe.
+- Adjusted gemstone costs and probabilities in Gemson's Shop.
+- Whip and Sling now hit more consistently at different ranges.
+- Storm Street enemies have all been rebalanced.
+- Added onboarding UI for Poison Elementals.
+- Gemstones can no longer be enchanted.
+- Removed SSRPG-era auto-scroll in locations screen that was annoying.
+- Can no longer go behind the waterfall in Sewer.
+- Tasks such as Re-rolling now use coins instead of Ki.
+- Whips can now be used to boost lost items.
+- Adorned items can now be distinguished in Stonescript.
+
+Bugs
+- Fixed Gemson's shop layout over time (fix by Hexy)
+- Fixed critical bug where clicking very fast could cause permanent loss of Gemstones.
+- Treasure probabilities are now different per star difficulty.
+- Small fixes to Bloated Stoat background.
+- Talent points assigned now clear correctly between saves.
+- Fixed pushback being applied in the wrong direction when facing left.
+- Pierce now iterates in the correct direction.
+- Headstones no longer drop.
+- Fixed soft-lock cases when quickly toggling direction.
+- Removed a random white tile from Storm Street boat.
+- Fixed arm color when some of the new items are enchanted.
+- Gaining a Lost item no longer unlocks the Goal Book workstation task.
+- Small gem indicators in inventory are no longer obstructed by Lost item laurels.
+- Pressing the "Items" button no longer causes you to leave a location.
+- Fixed one bad attack frame on Slickrock Impalers that had @@@@ symbols.
+- Fixed attack hitbox of Slickrock Impalers.
+- Fixed one frame of Poison Elementals that was in the wrong direction.
+- Equipping Hurlbats no longer show a stone resource in HUD.
+- Beastiary no longer appears when pressing B.
+- Fixed foe types that were set to melee but were ranged, and vice versa.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.29.0 - 2026/04/10
+<answer>
+Ascension - Chapter 2
+New
+- Added Gemstones
+- New location: Bloated Stoat
+- Storm Street: 4-5 star difficulties added.
+
+Changes
+- Hamartia event improvements (by Hexy)
+- Waypoints removed from Rocky Plateau green (by Hallifax)
+- Sight Stone can now be used on Leuce.
+- Throwing Blades renamed to Hurlbat.
+- Headstones are no longer dropped on death.
+- Whips can now be used to boost lost items.
+
+Bugs
+- Fixed crash with Beastiary.
+- Fixed attack collision of Slickrock gang members.
+- Updated all weapon and enemy tags.
+- Fixed 1-frame visual bug on Poison Elementals.
+- Projectile visuals now flip depending on the attacker's direction.
+- Fixed "o" that appeared in top HUD.
+
+</answer><div id="separator"<!---------------------------></div>
+
+v4.28.1 - 2026/03/19
+<answer>
+Ascension - Chapter 1
+- Release of the alpha
+- New weapon: Whip
+- New location: Storm Street
+
+</answer><div id="separator"<!---------------------------></div>
+
 v4.27.2 - 2026/01/15
 <answer>
 - Fixed interaction between BFG and False God foes (fix by Kangasaur)
