@@ -498,6 +498,10 @@
     <td>プレイヤーの現在の移動に関する情報。<eg>moveX</eg>と<eg>moveZ</eg>は速度(1秒あたりの歩数)を30単位で表す(ゲームは30fpsで動作する)。<eg>moveAddX</eg>と<eg>moveAddZ</eg>は移動ボーナスの蓄積量を表し、30に達すると1歩進む。<eg><br>>`0,1,MoveX=@player.moveX@<br>>`0,2,MoveZ=@player.moveZ@<br>>`0,3,MoveAddX=@player.moveAddX@<br>>`0,4,MoveAddZ=@player.moveAddZ@</td>
   </tr>
   <tr>
+    <td>?player.stepHoldTics</td>
+    <td>ゲームがプレイヤーをその場に留めている間は0より大きい値、それ以外の場合は0になる。例えば、一部の罠は攻撃中、プレイヤーを罠の手前で留める。その間も、プレイヤーは攻撃やアイテムの回収ができる。<eg><br>使用例：<br>?player.stepHoldTics > 0<br>  >`0,1,罠を待っています</td>
+  </tr>
+  <tr>
     <td>player.name</td>
     <td>プレイヤーが決めた名前。<eg><br>以下はプレイヤーの名前を頭上に表示する例です：<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>>o@x@,-2,@name@</td>
   </tr>
@@ -568,6 +572,10 @@
   <tr>
     <td>?trap.state</td>
     <td>最も近い罠の状態。待機中は0、作動して攻撃する直前は1、攻撃中は2になる。範囲内に罠がない場合、値は-1になる。<eg><br>使用例：<br>?trap.state = 1<br>  >`0,1,気をつけて！</td>
+  </tr>
+  <tr>
+    <td>?trap.time</td>
+    <td>最も近い罠が現在の状態で経過したフレーム数。範囲内に罠がない場合、値は-1になる。<eg><br>使用例：<br>?trap.id = trap_timed_blade & trap.state = 0 & trap.time > 80<br>  >`0,1,もうすぐ刃が攻撃します</td>
   </tr>
   <tr>
     <td>?trap.distance</td>

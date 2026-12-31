@@ -51,6 +51,74 @@ For information about save file locations and about switching to the beta branch
 </f>
 <div id="separator"><!---------------------------></div>
 
+v4.38.1 - 2026/12/30
+<answer>
+Ascension
+New
+- Thundering Tower: 5 stars is now unlocked. The final boss can be defeated!
+- New legend quest: Winging It
+- New item: Wings (by CitrionDragon)
+- Contraband Vault: Can now be opened.
+- Talent tree: Super Cyan is now unlocked.
+- Small items (Talismans, Runestones and Soul Stones) can now be equipped alongside Wings, Longbow, Shortbow or Cultist Mask.
+  - Use the J and K keys to activate their abilities.
+- Sight Stone: Now shows if an enemy is weak or resistant to Slash, Pierce and Blunt.
+
+Stonescript
+- Added item.smallLeft and item.smallRight, with .id, .gp, .state and .time.
+- Added trap.time, the elapsed frames in the trap's current state.
+- Added player.stepHoldTics, which is above 0 while a trap holds the player in place.
+- activate now accepts smallLeft, sL, smallRight and sR.
+- activate now accepts all the ids of an ability. E.g. fire_talisman and talisman_fire.
+- equipL and equipR now use the small slots, when they are open.
+- Added key bindings ItemSmallLeft and ItemSmallRight.
+- Fixed the foe ids for Meldra and the Golden Lamp at all star levels.
+
+Changes
+- Reworked location resources, including offline farming:
+  - Storm Street and Thundering Tower: Coin
+  - University: Crystal Powder
+  - Laboratory: Tar and Wood
+  - Stonehead Factory: Stone
+  - Grand Treasury: Bronze and Ki
+- Beastiary updated with new pages.
+
+Balance
+- Adrasteia: Increased the warning time of her super attack.
+- Djinn Hand: Now counts as a boss and is immune to Unmake.
+- Evasion talent: Now also works against Wasps.
+- Talent Stone: Now also gives +1 Ki per attack, like the Ki Stone. It was only giving bonus XP.
+- Diamond Gemstone: Now adds +0.1 critical multiplier per level on all weapons. It was adding an extra +1 to weapons that had their own multiplier.
+
+Bugs
+- Meldra, Lunar Sentry, Book Nibbler and Book Eater no longer have elements.
+- Range talent: Now works with all melee weapons and even when unarmed.
+- Talent tree: The description no longer covers the selected talent.
+- Djinn 4* and 5*: Fixed a missing reward and the position of the Djinn's body.
+- Laboratory 5*: Fixed a Tar Blob that never appeared.
+- University 1*: Fixed a missing treasure at the end, for players with the Utility Belt.
+- Storm Street 4* and 5*: The hero now pauses after Meldra is defeated.
+- Fixed the Mutate workstation not unlocking with the Moondial.
+- Fixed loadouts that broke after adorning one of their items.
+- Fixed the position of impact effects when attacking to the left.
+- Daily quests no longer ask for crossbows.
+- Ring of Resurrection: Fixed a dialog that showed a text id.
+
+General
+- Deadwood: New Easter egg.
+- Critical hits now deal x1.5 damage with weapons that don't have their own multiplier. It was x1.
+- Lucky Potion: Now adds +0.8 critical multiplier on all weapons. E.g. x2 crossbow: x3.8 -> x2.8, wands: x1.8 -> x2.3.
+- Beastiary: Added the Acronian Soldier and the Acronian Warcaster.
+- Beastiary: Corrected many enemy stats that were out of date.
+
+Bugs
+- Fixed the "complete a legend" daily quest, which completed with any quest.
+- Fixed offline reward averages, which included failed runs and lower star levels.
+- Fixed the R&D book not opening after the quests of some lost items.
+- Beastiary: Fixed the number of entries, the badges and the index buttons.
+
+</answer><div id="separator"<!---------------------------></div>
+
 v4.37.0 - 2026/12/07
 <answer>
 Ascension

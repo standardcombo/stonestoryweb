@@ -501,6 +501,10 @@
     <td>Information about the player's current movement. <eg>moveX</eg> and <eg>moveZ</eg> represent speed (steps per second) in units of 30 (the game runs at 30fps). <eg>moveAddX</eg> and <eg>moveAddZ</eg> track the accumulated movement bonus that results in a step when the added amount reaches 30.<eg><br>>`0,1,MoveX=@player.moveX@<br>>`0,2,MoveZ=@player.moveZ@<br>>`0,3,MoveAddX=@player.moveAddX@<br>>`0,4,MoveAddZ=@player.moveAddZ@</td>
   </tr>
   <tr>
+    <td>?player.stepHoldTics</td>
+    <td>Above 0 while the game holds the player in place, and 0 otherwise. For example, a trap can hold the player at its edge while it strikes. The player can still attack and pick up items during that time.<eg><br>E.g.<br>?player.stepHoldTics > 0<br>  >`0,1,Waiting for the trap</td>
+  </tr>
+  <tr>
     <td>player.name</td>
     <td>The name chosen by the player.<eg><br>This example prints the player's name above their head:<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>>o@x@,-2,@name@</td>
   </tr>
@@ -571,6 +575,10 @@
   <tr>
     <td>?trap.state</td>
     <td>The state of the nearest trap: 0 while it is idle, 1 while it is primed and about to strike, 2 while it strikes. The value is -1 when no trap is in range.<eg><br>E.g.<br>?trap.state = 1<br>  >`0,1,Watch out!</td>
+  </tr>
+  <tr>
+    <td>?trap.time</td>
+    <td>Elapsed number of frames in the nearest trap's current state. The value is -1 when no trap is in range.<eg><br>E.g.<br>?trap.id = trap_timed_blade & trap.state = 0 & trap.time > 80<br>  >`0,1,The blade is about to strike</td>
   </tr>
   <tr>
     <td>?trap.distance</td>

@@ -501,6 +501,10 @@
     <td>Información sobre el movimiento actual del jugador. <eg>moveX</eg> y <eg>moveZ</eg> representan la velocidad (pasos por segundo) en unidades de 30 (el juego funciona a 30 fps). <eg>moveAddX</eg> y <eg>moveAddZ</eg> registran la bonificación de movimiento acumulada, que produce un paso cuando la cantidad sumada llega a 30.<eg><br>>`0,1,MoveX=@player.moveX@<br>>`0,2,MoveZ=@player.moveZ@<br>>`0,3,MoveAddX=@player.moveAddX@<br>>`0,4,MoveAddZ=@player.moveAddZ@</td>
   </tr>
   <tr>
+    <td>?player.stepHoldTics</td>
+    <td>Es mayor que 0 mientras el juego retiene al jugador en su sitio, y 0 en los demás casos. Por ejemplo, algunas trampas retienen al jugador en su borde mientras golpean. Durante ese tiempo, el jugador aún puede atacar y recoger objetos.<eg><br>P. ej.:<br>?player.stepHoldTics > 0<br>  >`0,1,Esperando a la trampa</td>
+  </tr>
+  <tr>
     <td>player.name</td>
     <td>El nombre elegido por el jugador.<eg><br>Este ejemplo imprime el nombre del jugador sobre su cabeza:<br>var name<br>var x<br>name = player.name<br>x = string.Size(name) / -2<br>>o@x@,-2,@name@</td>
   </tr>
@@ -571,6 +575,10 @@
   <tr>
     <td>?trap.state</td>
     <td>El estado de la trampa más cercana: 0 mientras está inactiva, 1 mientras está preparada y a punto de golpear, 2 mientras golpea. El valor es -1 cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap.state = 1<br>  >`0,1,¡Cuidado!</td>
+  </tr>
+  <tr>
+    <td>?trap.time</td>
+    <td>Número de fotogramas transcurridos en el estado actual de la trampa más cercana. El valor es -1 cuando no hay ninguna trampa al alcance.<eg><br>P. ej.:<br>?trap.id = trap_timed_blade & trap.state = 0 & trap.time > 80<br>  >`0,1,La cuchilla está a punto de golpear</td>
   </tr>
   <tr>
     <td>?trap.distance</td>
