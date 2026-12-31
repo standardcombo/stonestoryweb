@@ -361,7 +361,6 @@ func UseL(Weap)
   SetReequips()
   InterruptProtocol = SuperAttackLeftProtocol
   equipL @Weap@
-  activate L
   ActivationTime = 0
 
 func Blade()
@@ -374,9 +373,11 @@ func Blade()
 func SummonCinder()
   ?CheckItem("fire_talisman") & CheckInterruptProtocol()
     UseL("Fire Talisman")
+    activate talisman_fire
 func SummonWeaver()
   ?CheckItem("aether_talisman") & CheckInterruptProtocol()
     UseL("Aether Talisman")
+    activate talisman_aether
 
 func WispActivate()
   ?summon.GetName() = "Cinderwisp"
