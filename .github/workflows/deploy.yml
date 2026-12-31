@@ -30,7 +30,7 @@ jobs:
 
       - name: List the files to upload
         run: |
-          git ls-files -- . ':!.github' ':!README.md' ':!Source Art' ':!wiki' ':!cla_original.html' ':!clae_original.html' > files.txt
+          git -c core.quotepath=off ls-files -- . ':!.github' ':!README.md' ':!Source Art' ':!wiki' ':!cla_original.html' ':!clae_original.html' > files.txt
           cat files.txt
 
       - name: Check the server folder
@@ -49,7 +49,7 @@ jobs:
           FTP_LOGIN: ${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}
         run: |
           while read -r file; do
-            printf 'upload-file = "%s"\nurl = "ftp://%s/%s"\n' "$file" "$FTP_SERVER" "$file"
+            printf 'upload-file = "%s"\nurl = "ftp://%s/%s"\n' "$file" "$FTP_SERVER" "${file// /%20}"
           done < files.txt > uploads.txt
           curl --silent --show-error --fail-early --ssl-reqd --ftp-create-dirs --user "$FTP_LOGIN" --config uploads.txt
 
@@ -58,7 +58,7 @@ jobs:
         run: |
           failed=0
           while read -r file; do
-            if ! curl --silent --show-error --fail "$SITE/$file" | cmp --silent - "$file"; then
+            if ! curl --silent --show-error --fail "$SITE/${file// /%20}" | cmp --silent - "$file"; then
               echo "::error::$SITE/$file is not the same as the repo."
               failed=1
             fi
